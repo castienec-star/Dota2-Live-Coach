@@ -219,6 +219,7 @@ BOOTS = {
     "item_boots_of_bearing",
     "item_travel_boots",
     "item_travel_boots_2",
+    "item_berserkers_sabatons",  # 7.42: built from Phase Boots
 }
 TRAVEL = ("item_travel_boots", "item_travel_boots_2")
 
@@ -228,7 +229,7 @@ UPGRADES = {
     "item_tranquil_boots": ("item_boots_of_bearing",),
     "item_travel_boots": ("item_travel_boots_2",),
     "item_blink": ("item_overwhelming_blink", "item_swift_blink", "item_arcane_blink"),
-    "item_force_staff": ("item_hurricane_pike",),
+    "item_force_staff": ("item_hurricane_pike", "item_caduceus"),
     "item_maelstrom": ("item_mjollnir", "item_gungir"),
     "item_diffusal_blade": ("item_disperser",),
     "item_echo_sabre": ("item_harpoon",),
@@ -236,6 +237,11 @@ UPGRADES = {
     "item_basher": ("item_abyssal_blade",),
     "item_kaya": ("item_kaya_and_sange", "item_yasha_and_kaya"),
     "item_urn_of_shadows": ("item_spirit_vessel",),
+    # New in 7.42.
+    "item_heavens_halberd": ("item_skypiercer",),
+    "item_meteor_hammer": ("item_starforge",),
+    "item_armlet": ("item_berserkers_sabatons",),
+    "item_vladmir": ("item_ristuls_devotion",),
 }
 
 

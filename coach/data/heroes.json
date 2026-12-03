@@ -1,5 +1,5 @@
 {
- "source": "odota/dotaconstants build/heroes.json (MIT), patch 7.41",
+ "source": "odota/dotaconstants build/heroes.json (MIT), patch 7.42",
  "heroes": {
   "1": {
    "name": "npc_dota_hero_antimage",
@@ -1030,7 +1030,7 @@
   "82": {
    "name": "npc_dota_hero_meepo",
    "localized_name": "Meepo",
-   "primary_attr": "agi",
+   "primary_attr": "all",
    "attack_type": "Melee",
    "roles": [
     "Carry",

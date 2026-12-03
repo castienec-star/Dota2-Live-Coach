@@ -95,7 +95,7 @@ enemy_items_at = [12, 20, 30]
 enemy_items_every = 10
 
 # Clock reminders. Times are game-clock seconds (6:00 = 360); "lead" is how many
-# seconds early to speak. Defaults follow patch 7.41; timings change between
+# seconds early to speak. Defaults follow patch 7.42; timings change between
 # patches, so adjust them here.
 # Set enabled = false to turn one off. Any reminder (here or below) can be
 # limited to some positions with e.g. positions = [4, 5]; while the coach
@@ -141,7 +141,7 @@ minute = 20
 
 [reminders.stack]
 # Pull the camp at about :53 each minute; stops after 11:53. Only said when your
-# hero stands within "radius" map units of a neutral camp (patch 7.41 camp spots).
+# hero stands within "radius" map units of a neutral camp (patch 7.42 camp spots).
 first = 113
 every = 60
 until = 713
@@ -149,10 +149,10 @@ radius = 1000
 
 [reminders.neutral_items]
 # Neutral items are crafted from Madstone, which cleared jungle camps drop.
-# Said once as each tier opens (5, 15, 25, 35 and 60 minutes in patch 7.41;
-# Turbo halves these). Game State Integration doesn't give your Madstone
+# Said once as each tier opens (0, 15, 30 and 50 minutes in patch 7.42;
+# Turbo opens them sooner). Game State Integration doesn't give your Madstone
 # count, so this only says when a tier opens. Docs: docs/strategy/neutral-items.md
-at = [300, 900, 1500, 2100, 3600]
+at = [0, 900, 1800, 3000]
 
 # Reminders about your own hero. Set enabled = false to turn one off.
 [reminders.low_health]
