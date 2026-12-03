@@ -162,13 +162,13 @@ def test_neutral_tiers_called_once_each(payload):
     said = []
     engine = Engine(build({}), said.append)
     state = MatchState()
-    for start in (300, 900, 1500, 2100, 3600):
+    for start in (0, 900, 1800, 3000):  # patch 7.42 tiers
         play(state, payload, [start - 1, start, start, start + 1], engine)
     neutral = [line for line in said if "eutral items" in line]
-    assert len(neutral) == 5
+    assert len(neutral) == 4
     assert "Madstone" in neutral[0] and "Tier" not in neutral[0]
     assert neutral[1].startswith("Tier 2 neutral items are open.")
-    assert neutral[4].startswith("Tier 5")
+    assert neutral[3].startswith("Tier 4")
 
 
 def test_neutral_tiers_follow_config(payload):

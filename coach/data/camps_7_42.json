@@ -1,5 +1,5 @@
 {
- "patch": "7.41",
+ "patch": "7.42",
  "source": "https://github.com/whanyu1212/gem-dota (src/gem/data/camp_zones.json, MIT License)",
  "note": "Camp centres in GSI world coordinates: replay coordinates minus 16384.",
  "camps": [
@@ -32,13 +32,6 @@
    "team": "dire"
   },
   {
-   "id": 5,
-   "type": "medium",
-   "x": -4208,
-   "y": 8336,
-   "team": "dire"
-  },
-  {
    "id": 6,
    "type": "medium",
    "x": -4013,
@@ -50,13 +43,6 @@
    "type": "small",
    "x": -3911,
    "y": 4829,
-   "team": "dire"
-  },
-  {
-   "id": 8,
-   "type": "flooded_small",
-   "x": -2880,
-   "y": 7376,
    "team": "dire"
   },
   {
@@ -144,13 +130,6 @@
    "team": "dire"
   },
   {
-   "id": 21,
-   "type": "flooded_small",
-   "x": 2768,
-   "y": -8336,
-   "team": "radiant"
-  },
-  {
    "id": 22,
    "type": "medium",
    "x": 3392,
@@ -179,13 +158,6 @@
    "team": "radiant"
   },
   {
-   "id": 26,
-   "type": "medium",
-   "x": 4416,
-   "y": -8432,
-   "team": "radiant"
-  },
-  {
    "id": 27,
    "type": "large",
    "x": 7928,
@@ -198,6 +170,34 @@
    "x": 8430,
    "y": 1263,
    "team": "dire"
+  },
+  {
+   "id": 29,
+   "type": "medium",
+   "x": -6408,
+   "y": 7816,
+   "team": "dire"
+  },
+  {
+   "id": 30,
+   "type": "flooded_small",
+   "x": -4228,
+   "y": 8140,
+   "team": "dire"
+  },
+  {
+   "id": 31,
+   "type": "flooded_small",
+   "x": 4520,
+   "y": -8336,
+   "team": "radiant"
+  },
+  {
+   "id": 32,
+   "type": "medium",
+   "x": 6712,
+   "y": -7632,
+   "team": "radiant"
   }
  ]
 }

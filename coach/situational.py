@@ -142,7 +142,7 @@ BUILD_DONE = "your build list is done"
 UPGRADES = {
     "item_maelstrom": ("item_mjollnir", "item_gungir"),
     "item_ghost": ("item_ethereal_blade",),
-    "item_force_staff": ("item_hurricane_pike",),
+    "item_force_staff": ("item_hurricane_pike", "item_caduceus"),
     "item_ward_sentry": ("item_ward_dispenser",),
 }
 

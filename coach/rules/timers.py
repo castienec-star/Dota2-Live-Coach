@@ -13,7 +13,7 @@ from pathlib import Path
 
 from ..state import MatchState, Snapshot
 
-CAMPS_FILE = Path(__file__).resolve().parent.parent / "data" / "camps_7_41.json"
+CAMPS_FILE = Path(__file__).resolve().parent.parent / "data" / "camps_7_42.json"
 
 # A jump bigger than this (reconnect, replay seek) is not a real tick.
 MAX_TICK = 3
@@ -135,7 +135,7 @@ class NeutralTierReminder(TimedReminder):
         return message.format(lead=self.lead, tier=tier)
 
 
-# Patch 7.41 timings.
+# Patch 7.42 timings.
 DEFAULTS: dict[str, dict] = {
     "power_rune": {"message": "Power rune in {lead} seconds.", "first": 360, "every": 120, "lead": 15, "thin_after": 1200},
     "bounty_rune": {"message": "Gold runes in {lead} seconds.", "first": 240, "every": 240, "lead": 15, "thin_after": 1200},
@@ -148,9 +148,9 @@ DEFAULTS: dict[str, dict] = {
             "and when the Madstone counter flashes, click it and pick one."
         ),
         "message": "Tier {tier} neutral items are open. Click the Madstone counter when it flashes to upgrade yours.",
-        "first": 300,
+        "first": 0,
         "every": 0,
-        "at": [300, 900, 1500, 2100, 3600],
+        "at": [0, 900, 1800, 3000],
     },
 }
 

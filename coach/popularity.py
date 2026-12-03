@@ -64,9 +64,9 @@ SUPPORT_AVERAGE = 3500
 PARTS = {
     "item_yasha": ("item_sange_and_yasha", "item_yasha_and_kaya", "item_manta"),
     "item_kaya": ("item_kaya_and_sange", "item_yasha_and_kaya"),
-    "item_sange": ("item_sange_and_yasha", "item_kaya_and_sange", "item_heavens_halberd"),
+    "item_sange": ("item_sange_and_yasha", "item_kaya_and_sange", "item_skypiercer"),
     "item_orchid": ("item_bloodthorn",),
-    "item_force_staff": ("item_hurricane_pike",),
+    "item_force_staff": ("item_hurricane_pike", "item_caduceus"),
     "item_dragon_lance": ("item_hurricane_pike",),
     "item_maelstrom": ("item_mjollnir", "item_gungir"),
     "item_basher": ("item_abyssal_blade",),
@@ -75,6 +75,10 @@ PARTS = {
     "item_blink": ("item_overwhelming_blink", "item_swift_blink", "item_arcane_blink"),
     "item_invis_sword": ("item_silver_edge",),
     "item_cyclone": ("item_wind_waker",),
+    "item_heavens_halberd": ("item_skypiercer",),
+    "item_meteor_hammer": ("item_starforge",),
+    "item_armlet": ("item_berserkers_sabatons",),
+    "item_vladmir": ("item_ristuls_devotion",),
 }
 
 

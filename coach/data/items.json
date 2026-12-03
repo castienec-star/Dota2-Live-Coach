@@ -1,10 +1,10 @@
 {
-"patch": "7.41",
+"patch": "7.42",
 "source": "https://github.com/odota/dotaconstants (build/items.json, MIT License)",
 "items": {
 "item_abyssal_blade": {
 "name": "Abyssal Blade",
-"cost": 6250
+"cost": 6150
 },
 "item_aeon_disk": {
 "name": "Aeon Disk",
@@ -12,7 +12,7 @@
 },
 "item_aether_lens": {
 "name": "Aether Lens",
-"cost": 2275
+"cost": 2100
 },
 "item_aghanims_shard": {
 "name": "Aghanim's Shard",
@@ -54,6 +54,10 @@
 "name": "Belt of Strength",
 "cost": 450
 },
+"item_berserkers_sabatons": {
+"name": "Sabatons of Mordiggian",
+"cost": 5950
+},
 "item_bfury": {
 "name": "Battle Fury",
 "cost": 3900
@@ -64,7 +68,7 @@
 },
 "item_blade_mail": {
 "name": "Blade Mail",
-"cost": 2400
+"cost": 2350
 },
 "item_blade_of_alacrity": {
 "name": "Blade of Alacrity",
@@ -90,13 +94,17 @@
 "name": "Blood Grenade",
 "cost": 50
 },
+"item_bloodslinger": {
+"name": "Bloodslinger",
+"cost": 925
+},
 "item_bloodstone": {
 "name": "Bloodstone",
 "cost": 4700
 },
 "item_bloodthorn": {
 "name": "Bloodthorn",
-"cost": 6400
+"cost": 6250
 },
 "item_boots": {
 "name": "Boots of Speed",
@@ -132,7 +140,11 @@
 },
 "item_butterfly": {
 "name": "Butterfly",
-"cost": 5450
+"cost": 5000
+},
+"item_caduceus": {
+"name": "Caduceus",
+"cost": 5400
 },
 "item_chainmail": {
 "name": "Chainmail",
@@ -324,7 +336,7 @@
 },
 "item_guardian_greaves": {
 "name": "Guardian Greaves",
-"cost": 4450
+"cost": 4350
 },
 "item_gungir": {
 "name": "Gleipnir",
@@ -348,7 +360,7 @@
 },
 "item_heavens_halberd": {
 "name": "Heaven's Halberd",
-"cost": 3300
+"cost": 2400
 },
 "item_helm_of_iron_will": {
 "name": "Helm of Iron Will",
@@ -392,11 +404,11 @@
 },
 "item_kaya": {
 "name": "Kaya",
-"cost": 2100
+"cost": 2000
 },
 "item_kaya_and_sange": {
 "name": "Kaya and Sange",
-"cost": 4200
+"cost": 4000
 },
 "item_lesser_crit": {
 "name": "Crystalys",
@@ -428,7 +440,7 @@
 },
 "item_manta": {
 "name": "Manta Style",
-"cost": 4650
+"cost": 4550
 },
 "item_mantle": {
 "name": "Mantle of Intelligence",
@@ -436,7 +448,7 @@
 },
 "item_mask_of_madness": {
 "name": "Mask of Madness",
-"cost": 1900
+"cost": 1800
 },
 "item_mekansm": {
 "name": "Mekansm",
@@ -444,7 +456,7 @@
 },
 "item_meteor_hammer": {
 "name": "Meteor Hammer",
-"cost": 2850
+"cost": 2750
 },
 "item_mithril_hammer": {
 "name": "Mithril Hammer",
@@ -468,15 +480,15 @@
 },
 "item_necronomicon": {
 "name": "Necronomicon",
-"cost": 2050
+"cost": 2700
 },
 "item_necronomicon_2": {
 "name": "Necronomicon",
-"cost": 3300
+"cost": 3950
 },
 "item_necronomicon_3": {
 "name": "Necronomicon",
-"cost": 4550
+"cost": 5200
 },
 "item_null_talisman": {
 "name": "Null Talisman",
@@ -500,7 +512,7 @@
 },
 "item_orb_of_corrosion": {
 "name": "Orb of Corrosion",
-"cost": 1050
+"cost": 880
 },
 "item_orb_of_frost": {
 "name": "Orb of Frost",
@@ -520,7 +532,7 @@
 },
 "item_pavise": {
 "name": "Pavise",
-"cost": 1350
+"cost": 1250
 },
 "item_pers": {
 "name": "Perseverance",
@@ -556,7 +568,7 @@
 },
 "item_quarterstaff": {
 "name": "Quarterstaff",
-"cost": 875
+"cost": 900
 },
 "item_quelling_blade": {
 "name": "Quelling Blade",
@@ -586,10 +598,6 @@
 "name": "Sacred Relic",
 "cost": 3400
 },
-"item_revenants_brooch": {
-"name": "Revenant's Brooch",
-"cost": 3300
-},
 "item_ring_of_basilius": {
 "name": "Ring of Basilius",
 "cost": 425
@@ -610,6 +618,10 @@
 "name": "Ring of Tarrasque",
 "cost": 1700
 },
+"item_ristuls_devotion": {
+"name": "Ristul's Devotion",
+"cost": 3800
+},
 "item_robe": {
 "name": "Robe of the Magi",
 "cost": 450
@@ -624,11 +636,11 @@
 },
 "item_sange": {
 "name": "Sange",
-"cost": 2100
+"cost": 2000
 },
 "item_sange_and_yasha": {
 "name": "Sange and Yasha",
-"cost": 4200
+"cost": 4000
 },
 "item_satanic": {
 "name": "Satanic",
@@ -657,6 +669,10 @@
 "item_skadi": {
 "name": "Eye of Skadi",
 "cost": 5900
+},
+"item_skypiercer": {
+"name": "Skypiercer",
+"cost": 6000
 },
 "item_slippers": {
 "name": "Slippers of Agility",
@@ -701,6 +717,10 @@
 "item_staff_of_wizardry": {
 "name": "Staff of Wizardry",
 "cost": 1000
+},
+"item_starforge": {
+"name": "Starforge",
+"cost": 6000
 },
 "item_stout_shield": {
 "name": "Stout Shield",
@@ -748,7 +768,7 @@
 },
 "item_trident": {
 "name": "Trident",
-"cost": 6301
+"cost": 6001
 },
 "item_ultimate_orb": {
 "name": "Ultimate Orb",
@@ -768,7 +788,7 @@
 },
 "item_urn_of_shadows": {
 "name": "Urn of Shadows",
-"cost": 825
+"cost": 875
 },
 "item_vanguard": {
 "name": "Vanguard",
@@ -828,11 +848,11 @@
 },
 "item_yasha": {
 "name": "Yasha",
-"cost": 2100
+"cost": 2000
 },
 "item_yasha_and_kaya": {
 "name": "Yasha and Kaya",
-"cost": 4200
+"cost": 4000
 }
 }
 }

@@ -14,24 +14,32 @@ stats) to pick from. A new tier replaces the old item, and tiers are crafted
 in order.
 
 How much Madstone you can hold is capped by game time, which is what makes
-each tier "open":
+each tier "open". Patch 7.42 cut the tiers from five to four and opens the
+first one at the horn:
 
-| Tier | Opens (normal) | Turbo |
-|---|---|---|
-| 1 | 5:00 | 2:30 |
-| 2 | 15:00 | 7:30 |
-| 3 | 25:00 | 12:30 |
-| 4 | 35:00 | 17:30 |
-| 5 | 60:00 | 30:00 |
+| Tier | Opens (normal) |
+|---|---|
+| 1 | 0:00 |
+| 2 | 15:00 |
+| 3 | 30:00 |
+| 4 | 50:00 |
 
-Source: [Liquipedia, Neutral Item](https://liquipedia.net/dota2/Neutral_Item)
-(checked 2026-10-31 for patch 7.41). Liquipedia's own page disagrees on the
-tier 1 cost (5 or 6 Madstone), so the coach never names a cost.
+Madstone is no longer capped from 65:00. Also new in 7.42: the artifacts you
+can be offered are picked at the start of the game (one from each of four
+pools per tier) and are listed in the Neutrals tab of the shop, so a player
+can look ahead at what their tier will offer.
+
+Source: the 7.42 patch notes (dotaconstants `build/patchnotes.json`, key
+`7_42`, "Neutral Items: Global Changes"; checked 2026-12-03). 7.41 opened
+tiers at 5, 15, 25, 35 and 60 minutes ([Liquipedia, Neutral
+Item](https://liquipedia.net/dota2/Neutral_Item)). Turbo times aren't in the
+notes, so the coach doesn't name them. Liquipedia disagreed on the tier 1
+cost, so the coach never names a cost.
 
 ## What a beginner should hear
 
 - New players miss the system entirely: the counter is small and the sound
-  is easy to lose in a fight. So at 5:00 the coach explains it once in one
+  is easy to lose in a fight. So when tier 1 opens (at the horn since 7.42) the coach explains it once in one
   sentence: clear camps for Madstone, click the flashing counter, pick one.
 - At later tiers a reminder to upgrade is enough; the same counter is used.
 - Supports get Madstone too (the ally share), so the reminder is for every
