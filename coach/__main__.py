@@ -289,6 +289,8 @@ TODAY_COMMANDS = ("today", "record")
 
 # Typed for "what hero should I learn?": "learn", "learn support".
 LEARN_COMMANDS = ("learn", "heroes")
+# Typed for "am I getting better?".
+TREND_COMMANDS = ("trend", "progress")
 
 # Typed to set or hear your rank: "rank archon", "mmr 2500".
 RANK_COMMANDS = ("rank", "mmr", "medal")
@@ -326,7 +328,7 @@ def read_typed_picks(coach: Coach, questions: TypedQuestions | None = None) -> N
     """Lets you type the draft in the coach window: "vs am cm lion pudge sf",
     "buy" for what to buy now, "how" for how you are doing, "focus" for the
     one thing to work on now, "today" for today's games, "learn" for heroes
-    to learn, "rank archon"
+    to learn, "trend" for whether you're getting better, "rank archon"
     to set your rank, the answer to
     a start-of-game question shown there, or any other question for the model."""
     advice = coach.advice
@@ -349,6 +351,9 @@ def read_typed_picks(coach: Coach, questions: TypedQuestions | None = None) -> N
             continue
         if command in LEARN_COMMANDS:
             print(learn_hero(coach, line), flush=True)
+            continue
+        if command in TREND_COMMANDS:
+            print(review_mod.trend_summary(coach.reviews, time.time()), flush=True)
             continue
         if command in RANK_COMMANDS and coach.advice is not None:
             print(tell(coach.advice.benchmarks.rank, line), flush=True)
@@ -498,7 +503,8 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         logging.info(
             'Type "buy" any time to hear what to buy now, "how" for how you are doing, '
             '"focus" for the one thing to work on now, "today" for how your games went today, '
-            'or "learn" (or "learn support") for heroes to learn'
+            '"learn" (or "learn support") for heroes to learn, '
+            'or "trend" for whether you are getting better'
         )
         logging.info('Type your rank to compare with players of your medal, e.g.  rank archon  or  mmr 2500')
         if chat is not None:
@@ -609,7 +615,7 @@ def cmd_learn_video(cfg: config_mod.Config, args: argparse.Namespace) -> int:
                                fmt=lessons_mod.CARD_SCHEMA)
     for video in found:
         print(f"Learning from {video.name}...", flush=True)
-        segments = lessons_mod.transcribe(video, args.whisper, args.language or None)
+        segments = lessons_mod.transcribe(video, args.whisper, args.language or None, args.device)
         lessons_mod.learn(video, cfg.app_dir, ask, segments, say=lambda text: print(text, flush=True))
     return 0
 
@@ -783,7 +789,7 @@ def cmd_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     heroes = HeroIndex()
     position = configured_position(cfg.pregame, summary.hero)
     support = review_mod.is_support(heroes.by_key(summary.hero), position)
-    print(review_mod.text(summary, review_mod.points(summary, support, items), heroes), end="")
+    print(review_mod.text(summary, review_mod.points(summary, support, items), heroes, support), end="")
     return 0
 
 
@@ -852,6 +858,8 @@ def main(argv: list[str] | None = None) -> int:
     p_learn.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
     p_learn.add_argument("--whisper", default="small", help="faster-whisper model: small, medium...")
     p_learn.add_argument("--language", default="", help='"en" or "es"; empty = detect')
+    p_learn.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
+                         help="where Whisper runs; auto falls back to the CPU without the CUDA libraries")
     p_export = sub.add_parser("export-lessons", help="the saved lessons as a training set (training/README.md)")
     p_export.add_argument("--out", type=Path, default=None, help="folder (default: training in the app folder)")
     p_refresh = sub.add_parser("refresh-items", help="save popular items per hero from OpenDota")
