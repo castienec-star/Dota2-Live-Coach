@@ -251,18 +251,19 @@ questions during the match.
 
 Item builds are per hero in the `[builds]` section of `coach.toml`, for
 example `luna = ["Power Treads", "Manta Style", "Black King Bar"]`. The coach
-comes with simple builds for the 70 or so heroes picked most from Herald to
-Ancient (Ancient Apparition, Anti-Mage, Axe, Bristleback, Crystal Maiden, Dark
-Willow, Dawnbreaker, Dazzle, Disruptor, Dragon Knight, Drow Ranger,
-Earthshaker, Ember Spirit, Faceless Void, Grimstroke, Hoodwink, Invoker,
-Jakiro, Juggernaut, Legion Commander, Lich, Lifestealer, Lina, Lion, Luna,
-Magnus, Nature's Prophet, Necrophos, Night Stalker, Ogre Magi, Outworld
-Destroyer, Phantom Assassin, Phantom Lancer, Pudge, Queen of Pain, Razor,
-Riki, Rubick, Shadow Fiend, Shadow Shaman, Silencer, Skywrath Mage, Slardar,
-Slark, Snapfire, Sniper, Spectre, Storm Spirit, Sven, Techies, Tidehunter,
-Timbersaw, Tinker, Undying, Ursa, Vengeful Spirit, Venomancer, Viper,
-Warlock, Weaver, Windranger, Winter Wyvern, Witch Doctor, Wraith King, Zeus
-and a few roaming supports). Every bundled build starts with boots. Any other hero gets the items real players build on it most, from
+comes with simple builds for the 80 or so heroes picked most from Herald to
+Ancient (Ancient Apparition, Anti-Mage, Arc Warden, Axe, Bristleback, Centaur
+Warrunner, Clinkz, Crystal Maiden, Dark Willow, Dawnbreaker, Dazzle, Death
+Prophet, Disruptor, Doom, Dragon Knight, Drow Ranger, Earthshaker, Ember
+Spirit, Faceless Void, Grimstroke, Hoodwink, Invoker, Jakiro, Juggernaut,
+Kunkka, Legion Commander, Lich, Lifestealer, Lina, Lion, Luna, Magnus, Marci,
+Monkey King, Nature's Prophet, Necrophos, Night Stalker, Ogre Magi, Outworld
+Destroyer, Phantom Assassin, Phantom Lancer, Phoenix, Pudge, Pugna, Queen of
+Pain, Razor, Riki, Rubick, Shadow Fiend, Shadow Shaman, Silencer, Skywrath
+Mage, Slardar, Slark, Snapfire, Sniper, Spectre, Storm Spirit, Sven, Techies,
+Templar Assassin, Tidehunter, Timbersaw, Tinker, Underlord, Undying, Ursa,
+Vengeful Spirit, Venomancer, Viper, Warlock, Weaver, Windranger, Winter
+Wyvern, Witch Doctor, Wraith King, Zeus and a few roaming supports). Every bundled build starts with boots. Any other hero gets the items real players build on it most, from
 OpenDota's public item popularity bundled in `coach/data/item_popularity.json`
 (fetched 2026-10-30, patch 7.41f): boots first, then the most bought big
 items of the mid and late game, leaving out bare components (Ultimate Orb,
@@ -498,7 +499,10 @@ with a local model (see below):
 - "How am I doing?" / "Am I ahead?": from 8 minutes on, whether you are
   ahead, even or behind for this point of the match, comparing your gold,
   experience and last hits per minute with public OpenDota numbers for your
-  hero (supports only by experience), and what to do about it. Numbers for
+  hero (supports only by experience), and what to do about it. As Nature's
+  Prophet (and Anti-Mage from 25 minutes), heroes that lose low-bracket games
+  by farming alone, an even or behind answer says to group up with your team
+  instead of to farm. Numbers for
   every hero come with the coach (fetched 2026-10-30, patch 7.41f); a hero
   added after that is read once from OpenDota if `opendota` is on in
   `[pregame]`, and without it the coach compares you roughly with cores or
@@ -595,6 +599,12 @@ with a local model (see below):
   reads the coach's own review files in `reviews\`, so games played with
   the coach closed don't count. No microphone? Type `today` in the coach
   window.
+- "Am I getting better?" (or "am I improving?", "how was my week?"), any
+  time: your deaths per game over your last five games against the five
+  before, and your last hits at 10 minutes in the games you played as a
+  core, with "you're getting better" when one of them improved, or one
+  thing to try when you're dying more. It needs at least four match
+  reviews in `reviews\`. No microphone? Type `trend` in the coach window.
 - "Can I buy back?": the buyback cost against your gold, or its cooldown.
 - "When is the next rune?": the next power rune, gold runes and wisdom
   shrines.

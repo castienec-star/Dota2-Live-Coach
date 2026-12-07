@@ -159,8 +159,52 @@ CLAUDE.md).
     checked against `item_popularity.json`. The five that lose more than
     they win at these medals (Timbersaw, Weaver, Tinker, Storm Spirit, Ember
     Spirit, 44 to 49%) get Dragon Lance, Blink Dagger or a Black King Bar
-    before late damage. Next batch: Centaur Warrunner, Templar Assassin,
-    Arc Warden, Monkey King and the heroes after them.
+    before late damage. Next batch: item 23.
+23. [x] **Builds for the fourth batch.** The next 12 most-picked heroes from
+    Herald to Ancient still on the fallback. *Why:* same as item 20; each is
+    in about 3% of low-bracket matches. Done: Doom, Centaur Warrunner,
+    Templar Assassin, Monkey King, Arc Warden, Death Prophet, Underlord,
+    Kunkka, Clinkz, Phoenix, Marci and Pugna, ranked by picks summed over
+    all six medals Herald to Ancient in `hero_stats.json` and checked
+    against `item_popularity.json`. The five that lose more than they win
+    at these medals (Doom, Templar Assassin, Monkey King, Death Prophet,
+    Underlord, 45 to 49%) get range, Blink Dagger or a Black King Bar
+    before late items. Next batch: Chaos Knight, Keeper of the Light,
+    Ringmaster, Gyrocopter and the heroes after them.
+
+From the 2026-11-08 research run (`docs/strategy/objectives.md`,
+`docs/strategy/support-play.md`):
+
+24. [ ] **Check when tier 1 neutral items open.** Two 7.41 patch-note
+    summaries say tier 1 opens at 0:00 (was 5:00); Liquipedia said 5:00.
+    Castien: in one real match, does the Madstone counter offer a tier 1
+    item before 5:00? If yes, move the first neutral line (the one that
+    explains crafting) to about 2:00, after the first camps, and fix the
+    tables in README and `neutral-items.md`. *Why:* a coach that says
+    "neutral items are open" three minutes late looks out of date to a
+    paying player.
+25. [ ] **Say the later wisdom shrines are bigger.** In 7.41 shrines give
+    200, then 500, then 800 experience. At 14:00 and 21:00 the shrine line
+    adds "this one is worth more, take it with a teammate". Clock only.
+    *Why:* low-bracket players learn at 7:00 that the shrine is small and
+    then skip the ones worth two to four times more.
+26. [ ] **Tormentors at 20:00.** Fold them into the 20:00 Roshan line ("The
+    Tormentors are up and Roshan matters now: after a won fight, take one
+    with three or four teammates instead of farming"), and once at 30:00
+    note the stronger creep waves. *Why:* a free Aghanim's Shard for the
+    poorest teammate is the easiest objective in the game and Herald teams
+    leave both on the map for 20 minutes.
+27. [ ] **Support nudges: pull and wards.** For positions 4 and 5 only: "pull
+    the small camp now" at about :13 when the hero stands near its own easy
+    camp in the laning phase (beginner mode, a few times a match), and "you
+    have no ward, buy one" when no observer ward has been in the inventory
+    for a few minutes. *Why:* supports hear almost nothing from the coach
+    today, and the side with any vision wins low-bracket fights.
+28. [x] **Aegis means push.** When `item_aegis` appears in the player's own
+    items, say once "You have the Aegis: take high ground with your whole
+    team now, not farm." *Why:* low-bracket teams take Roshan and then split
+    up to farm, wasting the one item that wins the base fight. GSI shows
+    the player's own items, so this keeps the fair-play rule.
 
 ## Ideas to look at later
 
@@ -195,14 +239,18 @@ CLAUDE.md).
 - Last-hit pace, next steps (item 4 is done in `coach/rules/last_hits.py`):
   count denies too ("and 6 denies, nice") once the coach knows the lane
   matchup. Comparing with last game is done (the 10:00 line and the review's
-  opening line); next, a trend over the last five games ("your last hits
-  at 10 minutes went from 15 to 28 this week").
+  opening line), and so is the trend over the last five games ("am I
+  getting better?", typed `trend`, `review.trend_summary`).
 - Skill build reminders per hero (for example "max your first spell"),
   from public data.
 - Spoken item timing goals per hero ("aim for Battle Fury by 15 minutes").
-- A weekly progress summary from the player's own recordings (deaths per
-  game falling, last hits rising). The post-game review (item 3) already
-  writes one text file per match in `reviews/`; the summary can compare them.
+- Done: "Am I getting better?" (voice, or typed `trend`): deaths per game
+  and core last hits at 10:00 over the last five saved reviews against the
+  five before (`review.trend_summary`, backed by
+  `docs/strategy/post-game-review.md`). Next: say it unasked once a week,
+  at the end of the first review of a new week, when the player improved
+  (praise only, never "you got worse" unasked); and show the same two
+  numbers as a small chart on the app's Progress page.
 - Post-game review, next steps: name the hero the player died to most when
   they told the coach (in-match answers), compare item timings with the
   hero's public popular-item timings instead of one 20-minute rule. Saying
@@ -232,9 +280,14 @@ CLAUDE.md).
   for the player's role that win at their own medal (Wraith King, Dragon
   Knight, Witch Doctor, Crystal Maiden in 7.41f, `low-bracket-meta.md`),
   from `coach/data/hero_stats.json` once PR #70's refresh has run.
-- Hero-aware 15:00 check: for heroes that lose by farming alone (Nature's
-  Prophet 43 to 46% at every medal), say "group up with your team now"
-  instead of a farm line.
+- Done: hero-aware 15:00 and 25:00 check. Nature's Prophet (43 to 46% at
+  every medal), and Anti-Mage from 25:00, hear "group up with your team and
+  join the next fight" instead of a farm line when even or behind, in the
+  check and in "how am I doing?" (`LONE_FARMERS` in `coach/benchmarks.py`).
+  Next: other heroes whose win rate falls when they farm alone, picked from
+  the per-medal numbers in `coach/data/brackets.json`; and for a core who
+  told the coach "we're losing fights", say to fight together near a tower
+  rather than farm.
 - Done: "Aegis means push" (item 28 in the research PR #103): when the
   Aegis appears in the player's own inventory, "take high ground with your
   whole team now, don't go farm", and a minute before it runs out a last
