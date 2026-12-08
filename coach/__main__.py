@@ -881,6 +881,26 @@ def cmd_app(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+LOG_DIR = "logs"
+
+
+def log_to_file(app_dir: Path, command: str) -> Path | None:
+    """Also write the log to <app dir>/logs/<command>.log (dated lines, kept
+    small), so a run can be checked after the console window is gone."""
+    from logging.handlers import RotatingFileHandler
+
+    path = app_dir / LOG_DIR / f"{command}.log"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handler = RotatingFileHandler(path, maxBytes=2_000_000, backupCount=2, encoding="utf-8")
+    except OSError as exc:
+        logging.warning("No log file (%s)", exc)
+        return None
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    logging.getLogger().addHandler(handler)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="coach", description="Dota 2 Live Coach")
     parser.add_argument("--config", type=Path, help="path to a coach.toml")
@@ -946,6 +966,7 @@ def main(argv: list[str] | None = None) -> int:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     cfg = config_mod.load(args.config)
+    log_to_file(cfg.app_dir, args.command or "run")
     i18n.set_language(cfg.language)
     commands = {
         "run": cmd_run,
