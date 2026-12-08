@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import functools
+import json
 import logging
 import subprocess
 import sys
@@ -38,6 +39,7 @@ from .replay import replay
 from . import replay_review as replay_review_mod
 from . import replay_notes as replay_notes_mod
 from . import hero_window as hero_window_mod
+from . import dialogue as dialogue_mod
 from . import progress as progress_mod
 from .rank import PoliteGet
 from . import vision
@@ -466,6 +468,7 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         notes_of(coach),
         lambda: coach.state.current,
         bracket=bracket_of(benchmarks),
+        style=dialogue_mod.style_block(dialogue_mod.load(cfg.app_dir), ("question", "check-in", "praise"), 4),
     )
     coach.chat = chat
     if questions is not None and chat is not None:
@@ -622,6 +625,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         guided=args.guided, notes=notes, prepare=args.prepare,
         sample=cfg.app_dir / LOG_DIR / "replay-gsi-sample.json",
         deep_file=cfg.app_dir / replay_review_mod.DEEP_FILE,
+        dialogue=dialogue_mod.load(cfg.app_dir),
         # Preparing has no hurry: more frames for each look.
         frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS and not args.prepare
                                         else replay_review_mod.FRAMES_PER_LOOK),
@@ -725,6 +729,31 @@ def cmd_learn_screen(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         screen_learn.cleanup(rec)
     else:
         print(f"Recording kept in {rec.folder} (remake its lessons with --again \"{name}\")", flush=True)
+    return 0
+
+
+def cmd_learn_dialogue(cfg: config_mod.Config, args: argparse.Namespace) -> int:
+    """How the coach in a kept learn-screen recording talks to the student."""
+    from . import screen_learn
+
+    rec = screen_learn.Recording(cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(args.name))
+    if not rec.audio.exists():
+        print(f"No kept recording named {args.name!r} in {rec.folder.parent}")
+        return 1
+    url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
+    if vision.installed(args.model, url) is not True:
+        print(f"Needs Ollama running with {args.model}: ollama pull {args.model}")
+        return 1
+    saved = rec.folder / "transcript.json"
+    if saved.exists():
+        segments = [tuple(s) for s in json.loads(saved.read_text(encoding="utf-8"))]
+    else:
+        print("Writing down the session...", flush=True)
+        segments = lessons_mod.transcribe(rec.audio, args.whisper, args.language or None, args.device)
+        saved.write_text(json.dumps(segments), encoding="utf-8")
+    ask = vision.ollama_vision(args.model, url, 240, dialogue_mod.SYSTEM, num_predict=700, fmt=dialogue_mod.SCHEMA)
+    path = dialogue_mod.learn(args.name, cfg.app_dir, ask, segments, say=lambda text: print(text, flush=True))
+    print(f"Saved the coach's moves to {path}")
     return 0
 
 
@@ -1005,6 +1034,12 @@ def main(argv: list[str] | None = None) -> int:
     p_screen.add_argument("--whisper", default="medium", help="faster-whisper model: small (faster), medium, large-v3")
     p_screen.add_argument("--language", default="", help='"en" or "es"; empty = detect')
     p_screen.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    p_dialogue = sub.add_parser("learn-dialogue", help="how the coach in a kept learn-screen recording talks to the student")
+    p_dialogue.add_argument("name", help="the recording's name, as given to learn-screen")
+    p_dialogue.add_argument("--model", default=vision.BIG_MODEL, help="an Ollama model that reads the transcript")
+    p_dialogue.add_argument("--whisper", default="medium")
+    p_dialogue.add_argument("--language", default="")
+    p_dialogue.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p_export = sub.add_parser("export-lessons", help="the saved lessons as a training set (training/README.md)")
     p_export.add_argument("--out", type=Path, default=None, help="folder (default: training in the app folder)")
     p_refresh = sub.add_parser("refresh-items", help="save popular items per hero from OpenDota")
@@ -1041,6 +1076,7 @@ def main(argv: list[str] | None = None) -> int:
         "replay-review": cmd_replay_review,
         "learn-video": cmd_learn_video,
         "learn-screen": cmd_learn_screen,
+        "learn-dialogue": cmd_learn_dialogue,
         "export-lessons": cmd_export_lessons,
         "refresh-items": cmd_refresh_items,
         "refresh-benchmarks": cmd_refresh_benchmarks,

@@ -36,6 +36,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from . import dialogue as dialogue_mod
 from . import lessons as lessons_mod
 from .replay_notes import Note, Notes
 from .replay_view import ScreenGate, find_slot, is_own_match, is_spectating, own_payload
@@ -184,6 +185,7 @@ class ReplayReview:
         prepare: bool = False,
         sample: Path | None = None,
         deep_file: Path | None = None,
+        dialogue: list[dict] | None = None,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -228,6 +230,8 @@ class ReplayReview:
         self._last_frame = -FRAME_EVERY
         self._told: set[str] = set()
         self._focus = -1
+        self.dialogue = dialogue or []  # a real coach's lines, for the tone (coach/dialogue.py)
+        self._dialogue_said = [x for m in self.dialogue for x in _sentences(m.get("said", ""))]
         self.deep_file = deep_file  # the window's in-depth button drops this file
         self.sample = sample  # the first replay update is saved here, to check Dota's field names
         self.lead: int | None = None  # the team's net worth lead now, and at the last look
@@ -586,7 +590,7 @@ class ReplayReview:
         kept: list[str] = []
         for x in _sentences(reply):  # neither said before nor twice in this reply, nor an example
             if not any(difflib.SequenceMatcher(None, _words(x), _words(o)).ratio() >= SAME for o in said + kept) \
-                    and not copied(x):
+                    and not copied(x) and not self._copies_dialogue(x):
                 kept.append(x)
         keep = " ".join(kept)
         return "" if not keep or self.repeats(keep) else keep
@@ -600,6 +604,11 @@ class ReplayReview:
             return False
         last = _words(parts[-1])
         return not any(difflib.SequenceMatcher(None, last, _words(k)).ratio() >= SAME for k in _sentences(fresh))
+
+    def _copies_dialogue(self, sentence: str) -> bool:
+        words = _words(sentence)
+        return len(words) >= 5 and any(
+            difflib.SequenceMatcher(None, words, _words(x)).ratio() >= COPIED for x in self._dialogue_said)
 
     def repeats(self, reply: str) -> bool:
         words = _words(reply)
@@ -628,6 +637,9 @@ class ReplayReview:
              if reason == KILL and s.clock_time is not None else ""),
             f"This time, look most at: {self.focus()}." if reason == REGULAR else "",
         ]
+        style = dialogue_mod.style_block(self.dialogue, ("correction", "praise", "instruction"), 2)
+        if style:
+            facts.append(style)
         examples = lessons_mod.matching(self.lessons, reason, stage_name(s.clock_time))
         if examples:
             facts.append("A real coach's lessons from similar moments, for how to think about it "
