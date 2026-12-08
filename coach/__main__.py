@@ -463,6 +463,9 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         bracket=bracket_of(benchmarks),
     )
     coach.chat = chat
+    if questions is not None and chat is not None:
+        # "How's the game going?": the answer goes to the model, then the talk goes on.
+        questions.talk = lambda asked, said: chat(said, coach.state.current, asked=asked)
     # Keeps "what should I buy?" ready, and says when the pick changes.
     coach.listeners.append(Engine(item_advisor.watch(cfg.items, advice), speaker.say, prioritized=True))
     listening = voice.start(
@@ -898,7 +901,7 @@ def main(argv: list[str] | None = None) -> int:
     p_screen = sub.add_parser("learn-screen", help="lessons from a coaching video you play on screen (YouTube)")
     p_screen.add_argument("name", nargs="?", default="", help="the video's name, for the lessons folder")
     p_screen.add_argument("--minutes", type=float, default=0, help="stop after this long (0 = when the video ends)")
-    p_screen.add_argument("--idle", type=float, default=45, help="seconds of silence that end the recording")
+    p_screen.add_argument("--idle", type=float, default=10, help="seconds of silence that end the recording")
     p_screen.add_argument("--wait", type=int, default=10, help="seconds to start the video before recording")
     p_screen.add_argument("--keep", action="store_true", help="keep the recording after the lessons are made")
     p_screen.add_argument("--vision-model", default=vision.DEFAULT_MODEL)

@@ -56,7 +56,7 @@ def test_prompt_has_own_data_build_lineup_notes_and_question(snap):
     assert "Teammates: Crystal Maiden" in prompt
     assert "Enemies: Lina, Lion" in prompt
     assert "their lane was lost; Lion has Glimmer Cape" in prompt
-    assert prompt.endswith("The player asks: how do I play against Lina?")
+    assert prompt.endswith("The player says: how do I play against Lina?")
 
 
 def test_unknown_lineup_is_said_and_before_the_game(snap):
@@ -81,11 +81,22 @@ def test_follow_ups_see_earlier_questions_this_match_only(snap):
 
 
 def test_history_keeps_the_last_few(snap):
-    model = FakeModel(*[f"Answer {n}." for n in range(5)])
+    model = FakeModel(*[f"Answer {n}." for n in range(8)])
     chat = Chat(model)
-    for n in range(5):
+    for n in range(8):
         chat(f"question {n}", snap)
-    assert [q for q, _ in chat.history] == ["question 2", "question 3", "question 4"]
+    assert [q for q, _ in chat.history] == [f"question {n}" for n in range(2, 8)]
+
+
+def test_an_answer_to_the_coachs_question_keeps_the_question(snap):
+    model = FakeModel("Then stay with your team.", "Buy a Black King Bar.")
+    chat = Chat(model)
+    chat("we keep losing fights", snap, asked="How's the game going?")
+    assert "- You: How's the game going?" in model.prompts[0]
+    assert model.prompts[0].endswith("The player says: we keep losing fights")
+    chat("what should I do then?", snap)
+    assert "- Player: we keep losing fights" in model.prompts[1]
+    assert "- You: Then stay with your team." in model.prompts[1]
 
 
 def test_reply_naming_a_hero_nobody_told_is_dropped(snap):
@@ -154,7 +165,7 @@ def test_ollama_chat_through_the_fake_server(snap, fake_chat_ollama):
     body = received[0]
     assert body["model"] == "llama3.2:3b"
     assert body["messages"][0]["content"] == chat_mod.SYSTEM_PROMPT
-    assert "The player asks: how do I last hit better?" in body["messages"][1]["content"]
+    assert "The player says: how do I last hit better?" in body["messages"][1]["content"]
 
 
 @pytest.fixture

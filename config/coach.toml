@@ -65,6 +65,16 @@ start_questions = true
 game_questions = true
 # Shortest gap between two of those questions, in game seconds.
 question_every = 300
+# Talk with the coach. After it answers you, it beeps and listens again for
+# follow_up seconds (no wake word), so you can reply or ask "and then?"; stay
+# quiet to end the talk. 0 turns that off. From check_in_at minutes, every
+# check_in_every minutes at a calm moment, it also asks "how's the game going?"
+# and gives advice for what you tell it (it may ask you something back). Needs
+# chat (the model) below. Set check_in = false to turn those questions off.
+follow_up = 6
+check_in = true
+check_in_at = 15
+check_in_every = 8
 # Questions the coach has no built-in answer for ("how do I play against
 # Pudge?") go to the death tips' model (provider and ollama_model under
 # [reminders.death_tip]), with your own hero's numbers, your build and what you

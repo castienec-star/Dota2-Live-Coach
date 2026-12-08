@@ -366,6 +366,11 @@ class VoiceLoop:
     itself up), and chime() tells the player it is listening. pending()
     returns a question the coach wants to ask the player (no wake word
     needed), such as the start-of-game questions.
+
+    After answering a question (and after an open question such as "how's
+    the game going?") it beeps and listens again for follow_up seconds, no
+    wake word needed, so the player can keep talking: "and after that?".
+    Silence ends the conversation; so do turns replies in a row.
     """
 
     def __init__(
@@ -381,6 +386,8 @@ class VoiceLoop:
         wake_word: str = "",
         clock: Callable[[], float] = time.monotonic,
         pending: Callable[[], Question | None] = lambda: None,
+        follow_up: float = 6.0,
+        turns: int = 4,
     ) -> None:
         self.wake = wake
         self.transcribe = transcribe
@@ -397,6 +404,15 @@ class VoiceLoop:
         self.answer_endpointer = Endpointer(
             self.endpointer.level, wait=5.0, silence=1.0, max_seconds=max(10.0, self.endpointer.max_seconds)
         )
+        # A follow-up can be a longer sentence: "we lost the fight mid, they have Black King Bar".
+        self.follow_up = follow_up
+        self.turns = turns
+        self.follow_endpointer = Endpointer(
+            self.endpointer.level,
+            wait=follow_up,
+            silence=1.0,
+            max_seconds=max(8.0, self.endpointer.max_seconds),
+        )
         self._ready_at = 0.0
 
     def run(self, frames: Iterable[bytes]) -> None:
@@ -409,21 +425,23 @@ class VoiceLoop:
                 continue
             question = self.pending()
             if question is not None:
-                self.put(question, stream)
+                if self.put(question, stream) and question.talk:
+                    self.converse(stream)
                 continue  # the next question follows straight on
             if woke:
                 self.chime()
-                self.ask(self.endpointer.collect(stream))
+                if self.ask(self.endpointer.collect(stream)):
+                    self.converse(stream)
             else:
                 continue
             self._ready_at = self.clock() + self.cooldown
 
-    def put(self, question: Question, stream: Iterator[bytes]) -> None:
-        """Ask the player a question, then listen for the answer."""
+    def put(self, question: Question, stream: Iterator[bytes]) -> bool:
+        """Ask the player a question, then listen for the answer; True when
+        the coach replied."""
         self.say(question.text)
-        while self.busy():  # wait until the question has been spoken
-            if next(stream, None) is None:
-                return
+        if not self._wait(stream):
+            return False
         self.chime()
         audio = self.answer_endpointer.collect(stream)
         text = self._clean(self.transcribe(audio)) if audio else ""
@@ -436,6 +454,26 @@ class VoiceLoop:
             reply = None
         if reply:
             self.say(reply)
+        return bool(reply)
+
+    def _wait(self, stream: Iterator[bytes]) -> bool:
+        """Wait until the coach has finished talking; False when the microphone stopped."""
+        while self.busy():
+            if next(stream, None) is None:
+                return False
+        return True
+
+    def converse(self, stream: Iterator[bytes]) -> None:
+        """Keep listening after a reply, without the wake word, until the
+        player stays quiet for follow_up seconds or turns replies were said."""
+        if self.follow_up <= 0:
+            return
+        for _ in range(self.turns):
+            if not self._wait(stream):
+                return
+            self.chime()
+            if not self.ask(self.follow_endpointer.collect(stream)):
+                return
 
     def _clean(self, text: str) -> str:
         if self.wake_word:
@@ -444,16 +482,18 @@ class VoiceLoop:
             text = re.sub(pattern, "", text, flags=re.IGNORECASE)
         return text.strip(" .,!?")
 
-    def ask(self, audio: bytes) -> None:
+    def ask(self, audio: bytes) -> bool:
+        """Answer what the player said; True when the coach replied."""
         if not audio:
-            return
+            return False
         text = self._clean(self.transcribe(audio))
         if not text:
-            return
+            return False
         log.info("You asked: %s", text)
         reply = self.answer(text)
         if reply:
             self.say(reply)
+        return bool(reply)
 
 
 class VoskWakeWord:
@@ -572,6 +612,7 @@ def start(
         cooldown=float(settings.get("cooldown", 3)),
         wake_word=wake_word,
         pending=pending or (lambda: None),
+        follow_up=float(settings.get("follow_up", 6)),
     )
 
     def run() -> None:

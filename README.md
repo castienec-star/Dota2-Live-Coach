@@ -123,8 +123,9 @@ the coach watch and listen along:
 py -m coach learn-screen "Lane review by a coach"
 ```
 
-Start the video full screen within 10 seconds. It saves four frames a second and
-the sound the PC plays, stops when the video has been quiet for 45 seconds
+Start the video full screen, on your main display, within 10 seconds
+(black bars around it, as on an ultrawide screen, are cut off). It saves four frames a second and
+the sound the PC plays, stops when the video has been silent for 10 seconds
 (or on Ctrl+C), then makes lesson cards the same way. The recording is
 deleted once the lessons are saved. Never run it during a match of your own.
 
@@ -648,6 +649,17 @@ of health isn't said at all. Without Ollama running (or slower than
 `chat = false` under `[listen]` to turn this off; it uses the death tips'
 `provider`, so `provider = "builtin"` turns it off too. No microphone? Type
 the question in the coach window instead, e.g. `how do I play against pudge`.
+
+It's a conversation, not one question at a time. After each answer the coach
+beeps and listens again for `follow_up` seconds (6 by default), with no wake
+word, so you can reply, say what you see or ask "and then?"; stay quiet and
+the talk ends. When good advice needs something it can't see (what the
+enemies bought, how the last fight went), the model may ask you back. From
+15:00, every 8 minutes at a calm moment, the coach also starts the talk
+itself: "How's the game going? Tell me what's happening and I'll help."
+Whatever you say goes to the model, which answers for your situation.
+Turn that question off with `check_in = false`, or the listening after
+answers with `follow_up = 0`.
 
 The chat also knows this patch's win rate of your hero and every hero you
 told it about, in public games of your own rank bracket over the last week

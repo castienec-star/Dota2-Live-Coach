@@ -153,3 +153,13 @@ def test_trained_lists_only_coach_models(monkeypatch):
                                   {"name": "dota-coach-vision-v2:latest"}]}).encode()
     monkeypatch.setattr(vision.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(body))
     assert vision.trained("http://x") == ["dota-coach-vision", "dota-coach-vision-v2"]
+
+
+def test_export_leaves_out_patch_bound_advice(tmp_path):
+    folder = tmp_path / "lessons" / "old-video"
+    folder.mkdir(parents=True)
+    for n, line in enumerate(["Pick the second facet for lane.", "You stayed too far from your creeps."], 1):
+        (folder / f"{n:03d}-0.jpg").write_bytes(b"img")
+        lesson = Lesson("s", "p", "w", "a", line=line, frames=[f"{n:03d}-0.jpg"])
+        (folder / f"{n:03d}.json").write_text(json.dumps(lessons.asdict(lesson)))
+    assert lessons.export(tmp_path, tmp_path / "out", holdout=0) == (1, 0)
