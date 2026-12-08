@@ -11,6 +11,9 @@
   One exception (Castien, 2026-11-06): replay review may capture the screen,
   only while GSI reports a replay (`coach/replay_view.py` ScreenGate), and
   still coaches the player's own hero only.
+  A second exception (Castien, 2026-12-07): `learn-screen` records the
+  screen and the speakers while the user plays a coaching video, only while
+  that command runs, never for a match.
 
 ## How to keep working (Castien, 2026-10-29)
 

@@ -30,15 +30,22 @@ py -m coach export-lessons --out "C:\coach-training"
 This writes `train.jsonl`, `test.jsonl` (every tenth lesson of each video,
 kept out of training to check the result) and `images\`.
 
-## 3. Train (NVIDIA GPU with 16 GB or more, or a cloud GPU)
+## 3. Train (your own NVIDIA GPU with 16 GB or more)
 
-On Linux or WSL with CUDA, or a rented GPU (an RTX 4090 or A100 on RunPod or
-similar costs a few dollars for a run of 1 to 3 hours):
+Works on Windows directly (checked on an RTX 5090 Laptop GPU, 24 GB: the
+model takes about 7 GB, training peaks under 10 GB), in a Python 3.12 venv:
 
 ```
-pip install unsloth
-python training/train_vision_lora.py --data /path/to/coach-training --out dota-coach-lora
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -e .
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install unsloth "pandas<3"
+python training\train_vision_lora.py --data C:\coach-training --out dota-coach-lora
 ```
+
+`pandas<3`: Windows Smart App Control blocked a DLL of pandas 3. If it
+blocks another package, pin an older version of it, or train in WSL2.
 
 It trains a LoRA adapter on the language side (the model already reads the
 game; it learns the judgement), and saves a merged model in
@@ -46,23 +53,22 @@ game; it learns the judgement), and saves a merged model in
 
 ## 4. Load it into Ollama
 
-Convert the merged model with llama.cpp (the model and its vision part are
-two files), then create an Ollama model from them:
+Ollama can import the merged model folder directly. `Modelfile`:
+
+```
+FROM ./dota-coach-lora/merged
+```
+
+```
+ollama create dota-coach-vision -f Modelfile --quantize q8_0
+```
+
+If your Ollama can't import it, convert it with llama.cpp first (the model
+and its vision part are two files) and point the Modelfile at both:
 
 ```
 python llama.cpp/convert_hf_to_gguf.py dota-coach-lora/merged --outfile dota-coach.gguf --outtype q8_0
 python llama.cpp/convert_hf_to_gguf.py dota-coach-lora/merged --mmproj --outfile dota-coach-mmproj.gguf
-```
-
-`Modelfile`:
-
-```
-FROM ./dota-coach.gguf
-FROM ./dota-coach-mmproj.gguf
-```
-
-```
-ollama create dota-coach-vision -f Modelfile
 ```
 
 Then pick it in Replay review, or run
