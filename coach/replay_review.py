@@ -120,6 +120,10 @@ hero died. Never call last hits kills.
 - If this moment is worth watching again (a mistake that cost a death, a \
 tower or a lot of farm, or a really good play), start your answer with \
 IMPORTANT: and then the comment.
+- Name the concrete cause and effect in plain Dota words: who or what hit \
+the player (the enemy hero's harass, creep aggro, the tower) and what it cost \
+(health, a death, missed last hits). Never vague phrases like "vulnerable to \
+last hits" or "leaving yourself exposed".
 - Don't repeat a point you already made, even in other words.
 - The examples above only show the style: never say them, talk about what \
 these frames show.
@@ -311,6 +315,12 @@ class ReplayReview:
         if not fresh:
             log.info("Replay review: dropped a repeat (%s): %s", took, reply)
             return
+        if fresh != reply and self.lost_fix(reply, fresh):
+            # "You stood too close to the creeps" without its "backing off
+            # would have..." says what went wrong but not why or what to do
+            # (Castien's replay test): drop the half comment.
+            log.info("Replay review: dropped a repeat (%s): %s", took, reply)
+            return
         if fresh != reply:
             log.info("Replay review: cut repeated parts (%s): %s", took, reply)
             reply = fresh
@@ -394,6 +404,16 @@ class ReplayReview:
                 kept.append(x)
         keep = " ".join(kept)
         return "" if not keep or self.repeats(keep) else keep
+
+    @staticmethod
+    def lost_fix(reply: str, fresh: str) -> bool:
+        """True when the cut took the reply's last sentence, which is where
+        the coach says what would have been better."""
+        parts = _sentences(reply.split("|")[0].strip())
+        if len(parts) < 2:
+            return False
+        last = _words(parts[-1])
+        return not any(difflib.SequenceMatcher(None, last, _words(k)).ratio() >= SAME for k in _sentences(fresh))
 
     def repeats(self, reply: str) -> bool:
         words = _words(reply)

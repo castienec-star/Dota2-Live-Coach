@@ -338,3 +338,20 @@ def test_an_important_moment_says_to_go_back_to_it():
     assert rig.review.look("regular") is False  # waits for the player to go back
     rig.send(replay(clock=200))  # rewound
     assert rig.review._hold_until is None
+
+
+def test_a_mistake_without_its_fix_is_not_said():
+    from coach.replay_review import ReplayReview
+    # Castien's replay test: the "backing off" half was an old point, and
+    # "you stood too close ... vulnerable" alone made no sense.
+    reply = ("You stood too close to the enemy creeps and took their aggro. "
+             "Backing off to your own creeps would have kept you safe.")
+    assert ReplayReview.lost_fix(reply, "You stood too close to the enemy creeps and took their aggro.")
+    assert not ReplayReview.lost_fix(reply, "Backing off to your own creeps would have kept you safe.")
+    assert not ReplayReview.lost_fix("Nice deny on the creep. Then you stood too close. Nice deny on the creep.",
+                                     "Nice deny on the creep. Then you stood too close.")
+
+
+def test_the_prompt_asks_for_a_concrete_cause():
+    from coach.replay_review import SYSTEM
+    assert "creep aggro" in SYSTEM and "vulnerable to last hits" in SYSTEM
