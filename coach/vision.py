@@ -63,8 +63,15 @@ def grab_screen(max_width: int = MAX_WIDTH, crop_bars: bool = False) -> Frame | 
 
 
 def without_bars(image, dark: int = 16, min_share: float = 0.25):
-    """The image without the black bars around it; unchanged when what is
-    left would be tiny (a dark scene, a black screen)."""
+    """The image without the bars around a video; unchanged when what is
+    left would be tiny (a dark scene, a black screen). On a screen wider
+    than 16:9 a full-screen video fills the height in the middle, so the
+    middle 16:9 is kept, whatever YouTube draws beside it (its "ambient
+    mode" glow isn't black)."""
+    if image.width * 9 > image.height * 16 * 1.05:
+        keep = round(image.height * 16 / 9)
+        left = (image.width - keep) // 2
+        image = image.crop((left, 0, left + keep, image.height))
     mask = image.convert("L").point(lambda v: 255 if v > dark else 0)
     box = mask.getbbox()
     if not box:
