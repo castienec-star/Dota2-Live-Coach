@@ -56,6 +56,8 @@ def test_poll_reads_the_followed_hero_and_problems(tmp_path):
         Event("log", "Replay review: following your hero juggernaut", "20:00:01"),
         Event("log", "Replay review: can't tell which hero is yours yet. Pick your hero.", "20:00:02"),
         Event("said", "Back off now.", "20:00:03"),
+        Event("log", "Replay review: dropped a repeat (9 s): Back off now.", "20:00:04"),
+        Event("log", "Replay review: looked (regular), nothing stood out (8 s)", "20:00:05"),
     ]
     out = api.poll()
     assert out["following"] == "Juggernaut"

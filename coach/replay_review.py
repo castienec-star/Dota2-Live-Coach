@@ -108,6 +108,8 @@ have nothing to do with farming, last hits or denies. Potions and other \
 items are for health, mana, fights and escapes. Only mention using an item \
 when it would have changed a fight or a death, for example dying with wand \
 charges still unused.
+- When you talk about last hits or denies, use the game totals for the game \
+time ("27 last hits at 8:00"), never only the change in these seconds.
 - Last hits are creeps the player finished for gold. A kill means an enemy \
 hero died. Never call last hits kills.
 - If nothing clearly went wrong and nothing stood out as well played, answer only: skip
@@ -458,8 +460,13 @@ def numbers(snaps: list[Snapshot]) -> str:
     parts = [f"health {a.health_percent:.0f}% to {b.health_percent:.0f}%"]
     if b.max_mana:
         parts.append(f"mana {100 * a.mana / max(a.max_mana, 1):.0f}% to {100 * b.mana / b.max_mana:.0f}%")
-    parts.append(f"last hits {a.last_hits} to {b.last_hits}")
-    parts.append(f"denies {a.denies} to {b.denies}")
+    # Totals for the game so far first (Castien: "27 last hits at 8:00", not
+    # "5 more in the last seconds"), then what changed in these seconds.
+    totals = f"Totals at {clock(b)}: {b.last_hits} last hits, {b.denies} denies, {b.kills}/{b.deaths}/{b.assists}."
+    if b.last_hits != a.last_hits:
+        parts.append(f"{b.last_hits - a.last_hits:+d} last hits")
+    if b.denies != a.denies:
+        parts.append(f"{b.denies - a.denies:+d} denies")
     parts.append(f"gold {a.gold} to {b.gold}")
     deaths = b.deaths - a.deaths
     if deaths > 0 or not b.alive:
@@ -467,7 +474,7 @@ def numbers(snaps: list[Snapshot]) -> str:
     if b.kills > a.kills:
         parts.append(f"{b.kills - a.kills} kill(s)")
     span = f"From {clock(a)} to {clock(b)}" if b.clock_time != a.clock_time else f"At {clock(b)}"
-    return f"{span}: " + ", ".join(parts) + "."
+    return f"{totals} {span}: " + ", ".join(parts) + "."
 
 
 # Item words; the player's own item names are added.
