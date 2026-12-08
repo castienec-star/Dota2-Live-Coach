@@ -359,7 +359,8 @@ class ReplayReview:
         if reply.strip(" .\"'").lower() in ("skip", "omitir") or not (self.gate.open or self.prepare):
             log.info("Replay review: looked (%s), nothing stood out (%s)", reason, took)
             return
-        reply = finished(reply)
+        marked = bool(IMPORTANT.match(reply))  # the marker is for the coach, never said or logged as said
+        reply = finished(IMPORTANT.sub("", reply).strip())
         if not reply:
             log.info("Replay review: dropped an unfinished answer (%s)", took)
             return
@@ -399,7 +400,7 @@ class ReplayReview:
             reply = " ".join(parts)
         if self.prepare:
             self.recent.append(reply)
-            self._note(reply, reason, when)
+            self._note(reply, reason, when, marked)
             return
         if reason == REGULAR and time.monotonic() - started > self.interval:
             log.info("Replay review: the vision model took %s, longer than the %.0f s you set, so it looks "
@@ -408,8 +409,7 @@ class ReplayReview:
         log.info("Replay review: said (%s, %s): %s", reason, took, reply)
         # The replay has moved on while the model looked: say which moment it
         # means, and for one worth seeing again, to go back to it (Castien).
-        important = self.guided and (bool(IMPORTANT.match(reply)) or reason in (DIED, HURT))
-        reply = IMPORTANT.sub("", reply).strip()
+        important = self.guided and (marked or reason in (DIED, HURT))
         if when is not None and when >= 0 and reason != PAUSED:
             at = f"{when // 60}:{when % 60:02d}"
             if important:
@@ -451,11 +451,10 @@ class ReplayReview:
             text = f"Pause the replay here. {note.text}" if self.guided and note.important else note.text
             self.say(text, priority=NORMAL if note.reason == REGULAR else HIGH, max_delay=NOTE_LATE)
 
-    def _note(self, reply: str, reason: str, when: int | None) -> None:
+    def _note(self, reply: str, reason: str, when: int | None, marked: bool = False) -> None:
         if self.notes is None or not self._match or when is None:
             return
-        important = bool(IMPORTANT.match(reply)) or reason in (DIED, HURT)
-        reply = IMPORTANT.sub("", reply).strip()
+        important = marked or reason in (DIED, HURT)
         count = self.notes.add(self._match, Note(when, reason, reply, important))
         waiting = self._jobs.qsize() if self._jobs is not None else 0
         log.info("Replay review: prepared a comment for %d:%02d (%d so far, %d moments waiting)",
