@@ -494,3 +494,11 @@ def test_thanks_gets_youre_welcome_without_the_model():
     rig.play(3)
     assert rig.review.question("Thank you") == "You're welcome."
     assert rig.asked == []
+
+
+def test_a_sentence_pointing_back_at_a_cut_one_goes_too():
+    old = "You were far behind in last hits at this minute."
+    rig = Rig(mode="continuous", replies=[f"{old} That's a 25% farm deficit. Then you walked into their tower range alone."])
+    rig.review.recent.append(old)
+    rig.play(21)
+    assert rig.said and "That's" not in rig.said[-1][0] and "tower range" in rig.said[-1][0]

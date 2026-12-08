@@ -390,7 +390,13 @@ class ReplayReview:
             return
         if fresh != reply:
             log.info("Replay review: cut repeated parts (%s): %s", took, reply)
-            reply = fresh
+            # "That's a 25% farm deficit." means nothing once what "that" was is cut.
+            parts = _sentences(fresh)
+            while parts and BACK_REFERENCE.match(parts[0]) and not reply.startswith(parts[0]):
+                parts = parts[1:]
+            if not parts:
+                return
+            reply = " ".join(parts)
         if self.prepare:
             self.recent.append(reply)
             self._note(reply, reason, when)
@@ -675,6 +681,7 @@ FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um
 # A sentence this close to a style example is the example said back (a real
 # praise of a deny may share words with it, so only near copies go).
 COPIED = 0.85
+BACK_REFERENCE = re.compile(r"(?:at \d{1,2}:\d{2},\s*)?(?:that|this|it|which)\b", re.IGNORECASE)
 THANKS = {"thanks", "thank", "thx", "gracias", "cool", "nice", "great", "perfect", "perfecto", "vale"}
 # The style examples in SYSTEM: a big model sometimes says them word for word.
 # The praise example stays out: a real deny praised in nearly its words is fine.
