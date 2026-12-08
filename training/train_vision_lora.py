@@ -33,6 +33,10 @@ def rows(path: Path, root: Path) -> list[dict]:
     return out
 
 
+# Eight 896-wide frames (about 4,600 tokens), the prompt and the answer.
+MAX_TOKENS = 8192
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, required=True)
@@ -59,6 +63,15 @@ def main() -> None:
     test = rows(args.data / "test.jsonl", args.data) if (args.data / "test.jsonl").is_file() else None
     print(f"{len(train)} training examples, {len(test or [])} test examples")
 
+    # transformers 5 / TRL 1.x renamed these (warmup_steps takes a ratio
+    # below 1); accept old and new versions.
+    import inspect
+
+    accepted = inspect.signature(SFTConfig.__init__).parameters
+    renamed = {
+        "warmup_ratio" if "warmup_ratio" in accepted else "warmup_steps": 0.05,
+        "max_seq_length" if "max_seq_length" in accepted else "max_length": MAX_TOKENS,
+    }
     FastVisionModel.for_training(model)
     trainer = SFTTrainer(
         model=model,
@@ -72,15 +85,14 @@ def main() -> None:
             gradient_accumulation_steps=8,
             num_train_epochs=args.epochs,
             learning_rate=2e-4,
-            warmup_ratio=0.05,
             logging_steps=10,
             eval_strategy="epoch" if test else "no",
             save_strategy="epoch",
             remove_unused_columns=False,
             dataset_text_field="",
             dataset_kwargs={"skip_prepare_dataset": True},
-            max_seq_length=8192,
             report_to="none",
+            **renamed,
         ),
     )
     trainer.train()
