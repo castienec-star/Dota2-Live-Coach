@@ -75,7 +75,7 @@ def test_black_bars_around_a_video_are_cut_off():
     glow = Image.new("RGB", (5120, 1440), (30, 35, 30))  # YouTube's ambient glow beside the video
     glow.paste(Image.new("RGB", (2560, 1440), (90, 120, 60)), (1280, 0))
     assert vision.without_bars(glow).size == (2560, 1440)
-    assert vision.without_bars(Image.new("RGB", (100, 50))).size == (100, 50)  # all black: unchanged
+    assert vision.without_bars(Image.new("RGB", (160, 90))).size == (160, 90)  # all black: unchanged
     tiny = Image.new("RGB", (1000, 1000))
     tiny.paste(Image.new("RGB", (10, 10), (200, 200, 200)), (0, 0))  # a small bright spot isn't a video
     assert vision.without_bars(tiny).size == (1000, 1000)
