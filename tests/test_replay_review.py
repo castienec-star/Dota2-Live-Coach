@@ -458,3 +458,12 @@ def test_the_net_worth_panel_comes_from_the_spectator_data():
     rig = Rig()
     rig.send(payload)
     assert "Net worth panel" in rig.review.board
+
+
+def test_the_first_replay_update_is_saved_once(tmp_path):
+    import json
+    rig = Rig()
+    rig.review.sample = tmp_path / "logs" / "sample.json"
+    rig.send(replay(clock=240))
+    rig.send(replay(clock=300))
+    assert json.loads((tmp_path / "logs" / "sample.json").read_text())["map"]["clock_time"] == 240

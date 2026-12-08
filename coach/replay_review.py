@@ -25,6 +25,7 @@ at once, and this mode then says to use the live coach instead.
 from __future__ import annotations
 
 import difflib
+import json
 import queue
 import logging
 import re
@@ -32,6 +33,7 @@ import threading
 import time
 from collections import deque
 from collections.abc import Callable
+from pathlib import Path
 from typing import Any
 
 from . import lessons as lessons_mod
@@ -161,6 +163,7 @@ class ReplayReview:
         guided: bool = False,
         notes: Notes | None = None,
         prepare: bool = False,
+        sample: Path | None = None,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -205,6 +208,7 @@ class ReplayReview:
         self._last_frame = -FRAME_EVERY
         self._told: set[str] = set()
         self._focus = -1
+        self.sample = sample  # the first replay update is saved here, to check Dota's field names
         self.board = ""  # the replay's net worth panel, from the spectator data
         self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
         self._asked = False  # a spoken question waits: no new looks until it is answered
@@ -220,6 +224,13 @@ class ReplayReview:
             return None
         if not is_spectating(payload):
             return payload  # the menu: nothing about any hero
+        if self.sample is not None:
+            path, self.sample = self.sample, None
+            try:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(payload, indent=1), encoding="utf-8")
+            except (OSError, TypeError, ValueError):
+                pass
         where = find_slot(payload, self.accounts, self.hero)
         if where is None:
             self._tell_once("hero", "Replay review: can't tell which hero is yours yet. "
