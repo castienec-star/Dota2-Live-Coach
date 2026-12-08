@@ -37,8 +37,11 @@ METRICS = ("gold_per_min", "last_hits_per_min", "kills_per_min")
 
 
 def tier_of(mmr: int) -> int:
-    """OpenDota's rank tier for an MMR: 11 (Herald 1) to 75 (Divine 5)."""
-    star = max(0, min(34, int(mmr // STAR_MMR)))
+    """OpenDota's rank tier for an MMR: 11 (Herald 1) to 75 (Divine 5), and
+    80 for Immortal (past Divine 5, about 5400 MMR)."""
+    star = max(0, int(mmr // STAR_MMR))
+    if star >= 35:
+        return 80
     return (star // 5 + 1) * 10 + star % 5 + 1
 
 

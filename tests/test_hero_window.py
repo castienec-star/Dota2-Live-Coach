@@ -54,3 +54,7 @@ def test_window_is_read_in_the_background_then_used(tmp_path, monkeypatch):
     assert pace["last_hits"] == 120 and pace["gpm"] == 450 and pace["kills"] == 6
     again = hw.HeroWindow(tmp_path, None, {"riki": 32}, lambda: 3850)
     assert again.info("riki")["games"] == hw.MIN_GAMES  # kept on disk
+
+
+def test_immortal_mmr_reaches_the_immortal_tier():
+    assert hw.window(5800) == (hw.tier_of(4800), 80) and hw.tier_of(4800) == 72
