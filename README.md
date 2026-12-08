@@ -126,8 +126,11 @@ py -m coach learn-screen "Lane review by a coach"
 Start the video full screen, on your main display, within 10 seconds
 (black bars around it, as on an ultrawide screen, are cut off). It saves four frames a second and
 the sound the PC plays, stops when the video has been silent for 10 seconds
-(or on Ctrl+C), then makes lesson cards the same way. The recording is
-deleted once the lessons are saved. Never run it during a match of your own.
+(or on Ctrl+C), then makes lesson cards the same way. The recording stays
+in the app folder's `screen-recordings` (about 1 GB per 30 minutes; add
+`--discard` to delete it once the lessons are saved), and
+`learn-screen --again "Lane review by a coach"` remakes its lessons. Never
+run it during a match of your own.
 
 Trained a model on your lessons (`training/README.md`)? Name it
 `dota-coach-...` in Ollama and it shows up in the Replay review window's

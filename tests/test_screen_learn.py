@@ -1,3 +1,4 @@
+import pytest
 import json
 import wave
 
@@ -46,6 +47,29 @@ def test_frames_at_picks_the_nearest_saved_frame(tmp_path):
         (rec.frames_dir / f"{t:08.1f}.jpg").write_bytes(f"f{t}".encode())
     assert rec.frame_times() == [0.0, 1.0, 2.1, 3.0]
     assert rec.frames_at([0.4, 2.0, 9.0]) == [b"f0.0", b"f2.1", b"f3.0"]
+
+
+def test_frames_at_corrects_sound_that_runs_ahead(tmp_path):
+    import wave
+
+    rec = screen_learn.Recording(tmp_path)
+    rec.frames_dir.mkdir(parents=True)
+    for t in range(0, 101):
+        (rec.frames_dir / f"{float(t):08.1f}.jpg").write_bytes(b"f%d" % t)
+    with wave.open(str(rec.audio), "wb") as out:  # 110 s of sound over 100 s of frames
+        out.setnchannels(1)
+        out.setsampwidth(2)
+        out.setframerate(100)
+        out.writeframes(b"\0\0" * 11000)
+    assert rec.scale() == pytest.approx(100 / 110)
+    assert rec.frames_at([110.0, 55.0]) == [b"f100", b"f50"]
+
+
+def test_frames_at_leaves_matching_clocks_alone(tmp_path):
+    rec = screen_learn.Recording(tmp_path)
+    rec.frames_dir.mkdir(parents=True)
+    (rec.frames_dir / "0100.0.jpg").write_bytes(b"x")
+    assert rec.scale() == 1.0  # no sound file
 
 
 def test_screen_lessons_use_the_recorded_frames(tmp_path):

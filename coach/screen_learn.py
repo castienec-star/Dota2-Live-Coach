@@ -13,8 +13,9 @@ the video are cut off, so an ultrawide screen works too.
 Fair play: this captures the screen only while the command runs, for a
 coaching video. Never run it during a match of your own.
 
-The recording is kept in the app folder's screen-recordings/ until the
-lessons are made, then deleted (pass --keep to keep it).
+The recording is kept in the app folder's screen-recordings/ (pass
+--discard to delete it once the lessons are made), and --again NAME remakes
+the lessons from a kept recording.
 """
 
 from __future__ import annotations
@@ -44,12 +45,34 @@ SILENCE = 0.0005
 
 
 class Recording:
-    """Screen frames and speaker sound, on the same clock (seconds from start)."""
+    """Screen frames and speaker sound, on the same clock (seconds from start).
+
+    Windows loopback hands back about 10% more sound than the time that
+    passed (Castien's 5090: 1817 s of audio over 1648 s of frames), so a time
+    in the sound is scaled onto the frames' clock before picking frames."""
 
     def __init__(self, folder: Path):
         self.folder = folder
         self.frames_dir = folder / "frames"
         self.audio = folder / "audio.wav"
+        self._scale: float | None = None
+
+    def audio_seconds(self) -> float:
+        try:
+            with wave.open(str(self.audio), "rb") as wav:
+                return wav.getnframes() / wav.getframerate()
+        except (OSError, EOFError, wave.Error):
+            return 0.0
+
+    def scale(self) -> float:
+        """Frame seconds per audio second (1.0 when they already agree)."""
+        if self._scale is None:
+            times, sound = self.frame_times(), self.audio_seconds()
+            ratio = times[-1] / sound if times and times[-1] > 0 and sound > 0 else 1.0
+            self._scale = ratio if abs(ratio - 1) > 0.01 else 1.0
+            if self._scale != 1.0:
+                log.info("Sound and frames drift apart: audio times x%.3f", self._scale)
+        return self._scale
 
     def frame_times(self) -> list[float]:
         return sorted(self._paths())
@@ -58,11 +81,12 @@ class Recording:
         return {float(p.stem): p for p in self.frames_dir.glob("*.jpg")}
 
     def frames_at(self, times: list[float]) -> list[Frame]:
-        """The saved frame nearest each time."""
+        """The saved frame nearest each time in the sound."""
         paths = self._paths()
         have = sorted(paths)
+        scale = self.scale()
         out = []
-        for t in times:
+        for t in (t * scale for t in times):
             if not have:
                 break
             i = bisect.bisect_left(have, t)

@@ -637,24 +637,33 @@ def cmd_learn_screen(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     except ImportError:
         print('Needs the voice packages: py -m pip install -e ".[voice]"')
         return 1
-    name = args.name.strip() or time.strftime("screen video %Y-%m-%d %H-%M")
-    folder = cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(name)
-    if args.wait:
-        print(f"Recording starts in {args.wait} seconds: start the video now.", flush=True)
-        time.sleep(args.wait)
-    print("Recording the screen and the PC sound. Play the video full screen; Ctrl+C stops.", flush=True)
-    rec = screen_learn.record(folder, args.minutes, args.idle, say=lambda text: print(text, flush=True))
-    if not rec.frame_times():
-        print("No frames were captured.")
-        return 1
+    if args.again:
+        name = args.again.strip()
+        rec = screen_learn.Recording(cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(name))
+        if not rec.frame_times() or not rec.audio.exists():
+            print(f"No kept recording named {name!r} in {rec.folder.parent}")
+            return 1
+    else:
+        name = args.name.strip() or time.strftime("screen video %Y-%m-%d %H-%M")
+        folder = cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(name)
+        if args.wait:
+            print(f"Recording starts in {args.wait} seconds: start the video now.", flush=True)
+            time.sleep(args.wait)
+        print("Recording the screen and the PC sound. Play the video full screen; Ctrl+C stops.", flush=True)
+        rec = screen_learn.record(folder, args.minutes, args.idle, say=lambda text: print(text, flush=True))
+        if not rec.frame_times():
+            print("No frames were captured.")
+            return 1
     print("Writing down what the coach said...", flush=True)
     segments = lessons_mod.transcribe(rec.audio, args.whisper, args.language or None, args.device)
     ask = vision.ollama_vision(args.vision_model, url, 120, lessons_mod.SYSTEM, num_predict=300,
                                fmt=lessons_mod.CARD_SCHEMA)
     lessons_mod.learn(Path(name + ".screen"), cfg.app_dir, ask, segments, grab=lambda _v, times: rec.frames_at(times),
                       say=lambda text: print(text, flush=True))
-    if not args.keep:
+    if args.discard:
         screen_learn.cleanup(rec)
+    else:
+        print(f"Recording kept in {rec.folder} (remake its lessons with --again \"{name}\")", flush=True)
     return 0
 
 
@@ -903,7 +912,9 @@ def main(argv: list[str] | None = None) -> int:
     p_screen.add_argument("--minutes", type=float, default=0, help="stop after this long (0 = when the video ends)")
     p_screen.add_argument("--idle", type=float, default=10, help="seconds of silence that end the recording")
     p_screen.add_argument("--wait", type=int, default=10, help="seconds to start the video before recording")
-    p_screen.add_argument("--keep", action="store_true", help="keep the recording after the lessons are made")
+    p_screen.add_argument("--discard", action="store_true", help="delete the recording once the lessons are made")
+    p_screen.add_argument("--keep", action="store_true", help=argparse.SUPPRESS)  # the default now
+    p_screen.add_argument("--again", default="", metavar="NAME", help="remake the lessons from a kept recording")
     p_screen.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
     p_screen.add_argument("--whisper", default="medium", help="faster-whisper model: small (faster), medium, large-v3")
     p_screen.add_argument("--language", default="", help='"en" or "es"; empty = detect')
