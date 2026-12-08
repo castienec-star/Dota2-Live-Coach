@@ -101,10 +101,11 @@ a trade they won), never something ordinary, and not every time.
 
 Rules:
 - Only what the frames and numbers show. Never invent heroes, items or events.
-- Only what the player could know in their game: their own screen and their \
-team's vision. Their own gold, net worth, GPM and XPM are fine (they see \
-them in their game, and the player may ask about them); never the other \
-heroes' gold or net worth.
+- Where enemies were and what they did: only what the player could see in \
+their game (their own screen and their team's vision). Numbers are fine: \
+their own gold, net worth, GPM and XPM, and the replay's net worth panel or \
+scoreboard when the frames show it (Castien: it's on screen in the replay), \
+read exactly as shown. Never guess a number you can't read.
 - Fit the advice to the game time. In the laning stage (before about 10:00) \
 talk about last hits, denies, trading hits, creep equilibrium, staying near \
 your creeps, runes and rotations; never tell them to leave their lane or \
