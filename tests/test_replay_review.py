@@ -261,3 +261,19 @@ def test_a_question_the_frames_cant_answer():
     assert rig.review.question("where was their mid?") == (
         "I can't tell from these frames. Pause on the moment and ask again."
     )
+
+
+def test_copied_old_points_are_cut():
+    rig = Rig()
+    rig.review.recent.append("You gained 5 last hits and denied 1 creep, which is good. Keep farming.")
+    glued = ("You gained 5 last hits and denied 1 creep, which is good. Keep farming. | You should have "
+             "pulled the creeps back toward your tower.")
+    assert rig.review.fresh(glued) == ""  # only the old point before the "|"
+    mixed = "You gained 5 last hits and denied 1 creep, which is good. Then you walked into their tower range."
+    assert rig.review.fresh(mixed) == "Then you walked into their tower range."
+
+
+def test_a_sentence_said_twice_in_one_reply_is_said_once():
+    rig = Rig()
+    twice = "Nice deny on the ranged creep. Then you stood too close. Nice deny on the ranged creep."
+    assert rig.review.fresh(twice) == "Nice deny on the ranged creep. Then you stood too close."

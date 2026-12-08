@@ -279,9 +279,13 @@ class ReplayReview:
         if not fought and KILLS.search(reply):
             log.info("Replay review: dropped a line about kills that didn't happen (%s): %s", took, reply)
             return
-        if self.repeats(reply):
+        fresh = self.fresh(reply)
+        if not fresh:
             log.info("Replay review: dropped a repeat (%s): %s", took, reply)
             return
+        if fresh != reply:
+            log.info("Replay review: cut repeated parts (%s): %s", took, reply)
+            reply = fresh
         if reason == REGULAR and time.monotonic() - started > self.interval:
             log.info("Replay review: the vision model took %s, longer than the %.0f s you set, so it looks "
                      "less often. Try the lighter model or a longer time.", took, self.interval)
@@ -329,6 +333,19 @@ class ReplayReview:
         self.recent.append(reply)
         return reply
 
+    def fresh(self, reply: str) -> str:
+        """The reply without what was already said: small models copy the
+        "points you already made" back, glued with "|" (Castien's first
+        replay test), so each sentence is checked on its own."""
+        reply = reply.split("|")[0].strip()
+        said = [x for old in self.recent for x in _sentences(old)]
+        kept: list[str] = []
+        for x in _sentences(reply):  # neither said before nor twice in this reply
+            if not any(difflib.SequenceMatcher(None, _words(x), _words(o)).ratio() >= SAME for o in said + kept):
+                kept.append(x)
+        keep = " ".join(kept)
+        return "" if not keep or self.repeats(keep) else keep
+
     def repeats(self, reply: str) -> bool:
         words = _words(reply)
         return any(difflib.SequenceMatcher(None, words, _words(old)).ratio() >= SAME for old in self.recent)
@@ -355,7 +372,8 @@ class ReplayReview:
                          "(only use one if the frames show the same thing):")
             facts += [f"- {ex.text()}" for ex in examples]
         if self.recent:
-            facts.append("Points you already made: " + " | ".join(self.recent))
+            facts.append("Points you already made (never say these again, not even in part):")
+            facts += [f"- {old}" for old in self.recent]
         return "\n".join(f for f in facts if f)
 
     def focus(self) -> str:
@@ -421,6 +439,10 @@ def stage_name(clock: int | None) -> str:
     if clock is None or clock < 600:
         return "laning"
     return "mid" if clock < 1800 else "late"
+
+
+def _sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
 
 
 def numbers(snaps: list[Snapshot]) -> str:
