@@ -134,9 +134,15 @@ def steam_account(paths=STEAM_LOGINS) -> int | None:
             text = Path(path).read_text(encoding="utf-8", errors="replace")
         except OSError:
             continue
-        for steam_id, block in re.findall(r'"(\d{17})"\s*\{([^}]*)\}', text):
+        users = re.findall(r'"(\d{17})"\s*\{([^}]*)\}', text)
+        for steam_id, block in users:
             if re.search(r'"MostRecent"\s*"1"', block, re.IGNORECASE):
                 return account_id(steam_id)
+        # Newer Steam leaves MostRecent out: the newest sign-in Timestamp then.
+        stamped = [(int(m.group(1)), steam_id) for steam_id, block in users
+                   if (m := re.search(r'"Timestamp"\s*"(\d+)"', block, re.IGNORECASE))]
+        if stamped:
+            return account_id(max(stamped)[1])
     return None
 
 

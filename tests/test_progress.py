@@ -172,3 +172,12 @@ def test_account_from_file_then_steam(tmp_path):
     assert progress.save_account(tmp_path, "123456789")[0]
     assert progress.player_account(tmp_path, tmp_path / "rec", steam=lambda: 5) == 123456789
     assert not progress.save_account(tmp_path, "abc")[0]
+
+
+def test_steam_account_by_newest_sign_in(tmp_path):
+    from coach import progress
+
+    vdf = tmp_path / "loginusers.vdf"
+    vdf.write_text('"users"\n{\n"76561198000000001"\n{\n"Timestamp" "1700000000"\n}\n'
+                   '"76561198000000002"\n{\n"Timestamp" "1765000000"\n}\n}\n')
+    assert progress.steam_account([vdf]) == 76561198000000002 - 76561197960265728
