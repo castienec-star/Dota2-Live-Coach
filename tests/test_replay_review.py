@@ -323,3 +323,18 @@ def test_big_models_get_fewer_frames():
     rig.play(12)
     rig.send(replay(clock=300, health=0, alive=False), dt=0.1)
     assert len(rig.asked[-1][1]) == 4
+
+
+def test_an_important_moment_says_to_go_back_to_it():
+    rig = Rig(replies=("IMPORTANT: You denied the ranged creep by pulling aggro. Great lane control.",))
+    rig.play(3)
+    rig.review.look("regular")  # guided pauses off (the default): just the time
+    assert rig.said[-1][0] == "At 4:02, you denied the ranged creep by pulling aggro. Great lane control."
+    rig.review.guided = True
+    rig.review.recent.clear()
+    rig.review.look("regular")
+    assert rig.said[-1][0] == ("Pause the replay and go back to 4:02. "
+                               "You denied the ranged creep by pulling aggro. Great lane control.")
+    assert rig.review.look("regular") is False  # waits for the player to go back
+    rig.send(replay(clock=200))  # rewound
+    assert rig.review._hold_until is None

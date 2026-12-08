@@ -595,6 +595,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
         busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(make_benchmarks(cfg)),
+        guided=args.guided,
         frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS else replay_review_mod.FRAMES_PER_LOOK),
     )
     coach.replay = review
@@ -952,6 +953,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rr.add_argument("--vision-model", default=vision.DEFAULT_MODEL, help='an Ollama vision model, or "off"')
     p_rr.add_argument("--hero", default="", help="your hero in the replay, when the coach can't tell")
     p_rr.add_argument("--timeout", type=float, default=120.0, help="seconds to wait for the vision model")
+    p_rr.add_argument("--guided", action="store_true",
+                      help="for a moment worth seeing again, say to pause and go back to it")
     p_rr.add_argument("--frames", type=int, default=0, help="frames per look (0 = 8, or 4 for a big model)")
     p_learn = sub.add_parser("learn-video", help="lessons for replay review from a coaching video on this PC")
     p_learn.add_argument("video", type=Path, help="a video file, or a folder of them")

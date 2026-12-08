@@ -20,7 +20,8 @@ from .heroes import load_heroes
 from .replay_review import DEFAULT_INTERVAL, MODES
 
 SETTINGS = "replay_review.json"
-DEFAULTS = {"mode": "moments", "interval": DEFAULT_INTERVAL["continuous"], "model": vision.DEFAULT_MODEL, "hero": ""}
+DEFAULTS = {"mode": "moments", "interval": DEFAULT_INTERVAL["continuous"], "model": vision.DEFAULT_MODEL, "hero": "",
+            "guided": False}
 PREFIX = "Replay review: "
 # Log lines for the log file only, not the window (Castien: hide the "dropped" ones).
 HIDDEN = ("dropped ", "cut repeated", "looked", "said (", "you asked", "the vision model took")
@@ -84,6 +85,8 @@ class ReplayApi:
             args += ["--interval", str(settings["interval"])]
         if settings["hero"]:
             args += ["--hero", settings["hero"]]
+        if settings["guided"]:
+            args.append("--guided")
         with self._lock:
             self._following = ""
             self._proc = self._process(tuple(args))
@@ -133,6 +136,7 @@ class ReplayApi:
             settings["interval"] = DEFAULTS["interval"]
         settings["model"] = str(settings["model"] or DEFAULTS["model"])
         settings["hero"] = str(settings["hero"] or "")
+        settings["guided"] = settings["guided"] in (True, "true", "1", 1)
         try:
             self._app_dir.mkdir(parents=True, exist_ok=True)
             (self._app_dir / SETTINGS).write_text(json.dumps(settings, indent=2), encoding="utf-8")

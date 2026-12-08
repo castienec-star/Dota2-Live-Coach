@@ -117,6 +117,9 @@ judge them with the comparison with public games when it is given.
 - Last hits are creeps the player finished for gold. A kill means an enemy \
 hero died. Never call last hits kills.
 - If nothing clearly went wrong and nothing stood out as well played, answer only: skip
+- If this moment is worth watching again (a mistake that cost a death, a \
+tower or a lot of farm, or a really good play), start your answer with \
+IMPORTANT: and then the comment.
 - Don't repeat a point you already made, even in other words.
 - The examples above only show the style: never say them, talk about what \
 these frames show.
@@ -146,6 +149,7 @@ class ReplayReview:
         lessons: list | None = None,
         pace: Callable[[Snapshot], str] | None = None,
         frames_per_look: int = FRAMES_PER_LOOK,
+        guided: bool = False,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -158,6 +162,10 @@ class ReplayReview:
         # Fewer frames make a big model answer sooner (each frame is about 1,000 tokens).
         self.frames_per_look = frames_per_look
         self.burst_frames = min(BURST, max(1, frames_per_look - 1))
+        # Guided pauses (Castien, a choice when starting): for a moment worth
+        # seeing again, say to pause and go back to it, then wait for the rewind.
+        self.guided = guided
+        self._hold_until: float | None = None  # no new looks until a rewind or this time
         self.interval = interval or DEFAULT_INTERVAL[mode]
         self.gate = ScreenGate(clock)
         self.where: tuple[str, str] | None = None
@@ -206,6 +214,7 @@ class ReplayReview:
         now = self.clock()
         if cur.clock_time is not None and prev.clock_time is not None and cur.clock_time < prev.clock_time - 5:
             self._forget()  # the replay was rewound: those seconds are gone
+            self._hold_until = None  # the player went back, as asked
         self.health.append((now, cur.health))
         while self.health and now - self.health[0][0] > HURT_WINDOW:
             self.health.popleft()
@@ -247,7 +256,9 @@ class ReplayReview:
     def look(self, reason: str) -> bool:
         """Ask the model about the last seconds. False when the gate is
         shut, the model or the voice is busy, or there are no frames."""
-        if self.ask is None or not self.gate.open or self.speaking() or self._asked:
+        if self._hold_until is not None and self.clock() >= self._hold_until:
+            self._hold_until = None
+        if self.ask is None or not self.gate.open or self.speaking() or self._asked or self._hold_until is not None:
             return False
         with self._lock:
             if self._busy:
@@ -308,9 +319,17 @@ class ReplayReview:
                      "less often. Try the lighter model or a longer time.", took, self.interval)
         self.recent.append(reply)
         log.info("Replay review: said (%s, %s): %s", reason, took, reply)
-        # The replay has moved on while the model looked: say which moment it means.
-        if when is not None and when >= 0 and not CLOCK.search(reply):
-            reply = f"At {when // 60}:{when % 60:02d}, {reply[:1].lower()}{reply[1:]}"
+        # The replay has moved on while the model looked: say which moment it
+        # means, and for one worth seeing again, to go back to it (Castien).
+        important = self.guided and (bool(IMPORTANT.match(reply)) or reason in (DIED, HURT))
+        reply = IMPORTANT.sub("", reply).strip()
+        if when is not None and when >= 0 and reason != PAUSED:
+            at = f"{when // 60}:{when % 60:02d}"
+            if important:
+                reply = f"Pause the replay and go back to {at}. {reply}"
+                self._hold_until = self.clock() + HOLD
+            elif not CLOCK.search(reply):
+                reply = f"At {at}, {reply[:1].lower()}{reply[1:]}"
         self.say(reply, priority=NORMAL if reason == REGULAR else HIGH, max_delay=MAX_DELAY)
 
     def question(self, text: str) -> str | None:
@@ -484,6 +503,9 @@ def _sentences(text: str) -> list[str]:
 
 
 CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
+# How long guided pauses wait for the player to go back before looking again.
+HOLD = 60.0
+IMPORTANT = re.compile(r"^\W*(important|importante)\W*:?\s*", re.IGNORECASE)
 # Words that don't make a question on their own.
 FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um"}
 # A sentence this close to a style example is the example said back (a real

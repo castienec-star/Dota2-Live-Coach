@@ -41,6 +41,9 @@ const ES = {
   "Win rate": "Tasa de victorias", "Coach's recommendations": "Recomendaciones del coach",
   "From your last 20 recorded games.": "De tus últimas 20 partidas grabadas.",
   "Your Dota account": "Tu cuenta de Dota",
+  "Guided pauses": "Pausas guiadas",
+  "For a moment worth seeing again, the coach says to pause and go back to it, then waits for you.":
+    "Cuando algo valga la pena verlo otra vez, el coach te dice que pauses y regreses a ese minuto, y te espera.",
   "Your ranked games from OpenDota fill this page. Your Friend ID is in Dota under your profile.":
     "Tus partidas ranked de OpenDota llenan esta página. Tu Friend ID está en Dota, en tu perfil.",
   "Using account {id}.": "Usando la cuenta {id}.", "No account found yet.": "Todavía no hay cuenta.",
