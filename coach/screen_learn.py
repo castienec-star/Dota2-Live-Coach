@@ -37,7 +37,10 @@ log = logging.getLogger(__name__)
 FOLDER = "screen-recordings"
 RATE = 16000  # what Whisper wants
 FRAME_EVERY = 0.25  # four a second, like replay review
-SILENCE = 0.003  # below this level (0..1) a second counts as silent
+# Below this level (0..1) a second counts as silent. When a video ends, the
+# speakers' loopback goes to exactly 0, while a coach's pause still carries
+# the game's sound, so a short wait is enough.
+SILENCE = 0.0005
 
 
 class Recording:
@@ -71,7 +74,7 @@ class Recording:
 def record(
     folder: Path,
     minutes: float = 0,
-    idle: float = 20,
+    idle: float = 10,
     grab: Callable[[], Frame | None] = partial(grab_screen, crop_bars=True),
     listen: Callable[[], Callable[[], list[float] | None]] | None = None,
     clock: Callable[[], float] = time.monotonic,
