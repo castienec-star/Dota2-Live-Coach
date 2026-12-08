@@ -278,10 +278,14 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
   in a few matches (a count in the app folder); and a voice switch ("hey
   coach, quiet mode").
 - Translations of the spoken lines.
-- "What hero should I learn?": answer with two or three forgiving heroes
-  for the player's role that win at their own medal (Wraith King, Dragon
-  Knight, Witch Doctor, Crystal Maiden in 7.41f, `low-bracket-meta.md`),
-  from `coach/data/hero_stats.json` once PR #70's refresh has run.
+- Done: "What hero should I learn?" (voice, or typed `learn`): two or three
+  heroes from a hand-made list of forgiving ones that win at least 50% at
+  the player's own medal in `coach/data/hero_stats.json`, for the role in the
+  question or this game's position (`coach/learn.py`, backed by
+  `low-bracket-meta.md` "Forgiving heroes win at every medal" and
+  `fundamentals.md` "One role, a few heroes"). Next: remember the hero the
+  player chose and, after ten games on it, say how their deaths and last
+  hits on it changed in the post-game review.
 - Done: hero-aware 15:00 and 25:00 check. Nature's Prophet (43 to 46% at
   every medal), and Anti-Mage from 25:00, hear "group up with your team and
   join the next fight" instead of a farm line when even or behind, in the
