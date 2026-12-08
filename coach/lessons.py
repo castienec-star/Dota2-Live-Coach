@@ -70,7 +70,11 @@ what a coach would say about it to the player afterwards, in the past tense, \
 casually, at most 30 words (for example: "There you stayed at half health \
 with three of them missing. Backing off would have saved that death."). \
 Use only what the \
-coach said and what the frames show; never add your own advice. If the \
+coach said and what the frames show; never add your own advice. Videos can \
+be from older patches: leave out what changes between patches (facets, \
+talents, exact numbers, items or abilities that may have changed) and keep \
+the lasting idea (positioning, timing, map awareness, decisions). If the \
+point only makes sense for an old patch, set "skip" to true. If the \
 coach says nothing about how to play (an intro, a joke, a sponsor), set \
 "skip" to true; otherwise "skip" is false. Answer as JSON only."""
 
@@ -267,6 +271,10 @@ def load(app_dir: Path, with_paths: bool = False) -> list:
 
 # Training data ---------------------------------------------------------------
 
+# Patch-bound advice from older videos: kept out of training (Castien: old
+# videos still teach the game, but facets and the like are gone).
+OUTDATED = re.compile(r"\bfacets?\b", re.IGNORECASE)
+
 TRAIN_PROMPT = "Talk this moment of my replay over with me: what did I do wrong, and what would have been better?"
 
 
@@ -292,7 +300,7 @@ def export(app_dir: Path, out_dir: Path, holdout: float = 0.1, system: str = "")
     try:
         seen: dict[Path, int] = {}
         for lesson, folder in load(app_dir, with_paths=True):
-            if not lesson.frames:
+            if not lesson.frames or OUTDATED.search(answer(lesson)):
                 continue
             seen[folder] = seen.get(folder, 0) + 1
             split = "test" if every and seen[folder] % every == 0 else "train"
