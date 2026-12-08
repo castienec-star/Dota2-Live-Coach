@@ -44,8 +44,10 @@ pip install unsloth "pandas<3"
 python training\train_vision_lora.py --data C:\coach-training --out dota-coach-lora
 ```
 
-`pandas<3`: Windows Smart App Control blocked a DLL of pandas 3. If it
-blocks another package, pin an older version of it, or train in WSL2.
+`pandas<3`: Windows Smart App Control blocked a DLL of pandas 3. It also
+blocked ctranslate2 4.9 (Whisper's engine, for learn-video and learn-screen):
+`pip install "ctranslate2==4.6.0"` works. If it blocks another package, pin
+an older version of it, or train in WSL2.
 
 It trains a LoRA adapter on the language side (the model already reads the
 game; it learns the judgement), and saves a merged model in
