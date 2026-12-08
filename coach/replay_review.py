@@ -102,7 +102,9 @@ a trade they won), never something ordinary, and not every time.
 Rules:
 - Only what the frames and numbers show. Never invent heroes, items or events.
 - Only what the player could know in their game: their own screen and their \
-team's vision. Never the scoreboard, enemy gold or net worth.
+team's vision. Their own gold, net worth, GPM and XPM are fine (they see \
+them in their game, and the player may ask about them); never the other \
+heroes' gold or net worth.
 - Fit the advice to the game time. In the laning stage (before about 10:00) \
 talk about last hits, denies, trading hits, creep equilibrium, staying near \
 your creeps, runes and rotations; never tell them to leave their lane or \
@@ -614,7 +616,7 @@ AGAIN = ("Your last answer only repeated a point you already made. Look again: s
 NOTE_LATE = 15  # game seconds: a prepared comment isn't said after a jump further past it
 IMPORTANT = re.compile(r"^\W*(important|importante)\W*:?\s*", re.IGNORECASE)
 # Words that don't make a question on their own.
-FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um"}
+FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um", "mhm", "mm", "hmm", "hm", "ah", "oh"}
 # A sentence this close to a style example is the example said back (a real
 # praise of a deny may share words with it, so only near copies go).
 COPIED = 0.85
@@ -626,6 +628,24 @@ EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) if not q.startswith(
 def copied(sentence: str) -> bool:
     """Whether a sentence is one of the prompt's style examples said back."""
     return any(difflib.SequenceMatcher(None, _words(sentence), _words(e)).ratio() >= COPIED for e in EXAMPLES)
+
+
+_PRICES: dict[str, int] | None = None
+
+
+def net_worth(snap: Snapshot) -> int:
+    """The player's own net worth: Dota's figure, or their gold plus what
+    their items cost (Castien asked about it in a replay)."""
+    if snap.net_worth:
+        return snap.net_worth
+    global _PRICES
+    if _PRICES is None:
+        from .items import load_items
+        try:
+            _PRICES = {k: i.cost for k, i in load_items().items()}
+        except (OSError, ValueError, KeyError):
+            _PRICES = {}
+    return snap.gold + sum(_PRICES.get(i.name, 0) for i in snap.items)
 
 
 def numbers(snaps: list[Snapshot]) -> str:
@@ -643,7 +663,8 @@ def numbers(snaps: list[Snapshot]) -> str:
         parts.append(f"mana {100 * a.mana / max(a.max_mana, 1):.0f}% to {100 * b.mana / b.max_mana:.0f}%")
     # Totals for the game so far first (Castien: "27 last hits at 8:00", not
     # "5 more in the last seconds"), then what changed in these seconds.
-    totals = f"Totals at {clock(b)}: {b.last_hits} last hits, {b.denies} denies, {b.kills}/{b.deaths}/{b.assists}."
+    totals = (f"Totals at {clock(b)}: {b.last_hits} last hits, {b.denies} denies, {b.kills}/{b.deaths}/{b.assists}, "
+              f"net worth {net_worth(b)}, {b.gpm} GPM, {b.xpm} XPM.")
     if b.last_hits != a.last_hits:
         parts.append(f"{b.last_hits - a.last_hits:+d} last hits")
     if b.denies != a.denies:

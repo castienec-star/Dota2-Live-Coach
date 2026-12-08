@@ -172,7 +172,8 @@ def test_numbers_and_stage():
     b = Snapshot(clock_time=240, hero_name="h", health=300, max_health=1000, last_hits=17, gold=520, deaths=1,
                  alive=False)
     text = numbers([a, b])
-    assert text.startswith("Totals at 4:00: 17 last hits, 0 denies, 0/1/0. From 3:50 to 4:00: health 80% to 30%")
+    assert text.startswith("Totals at 4:00: 17 last hits, 0 denies, 0/1/0, net worth 520, 0 GPM, 0 XPM. "
+                           "From 3:50 to 4:00: health 80% to 30%")
     assert "died" in text and "+" not in text  # no change in last hits, so none listed
     b.last_hits, b.denies = 22, 1
     assert "Totals at 4:00: 22 last hits, 1 denies" in numbers([a, b]) and "+5 last hits, +1 denies" in numbers([a, b])
@@ -427,3 +428,19 @@ def test_replay_window_passes_prepare(tmp_path):
     except Exception:
         pass
     assert "--prepare" in started[0]
+
+
+def test_own_net_worth_is_dotas_or_gold_plus_items():
+    from coach.replay_review import net_worth
+    from coach.state import Item
+    snap = Snapshot(gold=300, items=[Item("slot0", "item_magic_wand", 5, True, 0)])
+    assert net_worth(snap) > 300
+    assert net_worth(Snapshot(gold=300, net_worth=4200)) == 4200
+    assert Snapshot.from_payload({"player": {"net_worth": 4200}}).net_worth == 4200
+
+
+def test_mumbled_filler_is_not_a_question():
+    rig = Rig()
+    rig.play(3)
+    assert rig.review.question("Mhm. Mhm. Mhm. Mhm. Mhm") == "Yes? Ask me about this moment."
+    assert rig.asked == []
