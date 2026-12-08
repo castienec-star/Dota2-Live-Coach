@@ -238,3 +238,26 @@ def test_the_coach_also_praises_what_went_well():
     assert "did something well" in SYSTEM
     assert "denied the ranged creep" in SYSTEM
     assert "did well" in REASONS[REGULAR]
+
+
+def test_a_spoken_question_is_answered_from_the_last_seconds():
+    rig = Rig(replies=("You pulled the creeps well there and denied the ranged one.",
+                       "Yes, back to the tower would have been safer."))
+    assert rig.review.question("how did I do?") == "Open a replay first, then ask me about it."
+    rig.play(5)
+    first = len(rig.asked)
+    reply = rig.review.question("was that deny good?")
+    prompt, frames = rig.asked[first]
+    assert "The player asks: was that deny good?" in prompt and frames
+    assert reply == rig.replies[min(first + 1, 2) - 1]
+    rig.review.question("and then?")
+    assert "- Player: was that deny good?" in rig.asked[-1][0]
+    assert not rig.review._busy
+
+
+def test_a_question_the_frames_cant_answer():
+    rig = Rig(replies=("skip",))
+    rig.play(3)
+    assert rig.review.question("where was their mid?") == (
+        "I can't tell from these frames. Pause on the moment and ask again."
+    )

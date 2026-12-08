@@ -89,7 +89,11 @@ team and the camera to your hero, so you see what you saw in the game.
   looks back over the last seconds (a few frames and your own numbers) and
   talks your mistakes over with you in the past tense, like a coach next to
   you: "There you stayed at half health with three of them missing..."
-  It doesn't talk over itself or repeat a point it already made.
+  It also says when you did something well, like pulling the creeps' aggro
+  to deny. It doesn't talk over itself or repeat a point it already made.
+- Ask it out loud: "hey coach, what should I have done there?" It answers
+  from the last seconds of the replay (pause on the moment first), then
+  keeps listening a few seconds for a follow-up.
 - **Key moments**: it talks over the seconds before each of your deaths,
   fights that went badly, every pause, and every 90 seconds. Any graphics
   card with 6 GB or more.

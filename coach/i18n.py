@@ -593,6 +593,11 @@ SPEECH_ES: list[tuple[str, str]] = [
     # Questions the coach asks (coach/game_questions.py, lineup.py, enemy_items.py)
     ("Check the enemy items, then tell me what you see.", "Revisa los objetos enemigos y dime qué ves."),
     ("How did your lane go: won, even or lost?", "¿Cómo te fue en la línea: ganada, pareja o perdida?"),
+    ("Open a replay first, then ask me about it.", "Primero abre un replay y luego pregúntame."),
+    (
+        "I can't tell from these frames. Pause on the moment and ask again.",
+        "No lo veo en estas imágenes. Pausa en ese momento y pregúntame otra vez.",
+    ),
     (
         "How's the game going? Tell me what's happening and I'll help.",
         "¿Cómo va la partida? Cuéntame qué está pasando y te ayudo.",

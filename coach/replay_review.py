@@ -54,7 +54,7 @@ FRAMES_PER_LOOK = 8
 BURST = 5
 BURST_SECONDS = 1.25
 # How far back each kind of look reaches, in seconds.
-LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0}
+LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0, "asked": 8.0}
 # Health lost within HURT_WINDOW seconds that counts as a fight going badly.
 HURT_SHARE = 0.35
 HURT_WINDOW = 3.0
@@ -65,13 +65,16 @@ SAME = 0.6
 # The coach comments on the past, so a line may wait a while for its turn.
 MAX_DELAY = 30.0
 
-DIED, HURT, PAUSED, REGULAR = "died", "hurt", "paused", "regular"
+DIED, HURT, PAUSED, REGULAR, ASKED = "died", "hurt", "paused", "regular", "asked"
 REASONS = {
     DIED: "The player died at the end of these seconds. Say what they did wrong just before it.",
     HURT: "The player lost a lot of health in these seconds. Say what went wrong.",
     PAUSED: "The player paused the replay here to talk about what just happened.",
     REGULAR: "Look over these seconds for the biggest mistake, or for something the player did well.",
+    ASKED: "The player asked you a question about these seconds (below). Answer it.",
 }
+# How long a spoken question waits for a look already running.
+QUESTION_WAIT = 20.0
 
 SYSTEM = """\
 You are a friendly Dota 2 coach watching a replay of the player's own game \
@@ -157,6 +160,7 @@ class ReplayReview:
         self._last_frame = -FRAME_EVERY
         self._told: set[str] = set()
         self._focus = -1
+        self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
 
     # Game state ---------------------------------------------------------
 
@@ -265,7 +269,7 @@ class ReplayReview:
             log.info("Replay review: the vision model gave no answer (%s). Is Ollama running?", took)
             return
         if reply.strip(" .\"'").lower() in ("skip", "omitir") or not self.gate.open:
-            log.info("Replay review: looked, nothing stood out (%s)", took)
+            log.info("Replay review: looked (%s), nothing stood out (%s)", reason, took)
             return
         # Small vision models tie items to farming ("use your wand to farm
         # creeps") and call last hits kills (Castien, 2026-11-06): those go.
@@ -282,7 +286,48 @@ class ReplayReview:
             log.info("Replay review: the vision model took %s, longer than the %.0f s you set, so it looks "
                      "less often. Try the lighter model or a longer time.", took, self.interval)
         self.recent.append(reply)
+        log.info("Replay review: said (%s, %s): %s", reason, took, reply)
         self.say(reply, priority=NORMAL if reason == REGULAR else HIGH, max_delay=MAX_DELAY)
+
+    def question(self, text: str) -> str | None:
+        """Answers a question the player said out loud ("hey coach, what
+        should I have done there?") from the last seconds. None when the
+        screen is off or there is no model."""
+        if self.ask is None:
+            return None
+        if not self.gate.open:
+            return "Open a replay first, then ask me about it."
+        waited = time.monotonic()
+        while True:  # one question to the model at a time: wait for a look in progress
+            with self._lock:
+                if not self._busy:
+                    self._busy = True
+                    break
+            if time.monotonic() - waited > QUESTION_WAIT:
+                return None
+            time.sleep(0.2)
+        try:
+            now = self.clock()
+            since = now - LOOK_BACK[ASKED]
+            timed = [(t, f) for t, f in self.frames if t >= since] or list(self.frames)[-1:]
+            frames = burst(timed, FRAMES_PER_LOOK, BURST, now - BURST_SECONDS) if timed else []
+            if not frames:
+                return None
+            prompt = self.prompt(ASKED, since)
+            if self.talk:
+                prompt += "\nEarlier questions:\n" + "\n".join(f"- Player: {q}\n- You: {a}" for q, a in self.talk)
+            prompt += (f"\nThe player asks: {text}\nAnswer from the frames and numbers in one to three short "
+                       "sentences. Never answer skip; if the frames don't show it, say so.")
+            started = time.monotonic()
+            reply = self.ask(prompt, frames)
+            log.info("Replay review: you asked %r; answer in %.0f s: %s", text, time.monotonic() - started, reply)
+        finally:
+            self._busy = False
+        if not reply or reply.strip(" .\"'").lower() in ("skip", "omitir"):
+            return "I can't tell from these frames. Pause on the moment and ask again."
+        self.talk.append((text, reply))
+        self.recent.append(reply)
+        return reply
 
     def repeats(self, reply: str) -> bool:
         words = _words(reply)

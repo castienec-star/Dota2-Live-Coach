@@ -561,6 +561,69 @@ def beep() -> None:
         pass
 
 
+def _ears(settings: dict, say: Callable[[str], None]):
+    """The wake word spotter and the transcriber, or None (said out loud
+    when the voice packages are missing)."""
+    wake_word = str(settings.get("wake_word", "hey coach"))
+    try:
+        wake = VoskWakeWord(wake_word)
+        transcribe = WhisperTranscriber(str(settings.get("model", "base.en")), i18n.language())
+    except ImportError:
+        # Most of the coach's questions and answers need these, so say it out
+        # loud too: a line in the console is easy to miss.
+        log.warning(
+            'Voice questions are OFF: the voice packages are not installed. '
+            'Run update.bat, or:  py -m pip install -e ".[voice]"'
+        )
+        say("Voice questions are off. Run update dot bat to turn them on.")
+        return None
+    except Exception as exc:
+        log.warning("Voice questions unavailable (%s)", exc)
+        return None
+    return wake, transcribe, wake_word
+
+
+def listen(
+    settings: dict,
+    answer: Callable[[str], str | None],
+    say: Callable[[str], None],
+    busy: Callable[[], bool],
+) -> threading.Thread | None:
+    """Wake word, question, answer(text): only that, for Replay review."""
+    if not settings.get("enabled", False):
+        return None
+    ears = _ears(settings, say)
+    if ears is None:
+        return None
+    wake, transcribe, wake_word = ears
+    loop = VoiceLoop(
+        wake,
+        transcribe,
+        lambda text: answer(text) or "",
+        say,
+        busy=busy,
+        chime=beep,
+        endpointer=Endpointer(
+            level=float(settings.get("speech_level", 500)),
+            max_seconds=float(settings.get("max_seconds", 5)),
+        ),
+        cooldown=float(settings.get("cooldown", 3)),
+        wake_word=wake_word,
+        follow_up=float(settings.get("follow_up", 6)),
+    )
+    thread = threading.Thread(target=lambda: _run(loop, settings), name="voice", daemon=True)
+    thread.start()
+    log.info('Voice questions on: say "%s", then ask', wake_word)
+    return thread
+
+
+def _run(loop: "VoiceLoop", settings: dict) -> None:
+    try:
+        loop.run(microphone(settings.get("device") or None))
+    except Exception:
+        log.exception("Voice questions stopped")
+
+
 def start(
     settings: dict,
     state: MatchState,
@@ -581,22 +644,10 @@ def start(
     """Start listening on a background thread, if [listen] is on and installed."""
     if not settings.get("enabled", False):
         return None
-    wake_word = str(settings.get("wake_word", "hey coach"))
-    try:
-        wake = VoskWakeWord(wake_word)
-        transcribe = WhisperTranscriber(str(settings.get("model", "base.en")), i18n.language())
-    except ImportError:
-        # Most of the coach's questions and answers need these, so say it out
-        # loud too: a line in the console is easy to miss.
-        log.warning(
-            'Voice questions are OFF: the voice packages are not installed. '
-            'Run update.bat, or:  py -m pip install -e ".[voice]"'
-        )
-        say("Voice questions are off. Run update dot bat to turn them on.")
+    ears = _ears(settings, say)
+    if ears is None:
         return None
-    except Exception as exc:
-        log.warning("Voice questions unavailable (%s)", exc)
-        return None
+    wake, transcribe, wake_word = ears
     answers = Answers(reminders, builds, position, benchmarks, enemies, notes, advice, enemy_items, chat, reviews)
     loop = VoiceLoop(
         wake,

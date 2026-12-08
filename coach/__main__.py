@@ -588,6 +588,9 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
                 logging.exception("Replay review check failed")
 
     threading.Thread(target=ticking, name="replay-review", daemon=True).start()
+    # "Hey coach, what should I have done there?": asked about the last seconds.
+    if ask is not None:
+        voice.listen(cfg.listen, review.question, reply_say(speaker), lambda: speaker.busy)
     logging.info("Listening for Dota 2 on %s", cfg.url)
     try:
         web.run_app(make_app(coach), host=cfg.host, port=cfg.port, print=None, access_log=None)
