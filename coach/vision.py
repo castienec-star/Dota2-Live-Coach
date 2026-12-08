@@ -29,7 +29,7 @@ BIG_MODEL = "qwen3-vl:30b-a3b-instruct"  # not the default tag: that one thinks 
 BIG_MODELS = {BIG_MODEL, "qwen2.5vl:32b", "qwen3-vl:32b"}
 MODELS = {
     DEFAULT_MODEL: "Qwen2.5-VL 7B (best, about 6 GB)",
-    BIG_MODEL: "Qwen3-VL 30B (smartest and still fast, needs 24 GB)",
+    BIG_MODEL: "Qwen3-VL 30B (smartest, about 20 GB; slower on smaller cards)",
     LIGHT_MODEL: "Gemma 3 4B (lighter, about 4 GB)",
 }
 # Wide enough to read health bars and the minimap, small enough that a few
