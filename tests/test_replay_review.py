@@ -101,7 +101,7 @@ def test_continuous_looks_back_over_everything_since_last_time():
     assert len(rig.asked) == 2  # every 10 s
     assert len(rig.asked[1][1]) == 8
     assert rig.said[0][1] == {"priority": NORMAL, "max_delay": 30.0}
-    assert "Points you already made" in rig.asked[1][0]
+    assert "Already covered earlier" in rig.asked[1][0]
 
 
 def test_repeats_are_not_said_again():
@@ -502,3 +502,22 @@ def test_a_sentence_pointing_back_at_a_cut_one_goes_too():
     rig.review.recent.append(old)
     rig.play(21)
     assert rig.said and "That's" not in rig.said[-1][0] and "tower range" in rig.said[-1][0]
+
+
+def test_earlier_points_are_topics_and_the_retry_is_more_varied():
+    from coach.replay_review import topic
+    assert topic("At 18:31, you used Blink Strike to jump on their support and got the kill.") == \
+        "you used Blink Strike to jump on ..."
+    temps = []
+    rig = Rig()
+    old = "You used Blink Strike to jump on their support and got the kill there."
+    rig.review.recent.append(old)
+
+    def ask(prompt, frames, temperature=0.4):
+        temps.append(temperature)
+        assert old not in prompt
+        return old
+    rig.review.ask = ask
+    rig.play(3)
+    rig.review.look("regular")
+    assert temps == [0.4, 0.8]

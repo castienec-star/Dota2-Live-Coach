@@ -102,7 +102,7 @@ def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict
     None if it is off or slow."""
     warned = False
 
-    def ask(prompt: str, frames: list[Frame]) -> str | None:
+    def ask(prompt: str, frames: list[Frame], temperature: float = 0.4) -> str | None:
         nonlocal warned
         body = {
             "model": model,
@@ -112,7 +112,7 @@ def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict
             ],
             "stream": False,
             "keep_alive": llm.KEEP_ALIVE,
-            "options": {"num_predict": num_predict, "temperature": 0.4, "num_ctx": CONTEXT},
+            "options": {"num_predict": num_predict, "temperature": temperature, "num_ctx": CONTEXT},
         }
         if fmt is not None:
             body["format"] = fmt  # a JSON schema the reply must follow

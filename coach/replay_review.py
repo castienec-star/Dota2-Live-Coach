@@ -348,7 +348,7 @@ class ReplayReview:
                 fought: bool = False, when: int | None = None, again: bool = False) -> None:
         started = time.monotonic()
         try:
-            reply = self.ask(prompt, frames)
+            reply = self._ask(prompt, frames, again)
         finally:
             self._busy = False
         took = f"{time.monotonic() - started:.0f} s"
@@ -418,6 +418,17 @@ class ReplayReview:
             elif not CLOCK.search(reply):
                 reply = f"At {at}, {reply[:1].lower()}{reply[1:]}"
         self.say(reply, priority=NORMAL if reason == REGULAR else HIGH, max_delay=MAX_DELAY)
+
+    def _ask(self, prompt: str, frames: list[Frame], again: bool = False) -> str | None:
+        """A second try asks with more variety: at the same temperature the
+        big model wrote the very same old line again (Castien's test)."""
+        assert self.ask is not None
+        if not again:
+            return self.ask(prompt, frames)
+        try:
+            return self.ask(prompt, frames, temperature=AGAIN_TEMPERATURE)
+        except TypeError:  # an ask without a temperature
+            return self.ask(prompt, frames)
 
     # Prepared comments ------------------------------------------------------
 
@@ -567,6 +578,9 @@ class ReplayReview:
             f"Items: {items}." if items else "",
             f"When they died they still had ready: {', '.join(unused)}." if unused else "",
             REASONS[reason],
+            (f"This is a new kill at {s.clock_time // 60}:{s.clock_time % 60:02d}: now {s.kills}/{s.deaths}/"
+             f"{s.assists}, health {s.health_percent:.0f}% after it. Talk about this kill, not an earlier one."
+             if reason == KILL and s.clock_time is not None else ""),
             f"This time, look most at: {self.focus()}." if reason == REGULAR else "",
         ]
         examples = lessons_mod.matching(self.lessons, reason, stage_name(s.clock_time))
@@ -575,8 +589,10 @@ class ReplayReview:
                          "(only use one if the frames show the same thing):")
             facts += [f"- {ex.text()}" for ex in examples]
         if self.recent:
-            facts.append("Points you already made (never say these again, not even in part):")
-            facts += [f"- {old}" for old in self.recent]
+            # Only the start of each: whole sentences here were copied back word for word.
+            facts.append("Already covered earlier, about other moments (don't bring these up again; "
+                         "talk about what is new in these frames):")
+            facts += [f"- {topic(old)}" for old in self.recent]
         return "\n".join(f for f in facts if f)
 
     def _pace(self, snap: Snapshot) -> str:
@@ -652,6 +668,13 @@ def stage_name(clock: int | None) -> str:
     return "mid" if clock < 1800 else "late"
 
 
+def topic(text: str, words: int = 7) -> str:
+    """The first words of an earlier comment: enough to know what it was about."""
+    first = _sentences(CLOCK_PREFIX.sub("", text))[:1] or [text]
+    cut = first[0].split()
+    return " ".join(cut[:words]) + (" ..." if len(cut) > words else "")
+
+
 def finished(text: str) -> str:
     """The text without a last sentence cut off mid-way (the model ran out of
     words: "Better: fall back to your tower when you"), and without a lone
@@ -669,8 +692,10 @@ def _sentences(text: str) -> list[str]:
 
 
 CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
+CLOCK_PREFIX = re.compile(r"^at \d{1,2}:\d{2},\s*", re.IGNORECASE)
 # How long guided pauses wait for the player to go back before looking again.
 HOLD = 60.0
+AGAIN_TEMPERATURE = 0.8
 AGAIN = ("Your last answer only repeated a point you already made. Look again: say something different that "
          "these frames show (a mistake or a good play), or answer only: skip")
 NOTE_LATE = 15  # game seconds: a prepared comment isn't said after a jump further past it
