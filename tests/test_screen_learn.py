@@ -62,3 +62,17 @@ def test_screen_lessons_use_the_recorded_frames(tmp_path):
     folder = tmp_path / "lessons" / "bsj-lane-review"
     assert (folder / "001-0.jpg").read_bytes() in (b"frame9", b"frame10")  # half a second before the coach talks
     assert len(out[0].frames) == 8  # a burst of 5 and 3 over the stretch
+
+
+def test_black_bars_around_a_video_are_cut_off():
+    from PIL import Image
+
+    from coach import vision
+
+    screen = Image.new("RGB", (5120, 1440))  # ultrawide, black
+    screen.paste(Image.new("RGB", (2560, 1440), (90, 120, 60)), (1280, 0))  # a 16:9 video in the middle
+    assert vision.without_bars(screen).size == (2560, 1440)
+    assert vision.without_bars(Image.new("RGB", (100, 50))).size == (100, 50)  # all black: unchanged
+    tiny = Image.new("RGB", (1000, 1000))
+    tiny.paste(Image.new("RGB", (10, 10), (200, 200, 200)), (0, 0))  # a small bright spot isn't a video
+    assert vision.without_bars(tiny).size == (1000, 1000)

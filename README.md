@@ -123,7 +123,8 @@ the coach watch and listen along:
 py -m coach learn-screen "Lane review by a coach"
 ```
 
-Start the video full screen within 10 seconds. It saves four frames a second and
+Start the video full screen, on your main display, within 10 seconds
+(black bars around it, as on an ultrawide screen, are cut off). It saves four frames a second and
 the sound the PC plays, stops when the video has been quiet for 45 seconds
 (or on Ctrl+C), then makes lesson cards the same way. The recording is
 deleted once the lessons are saved. Never run it during a match of your own.

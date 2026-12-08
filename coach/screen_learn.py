@@ -7,6 +7,9 @@ package). When the video ends (or you press Ctrl+C, or the time runs out),
 it writes down what the coach said and makes lesson cards exactly like
 learn-video, from the frames of each moment.
 
+It records the main screen (Windows' "main display"). Black bars around
+the video are cut off, so an ultrawide screen works too.
+
 Fair play: this captures the screen only while the command runs, for a
 coaching video. Never run it during a match of your own.
 
@@ -24,6 +27,7 @@ import threading
 import time
 import wave
 from collections.abc import Callable
+from functools import partial
 from pathlib import Path
 
 from .vision import Frame, grab_screen
@@ -68,7 +72,7 @@ def record(
     folder: Path,
     minutes: float = 0,
     idle: float = 45,
-    grab: Callable[[], Frame | None] = grab_screen,
+    grab: Callable[[], Frame | None] = partial(grab_screen, crop_bars=True),
     listen: Callable[[], Callable[[], list[float] | None]] | None = None,
     clock: Callable[[], float] = time.monotonic,
     stop: threading.Event | None = None,

@@ -39,8 +39,10 @@ Grab = Callable[[], "Frame | None"]
 SeeAsk = Callable[[str, "list[Frame]"], "str | None"]
 
 
-def grab_screen(max_width: int = MAX_WIDTH) -> Frame | None:
-    """The main screen as a JPEG, or None where it can't be captured."""
+def grab_screen(max_width: int = MAX_WIDTH, crop_bars: bool = False) -> Frame | None:
+    """The main screen as a JPEG, or None where it can't be captured. With
+    crop_bars, black bars around a video (a 16:9 video on an ultrawide
+    screen) are cut off first, so the video keeps its detail."""
     try:
         from PIL import ImageGrab
     except ImportError:
@@ -51,11 +53,26 @@ def grab_screen(max_width: int = MAX_WIDTH) -> Frame | None:
     except Exception as exc:  # no display, or not Windows
         log.warning("Could not capture the screen (%s)", exc)
         return None
+    if crop_bars:
+        image = without_bars(image)
     if image.width > max_width:
         image = image.resize((max_width, round(image.height * max_width / image.width)))
     out = io.BytesIO()
     image.convert("RGB").save(out, "JPEG", quality=80)
     return out.getvalue()
+
+
+def without_bars(image, dark: int = 16, min_share: float = 0.25):
+    """The image without the black bars around it; unchanged when what is
+    left would be tiny (a dark scene, a black screen)."""
+    mask = image.convert("L").point(lambda v: 255 if v > dark else 0)
+    box = mask.getbbox()
+    if not box:
+        return image
+    left, top, right, bottom = box
+    if (right - left) * (bottom - top) < min_share * image.width * image.height:
+        return image
+    return image.crop(box)
 
 
 def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict: int = 90,
