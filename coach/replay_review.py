@@ -4,7 +4,7 @@ While you watch one of your replays in Dota, the coach follows your own hero
 only, on the same data your game sent you, and drops the other nine heroes
 the replay knows about. It grabs a frame of the replay every second, and a
 vision model on your PC looks back over the last seconds (a few frames plus
-your numbers second by second) and talks the mistakes over with you, in the
+your numbers second by second) and talks the mistakes over with you (and what you did well), in the
 past tense, like a coach watching the replay next to you.
 
 Two ways to look, so you can pick what your time and graphics card allow:
@@ -70,7 +70,7 @@ REASONS = {
     DIED: "The player died at the end of these seconds. Say what they did wrong just before it.",
     HURT: "The player lost a lot of health in these seconds. Say what went wrong.",
     PAUSED: "The player paused the replay here to talk about what just happened.",
-    REGULAR: "Look over these seconds for the biggest mistake.",
+    REGULAR: "Look over these seconds for the biggest mistake, or for something the player did well.",
 }
 
 SYSTEM = """\
@@ -82,6 +82,14 @@ a coach talks a replay through: what they did, why it hurt them, and what \
 would have been better. For example: "There you stayed at half health with \
 three of them missing from the map. Backing off to the tower would have saved \
 that death."
+
+A good coach also says when the player did something well, so they keep \
+doing it: a deny, pulling the creeps' aggro to deny or fix the creep \
+equilibrium, a good trade, a clean escape, a well-timed spell. Say what they \
+did and why it worked, for example: "Nice, you pulled the creeps' aggro there \
+and denied the ranged creep. That takes gold and experience from their \
+laner." Praise only what the frames or numbers clearly show (denies going up, \
+a trade they won), never something ordinary, and not every time.
 
 Rules:
 - Only what the frames and numbers show. Never invent heroes, items or events.
@@ -99,7 +107,7 @@ when it would have changed a fight or a death, for example dying with wand \
 charges still unused.
 - Last hits are creeps the player finished for gold. A kill means an enemy \
 hero died. Never call last hits kills.
-- If nothing clearly went wrong, answer only: skip
+- If nothing clearly went wrong and nothing stood out as well played, answer only: skip
 - Don't repeat a point you already made, even in other words.
 - One or two short sentences, at most 30 words, spoken aloud, no lists."""
 
@@ -257,7 +265,7 @@ class ReplayReview:
             log.info("Replay review: the vision model gave no answer (%s). Is Ollama running?", took)
             return
         if reply.strip(" .\"'").lower() in ("skip", "omitir") or not self.gate.open:
-            log.info("Replay review: looked, nothing clearly went wrong (%s)", took)
+            log.info("Replay review: looked, nothing stood out (%s)", took)
             return
         # Small vision models tie items to farming ("use your wand to farm
         # creeps") and call last hits kills (Castien, 2026-11-06): those go.
@@ -354,7 +362,7 @@ def stage(clock: int | None) -> str:
 # What a regular look focuses on, in turn, by stage of the game.
 FOCUS = {
     "laning": ("last hits and denies", "trading hits with the enemy laner", "where you stood compared with your creeps",
-               "the creep equilibrium (where the waves meet)", "the minimap and missing enemies",
+               "the creep equilibrium (where the waves meet) and pulling creep aggro", "the minimap and missing enemies",
                "using your spells well (mana, timing)"),
     "mid": ("where you farmed and how safe it was", "the minimap and missing enemies",
             "how you joined or avoided fights", "towers, Roshan and other objectives", "using your spells well"),

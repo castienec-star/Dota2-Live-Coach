@@ -275,7 +275,7 @@ def load(app_dir: Path, with_paths: bool = False) -> list:
 # videos still teach the game, but facets and the like are gone).
 OUTDATED = re.compile(r"\bfacets?\b", re.IGNORECASE)
 
-TRAIN_PROMPT = "Talk this moment of my replay over with me: what did I do wrong, and what would have been better?"
+TRAIN_PROMPT = "Talk this moment of my replay over with me: what did I do well or wrong, and what would have been better?"
 
 
 def answer(lesson: Lesson) -> str:

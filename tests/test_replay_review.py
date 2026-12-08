@@ -219,7 +219,7 @@ def test_quiet_looks_leave_a_note(caplog):
     rig = Rig(mode="continuous", replies=["skip"])
     with caplog.at_level("INFO"):
         rig.play(11)
-    assert "nothing clearly went wrong" in caplog.text
+    assert "nothing stood out" in caplog.text
 
 
 def test_replay_review_shows_matching_lessons():
@@ -230,3 +230,11 @@ def test_replay_review_shows_matching_lessons():
                                  "Stand behind your creep wave", "laning", ["positioning", "last hits"])]
     rig.play(11)
     assert "A real coach's lessons" in rig.asked[0][0] and "He stayed near his creeps" in rig.asked[0][0]
+
+
+def test_the_coach_also_praises_what_went_well():
+    from coach.replay_review import REASONS, REGULAR, SYSTEM
+
+    assert "did something well" in SYSTEM
+    assert "denied the ranged creep" in SYSTEM
+    assert "did well" in REASONS[REGULAR]
