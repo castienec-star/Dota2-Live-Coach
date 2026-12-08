@@ -544,3 +544,18 @@ def test_only_items_and_spells_that_went_on_cooldown_were_used():
                  abilities=[Ability("riki_blink_strike", 4, True, 7, False)])
     assert used_line([a, b]) == "Used in these seconds: blink strike. Never say they used any other item or spell."
     assert used_line([a, a]).startswith("No item or spell was used")
+
+
+def test_a_kill_seen_again_after_a_rewind_is_not_talked_over_twice():
+    rig = Rig()
+    rig.play(15)
+    killed = replay(clock=256)
+    killed["player"]["team2"]["player0"]["kills"] = 1
+    rig.send(killed)
+    asked = len(rig.asked)
+    rig.send(replay(clock=240))  # rewound
+    rig.now += 20
+    rig.send(replay(clock=255))
+    killed["map"]["clock_time"] = 256
+    rig.send(killed)
+    assert len(rig.asked) == asked

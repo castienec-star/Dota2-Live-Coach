@@ -230,6 +230,7 @@ class ReplayReview:
         self.sample = sample  # the first replay update is saved here, to check Dota's field names
         self.lead: int | None = None  # the team's net worth lead now, and at the last look
         self._lead_before: int | None = None
+        self._kills_seen: set[tuple[int, int]] = set()
         self.board = ""  # the replay's net worth panel, from the spectator data
         self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
         self._asked = False  # a spoken question waits: no new looks until it is answered
@@ -287,7 +288,9 @@ class ReplayReview:
             self.moment(DIED)
         elif cur.paused and not prev.paused:
             self.moment(PAUSED)
-        elif prev.hero_name == cur.hero_name and (cur.kills > prev.kills or cur.assists > prev.assists):
+        elif prev.hero_name == cur.hero_name and (cur.kills > prev.kills or cur.assists > prev.assists) \
+                and (cur.kills, cur.assists) not in self._kills_seen:
+            self._kills_seen.add((cur.kills, cur.assists))  # a rewind doesn't praise the same kill again
             self.moment(KILL)
         elif cur.alive and cur.max_health and max(h for _, h in self.health) - cur.health >= HURT_SHARE * cur.max_health:
             self.health.clear()
