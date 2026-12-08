@@ -72,10 +72,12 @@ def main() -> None:
         "warmup_ratio" if "warmup_ratio" in accepted else "warmup_steps": 0.05,
         "max_seq_length" if "max_seq_length" in accepted else "max_length": MAX_TOKENS,
     }
+    takes = inspect.signature(SFTTrainer.__init__).parameters
+    processor = {("tokenizer" if "tokenizer" in takes else "processing_class"): tokenizer}
     FastVisionModel.for_training(model)
     trainer = SFTTrainer(
         model=model,
-        tokenizer=tokenizer,
+        **processor,
         data_collator=UnslothVisionDataCollator(model, tokenizer),
         train_dataset=train,
         eval_dataset=test,
