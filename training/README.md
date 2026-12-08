@@ -55,29 +55,38 @@ game; it learns the judgement), and saves a merged model in
 
 ## 4. Load it into Ollama
 
-Ollama can import the merged model folder directly. `Modelfile`:
+Ollama 0.40 can't import Qwen2.5-VL safetensors or a LoRA adapter, so convert
+the merged model to GGUF with llama.cpp's converter (Python only, nothing to
+compile; checked on Windows with Ollama 0.40.21):
 
 ```
-FROM ./dota-coach-lora/merged
+git clone --depth 1 https://github.com/ggml-org/llama.cpp
+py -3.12 -m venv gguf-venv
+gguf-venv\Scripts\python -m pip install -r llama.cpp\requirements\requirements-convert_hf_to_gguf.txt
+gguf-venv\Scripts\python llama.cpp\convert_hf_to_gguf.py dota-coach-lora\merged --outtype q8_0 --outfile dota-coach-q8_0.gguf
+gguf-venv\Scripts\python llama.cpp\convert_hf_to_gguf.py dota-coach-lora\merged --mmproj --outtype f16 --outfile dota-coach-mmproj-f16.gguf
+```
+
+`Modelfile`: the model, then its vision part, then the chat template copied
+from `ollama show qwen2.5vl:7b --modelfile` (the `TEMPLATE """..."""` block):
+
+```
+FROM ./dota-coach-q8_0.gguf
+FROM ./dota-coach-mmproj-f16.gguf
+TEMPLATE """(paste the qwen2.5vl:7b template here)"""
+SYSTEM You are a helpful assistant.
+PARAMETER temperature 0.0001
 ```
 
 ```
-ollama create dota-coach-vision -f Modelfile --quantize q8_0
+ollama create dota-coach-vision -f Modelfile
 ```
 
-If your Ollama can't import it, convert it with llama.cpp first (the model
-and its vision part are two files) and point the Modelfile at both:
-
-```
-python llama.cpp/convert_hf_to_gguf.py dota-coach-lora/merged --outfile dota-coach.gguf --outtype q8_0
-python llama.cpp/convert_hf_to_gguf.py dota-coach-lora/merged --mmproj --outfile dota-coach-mmproj.gguf
-```
+(No `--quantize`: the GGUF is already q8_0.)
 
 Then pick it in Replay review, or run
 `py -m coach replay-review --vision-model dota-coach-vision`.
 
-This step depends on llama.cpp's and Ollama's support for Qwen2.5-VL, which
-changes between versions: check it on the first run.
 
 ## 5. Check it got better
 
