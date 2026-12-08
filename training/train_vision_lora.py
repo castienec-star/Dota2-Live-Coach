@@ -74,22 +74,53 @@ def main() -> None:
     }
     takes = inspect.signature(SFTTrainer.__init__).parameters
     processor = {("tokenizer" if "tokenizer" in takes else "processing_class"): tokenizer}
+    schedule = {
+        "num_train_epochs": args.epochs,
+        "eval_strategy": "epoch" if test else "no",
+        "save_strategy": "epoch",
+    }
+    if "tokenizer" not in takes:
+        # TRL 1.x only takes a datasets.Dataset or IterableDataset. An
+        # IterableDataset keeps the opened PIL images as they are (a Dataset
+        # would turn them into Arrow dicts); it has no length, so count steps.
+        import math
+
+        from datasets import IterableDataset
+
+        batch = 8  # per_device_train_batch_size * gradient_accumulation_steps
+        per_epoch = math.ceil(len(train) / batch)
+        rows_train, rows_test = train, test
+        train = IterableDataset.from_generator(lambda: iter(rows_train)).shuffle(seed=3407, buffer_size=len(rows_train))
+        test = IterableDataset.from_generator(lambda: iter(rows_test)) if rows_test else None
+        schedule = {
+            "max_steps": math.ceil(per_epoch * args.epochs),
+            "eval_strategy": "steps" if test else "no",
+            "eval_steps": per_epoch,
+            "save_strategy": "steps",
+            "save_steps": per_epoch,
+        }
     FastVisionModel.for_training(model)
     trainer = SFTTrainer(
         model=model,
         **processor,
-        data_collator=UnslothVisionDataCollator(model, tokenizer),
+        # Learn only the coach's answer: the system prompt and the question
+        # are the same in every row and would swamp the loss.
+        data_collator=UnslothVisionDataCollator(
+            model,
+            tokenizer,
+            train_on_responses_only=True,
+            instruction_part="<|im_start|>user\n",
+            response_part="<|im_start|>assistant\n",
+        ),
         train_dataset=train,
         eval_dataset=test,
         args=SFTConfig(
             output_dir=str(args.out / "checkpoints"),
             per_device_train_batch_size=1,
             gradient_accumulation_steps=8,
-            num_train_epochs=args.epochs,
             learning_rate=2e-4,
             logging_steps=10,
-            eval_strategy="epoch" if test else "no",
-            save_strategy="epoch",
+            **schedule,
             remove_unused_columns=False,
             dataset_text_field="",
             dataset_kwargs={"skip_prepare_dataset": True},
