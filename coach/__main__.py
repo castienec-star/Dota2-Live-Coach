@@ -37,6 +37,9 @@ from .recorder import MatchRecorder
 from .replay import replay
 from . import replay_review as replay_review_mod
 from . import replay_notes as replay_notes_mod
+from . import hero_window as hero_window_mod
+from . import progress as progress_mod
+from .rank import PoliteGet
 from . import vision
 from . import lessons as lessons_mod
 from .replay_view import known_accounts
@@ -538,7 +541,7 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
-def replay_pace(benchmarks: Benchmarks) -> Callable[[Snapshot], str]:
+def replay_pace(benchmarks: Benchmarks, near: hero_window_mod.HeroWindow | None = None) -> Callable[[Snapshot], str]:
     """For Replay review: the player's farm against public games of their
     hero (and medal, when known) at this minute, as a line for the prompt."""
     heroes = HeroIndex(load_heroes())
@@ -551,11 +554,16 @@ def replay_pace(benchmarks: Benchmarks) -> Callable[[Snapshot], str]:
         rank = benchmarks.bracket()
         minute = snap.clock_time / 60
         lines = []
-        mine = benchmarks_mod.hero_pace(benchmarks, snap)
+        key = snap.hero_name.removeprefix("npc_dota_hero_")
+        window = near.info(key) if near is not None else None
+        mine = benchmarks_mod.hero_pace(benchmarks, snap, window["curves"] if window else None)
         name = hero.name if hero is not None else "this hero"
-        if mine:  # the hero's own public games first (Castien: Riki, not cores in general)
-            lines.append(f"Public {name} games have about {mine.get('last_hits', '?')} last hits and "
-                         f"{mine.get('gpm', '?')} GPM at this minute; the player has {snap.last_hits} and {snap.gpm}.")
+        if mine:  # the hero's own public games first (Castien: Riki near my MMR, not cores in general)
+            who = (f"Public {name} games of players within 1000 MMR of the player ({window['games']} games)"
+                   if window else f"Public {name} games")
+            kills = f", {mine['kills']} kills" if "kills" in mine else ""
+            lines.append(f"{who} have about {mine.get('last_hits', '?')} last hits, {mine.get('gpm', '?')} GPM{kills} "
+                         f"at this minute; the player has {snap.last_hits}, {snap.gpm} GPM, {snap.kills} kills.")
         elif not support:
             target = benchmarks_mod.last_hit_target(minute, rank)
             lines.append(f"A fair core has about {target} last hits at this minute{f' in {rank}' if rank else ''}; "
@@ -596,14 +604,24 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
             logging.warning("Ollama not reachable at %s: replay review works without looking at the screen", url)
         else:
             threading.Thread(target=llm.load, args=(args.vision_model, url), daemon=True).start()
+    benchmarks = make_benchmarks(cfg)
+    near = None
+    if cfg.pregame.get("opendota", True):
+        # Public games of your hero by players within 1000 MMR of yours (Castien).
+        polite = PoliteGet(OpenDota(cfg.app_dir / "opendota"), pause=1.0)
+        near = hero_window_mod.HeroWindow(
+            cfg.app_dir / hero_window_mod.DIRECTORY, polite, {h.key: h.id for h in load_heroes().values()},
+            lambda: progress_mod.latest_mmr(cfg.app_dir)
+            or hero_window_mod.mmr_of_medal(benchmarks.rank.bracket() if benchmarks.rank else None))
     lessons = lessons_mod.load(cfg.app_dir)
     if lessons:
         logging.info("Replay review: %d lessons from coaching videos", len(lessons))
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
-        busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(make_benchmarks(cfg)),
+        busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(benchmarks, near),
         guided=args.guided, notes=notes, prepare=args.prepare,
         sample=cfg.app_dir / LOG_DIR / "replay-gsi-sample.json",
+        deep_file=cfg.app_dir / replay_review_mod.DEEP_FILE,
         # Preparing has no hurry: more frames for each look.
         frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS and not args.prepare
                                         else replay_review_mod.FRAMES_PER_LOOK),

@@ -43,6 +43,11 @@ const ES = {
   "Your Dota account": "Tu cuenta de Dota",
   "Guided pauses": "Pausas guiadas",
   "Prepare first": "Preparar primero",
+  "Analyze this moment in depth": "Analizar este momento a fondo",
+  "Pause the replay on the moment first. Takes about 30 to 60 seconds.":
+    "Primero pausa el replay en el momento. Tarda unos 30 a 60 segundos.",
+  "Looking at the last 20 seconds in depth. This takes about 30 to 60 seconds.":
+    "Analizando a fondo los últimos 20 segundos. Tarda unos 30 a 60 segundos.",
   "The coach watches the replay alone first and saves its comments, without talking. Then turn this off and review with it: each comment comes right on time.":
     "El coach ve el replay solo primero y guarda sus comentarios, sin hablar. Después apaga esta opción y revisa con él: cada comentario llega justo a tiempo.",
   "For a moment worth seeing again, the coach says to pause and go back to it, then waits for you.":

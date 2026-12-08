@@ -597,6 +597,7 @@ SPEECH_ES: list[tuple[str, str]] = [
     ("Yes? Ask me about this moment.", "¿Sí? Pregúntame sobre este momento."),
     ("Let me look at that.", "Déjame ver."),
     ("You're welcome.", "De nada."),
+    ("Let me look at this moment in depth.", "Déjame analizar este momento a fondo."),
     ("Sorry, I took too long. Ask me again.", "Perdón, me tardé mucho. Pregúntame otra vez."),
     (
         "I can't tell from these frames. Pause on the moment and ask again.",

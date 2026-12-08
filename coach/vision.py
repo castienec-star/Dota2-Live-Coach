@@ -102,7 +102,7 @@ def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict
     None if it is off or slow."""
     warned = False
 
-    def ask(prompt: str, frames: list[Frame], temperature: float = 0.4) -> str | None:
+    def ask(prompt: str, frames: list[Frame], temperature: float = 0.4, num_predict: int = num_predict) -> str | None:
         nonlocal warned
         body = {
             "model": model,

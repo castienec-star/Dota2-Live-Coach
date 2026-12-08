@@ -300,7 +300,7 @@ def test_pace_line_compares_farm_with_public_games():
 
     snap = Snapshot(clock_time=480, hero_name="npc_dota_hero_riki", last_hits=27, gpm=380, xpm=420)
     line = replay_pace(Benchmarks())(snap)
-    assert line.startswith("Public Riki games have about") and "the player has 27 and 380" in line
+    assert line.startswith("Public Riki games have about") and "the player has 27, 380 GPM, 0 kills" in line
     assert replay_pace(Benchmarks())(Snapshot(clock_time=30, hero_name="npc_dota_hero_riki")) == ""
 
 
@@ -559,3 +559,46 @@ def test_a_kill_seen_again_after_a_rewind_is_not_talked_over_twice():
     killed["map"]["clock_time"] = 256
     rig.send(killed)
     assert len(rig.asked) == asked
+
+
+def test_timeline_measures_the_reaction_time():
+    from coach.replay_review import timeline
+    from coach.state import Ability
+    spell = lambda cd: [Ability("riki_blink_strike", 4, True, cd, False)]  # noqa: E731
+    history = [
+        (0.0, Snapshot(health=1000, max_health=1000, abilities=spell(0))),
+        (1.0, Snapshot(health=600, max_health=1000, abilities=spell(0))),
+        (2.5, Snapshot(health=550, max_health=1000, abilities=spell(7))),
+    ]
+    events = timeline(history, now=3.0)
+    assert events[0] == "2.0 s: health 100% to 60%" and "0.5 s: used blink strike" in events
+    assert events[-1] == "Reaction time: 1.5 s from the first hit to the first spell or item"
+
+
+def test_an_in_depth_look_uses_more_frames_a_longer_answer_and_the_timeline():
+    rig = Rig()
+    calls = []
+
+    def ask(prompt, frames, num_predict=120):
+        calls.append((prompt, frames, num_predict))
+        return ("Reaction time: you blinked away in under a second. Decision making: diving their tower was "
+                "too greedy. Abilities: good Smoke Screen. Items: no item used. To improve: wait for your team.")
+    rig.review.ask = ask
+    rig.play(25)
+    reply = rig.review.question("analyze this moment in depth")
+    prompt, frames, words = calls[-1]
+    assert len(frames) == 12 and words == 380 and "five short parts" in prompt
+    assert reply.startswith("Reaction time:") and rig.said[-1][0] == "Let me look at this moment in depth."
+
+
+def test_the_window_button_asks_for_an_in_depth_look(tmp_path):
+    rig = Rig()
+    rig.review.deep_file = tmp_path / "replay_deep.request"
+    asked = []
+    rig.review.deep = lambda: asked.append(True)
+    rig.play(2)
+    rig.review.deep_file.write_text("1")
+    rig.review.tick()
+    import time as _t
+    _t.sleep(0.05)
+    assert asked and not rig.review.deep_file.exists()
