@@ -137,7 +137,12 @@ time ("27 last hits at 8:00"), never only the change in these seconds, and \
 judge them with the comparison with public games when it is given.
 - Last hits are creeps the player finished for gold. A kill means an enemy \
 hero died. Never call last hits kills.
-- If nothing clearly went wrong and nothing stood out as well played, answer only: skip
+- When the frames show nothing new, talk about the game from the numbers \
+instead: net worth (the player's place on the panel, the team's lead and how \
+it changed, the richest enemy, item timings), kills, where the player moved, \
+vision. Net worth is key in Dota.
+- If nothing clearly went wrong, nothing stood out as well played and the \
+numbers say nothing new, answer only: skip
 - If this moment is worth watching again (a mistake that cost a death, a \
 tower or a lot of farm, or a really good play), start your answer with \
 IMPORTANT: and then the comment.
@@ -223,6 +228,8 @@ class ReplayReview:
         self._told: set[str] = set()
         self._focus = -1
         self.sample = sample  # the first replay update is saved here, to check Dota's field names
+        self.lead: int | None = None  # the team's net worth lead now, and at the last look
+        self._lead_before: int | None = None
         self.board = ""  # the replay's net worth panel, from the spectator data
         self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
         self._asked = False  # a spoken question waits: no new looks until it is answered
@@ -255,6 +262,7 @@ class ReplayReview:
             hero = ((payload.get("hero") or {}).get(where[0]) or {}).get(where[1], {}).get("name", "")
             log.info("Replay review: following your hero %s", hero.removeprefix("npc_dota_hero_"))
         self.board = net_worth_board(payload, where)
+        self.lead = team_lead(payload, where)
         return own_payload(payload, where)
 
     def __call__(self, state: MatchState) -> None:
@@ -575,6 +583,7 @@ class ReplayReview:
             numbers([snap for t, snap in self.history if t >= since] + [s]),
             self._pace(s),
             self.board,
+            self._lead_change(),
             f"Items: {items}." if items else "",
             f"When they died they still had ready: {', '.join(unused)}." if unused else "",
             REASONS[reason],
@@ -594,6 +603,14 @@ class ReplayReview:
                          "talk about what is new in these frames):")
             facts += [f"- {topic(old)}" for old in self.recent]
         return "\n".join(f for f in facts if f)
+
+    def _lead_change(self) -> str:
+        """How the team's net worth lead moved since the last look (Castien:
+        net worth is key in Dota)."""
+        before, self._lead_before = self._lead_before, self.lead
+        if before is None or self.lead is None or before == self.lead:
+            return ""
+        return f"Since the last look, the team's net worth lead went from {before:+d} to {self.lead:+d}."
 
     def _pace(self, snap: Snapshot) -> str:
         try:
@@ -654,9 +671,13 @@ FOCUS = {
     "laning": ("last hits and denies", "trading hits with the enemy laner", "where you stood compared with your creeps",
                "the creep equilibrium (where the waves meet) and pulling creep aggro", "the minimap and missing enemies",
                "using your spells well (mana, timing)"),
-    "mid": ("where you farmed and how safe it was", "how you went for kills: approach, tower range and enemy vision", "the minimap and missing enemies",
+    "mid": ("net worth: the player's against the others on the panel, and how fast it grows",
+            "how you went for kills: approach, tower range and enemy vision",
+            "movement on the map: where you walked and whether the enemy could see you",
+            "vision: wards, smoke, and staying out of enemy vision", "where you farmed and how safe it was", "the minimap and missing enemies",
             "how you joined or avoided fights", "towers, Roshan and other objectives", "using your spells well"),
-    "late": ("positioning in fights", "buyback and dying before objectives", "the minimap and missing enemies",
+    "late": ("net worth: the player's against the others on the panel, and what to spend it on",
+             "positioning in fights", "vision: wards, smoke, and staying out of enemy vision", "buyback and dying before objectives", "the minimap and missing enemies",
              "farming safe areas between fights", "using your spells and items in fights"),
 }
 
@@ -735,6 +756,18 @@ def net_worth(snap: Snapshot) -> int:
     return snap.gold + sum(_PRICES.get(i.name, 0) for i in snap.items)
 
 
+def team_lead(payload: dict[str, Any], where: tuple[str, str]) -> int | None:
+    """The player's team's net worth minus the other team's, from the spectator data."""
+    totals: dict[str, int] = {}
+    for team, slots in (payload.get("player") or {}).items():
+        for p in (slots.values() if isinstance(slots, dict) else ()):
+            if isinstance(p, dict) and p.get("net_worth") is not None:
+                totals[team] = totals.get(team, 0) + int(p["net_worth"])
+    if where[0] not in totals or len(totals) < 2:
+        return None
+    return totals[where[0]] - sum(v for t, v in totals.items() if t != where[0])
+
+
 def net_worth_board(payload: dict[str, Any], where: tuple[str, str]) -> str:
     """The replay's net worth panel as a line: the player's place, their team's
     total against the other's (Castien: the replay shows it on screen, and
@@ -784,6 +817,8 @@ def numbers(snaps: list[Snapshot]) -> str:
     if b.denies != a.denies:
         parts.append(f"{b.denies - a.denies:+d} denies")
     parts.append(f"gold {a.gold} to {b.gold}")
+    if net_worth(b) != net_worth(a):
+        parts.append(f"net worth {net_worth(b) - net_worth(a):+d}")
     deaths = b.deaths - a.deaths
     if deaths > 0 or not b.alive:
         parts.append("died" if deaths <= 1 else f"died {deaths} times")

@@ -174,7 +174,7 @@ def test_numbers_and_stage():
     text = numbers([a, b])
     assert text.startswith("Totals at 4:00: 17 last hits, 0 denies, 0/1/0, net worth 520, 0 GPM, 0 XPM. "
                            "From 3:50 to 4:00: health 80% to 30%")
-    assert "died" in text and "+" not in text  # no change in last hits, so none listed
+    assert "died" in text and "last hits," not in text.split("From")[1]  # no change in last hits, so none listed
     b.last_hits, b.denies = 22, 1
     assert "Totals at 4:00: 22 last hits, 1 denies" in numbers([a, b]) and "+5 last hits, +1 denies" in numbers([a, b])
     assert "laning stage" in stage(240) and "mid game" in stage(900) and stage(None) == ""
@@ -521,3 +521,15 @@ def test_earlier_points_are_topics_and_the_retry_is_more_varied():
     rig.play(3)
     rig.review.look("regular")
     assert temps == [0.4, 0.8]
+
+
+def test_the_team_net_worth_lead_change_goes_into_the_next_look():
+    payload = replay()
+    payload["player"]["team2"]["player0"]["net_worth"] = 5000
+    payload["player"]["team3"]["player5"]["net_worth"] = 4000
+    rig = Rig(mode="continuous")
+    rig.send(payload)
+    rig.review._lead_change()  # the first look
+    payload["player"]["team3"]["player5"]["net_worth"] = 7000
+    rig.send(payload)
+    assert rig.review._lead_change() == "Since the last look, the team's net worth lead went from +1000 to -2000."
