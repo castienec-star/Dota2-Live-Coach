@@ -132,8 +132,13 @@ def record(
 def speaker_loopback() -> Callable[[], list[float] | None]:
     """Reads what the default speakers play, a second at a time (Windows
     WASAPI loopback through the `soundcard` package)."""
+    import warnings
+
     import soundcard as sc
 
+    # WASAPI loopback reports a "discontinuity" whenever nothing plays or a
+    # read comes a little late; the gap is tiny and Whisper doesn't mind.
+    warnings.filterwarnings("ignore", message="data discontinuity in recording")
     speaker = sc.default_speaker()
     mic = sc.get_microphone(id=str(speaker.name), include_loopback=True)
     recorder = mic.recorder(samplerate=RATE, channels=1)
@@ -146,7 +151,7 @@ def speaker_loopback() -> Callable[[], list[float] | None]:
             log.warning("Speaker sound stopped (%s)", exc)
             recorder.__exit__(None, None, None)
             return None
-        return [float(x) for x in data.reshape(-1)]
+        return data.reshape(-1).tolist()
 
     return read
 
