@@ -74,7 +74,10 @@ REASONS = {
     ASKED: "The player asked you a question about these seconds (below). Answer it.",
 }
 # How long a spoken question waits for a look already running.
-QUESTION_WAIT = 20.0
+# A big model's look takes about 50 s on a 5090 (Castien's test): long enough to wait it out.
+QUESTION_WAIT = 120.0
+# Said straight away, so the player knows the question was heard.
+HEARD = "Let me look at that."
 
 SYSTEM = """\
 You are a friendly Dota 2 coach watching a replay of the player's own game \
@@ -169,6 +172,7 @@ class ReplayReview:
         self._told: set[str] = set()
         self._focus = -1
         self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
+        self._asked = False  # a spoken question waits: no new looks until it is answered
 
     # Game state ---------------------------------------------------------
 
@@ -239,7 +243,7 @@ class ReplayReview:
     def look(self, reason: str) -> bool:
         """Ask the model about the last seconds. False when the gate is
         shut, the model or the voice is busy, or there are no frames."""
-        if self.ask is None or not self.gate.open or self.speaking():
+        if self.ask is None or not self.gate.open or self.speaking() or self._asked:
             return False
         with self._lock:
             if self._busy:
@@ -311,15 +315,20 @@ class ReplayReview:
             return "Open a replay first, then ask me about it."
         if len([w for w in _words(text) if w not in FILLER]) < 2:  # "a star coach": a misheard wake word
             return "Yes? Ask me about this moment."
+        self._asked = True
+        self.say(HEARD, priority=HIGH, max_delay=5)
         waited = time.monotonic()
-        while True:  # one question to the model at a time: wait for a look in progress
-            with self._lock:
-                if not self._busy:
-                    self._busy = True
-                    break
-            if time.monotonic() - waited > QUESTION_WAIT:
-                return None
-            time.sleep(0.2)
+        try:
+            while True:  # one question to the model at a time: wait for a look in progress
+                with self._lock:
+                    if not self._busy:
+                        self._busy = True
+                        break
+                if time.monotonic() - waited > QUESTION_WAIT:
+                    return "Sorry, I took too long. Ask me again."
+                time.sleep(0.2)
+        finally:
+            self._asked = False
         try:
             now = self.clock()
             since = now - LOOK_BACK[ASKED]
