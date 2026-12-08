@@ -108,7 +108,17 @@ def test_repeats_are_not_said_again():
     same = "You stayed in lane at half health with three enemies missing. Backing off would have saved you."
     rig = Rig(mode="continuous", replies=[same, same.replace("Backing off", "Going back")])
     rig.play(21)
-    assert len(rig.asked) == 2 and len(rig.said) == 1
+    # The repeat is asked about once more, with a nudge, and still not said.
+    assert len(rig.asked) == 3 and len(rig.said) == 1
+    assert "only repeated a point" in rig.asked[2][0] and "only repeated" not in rig.asked[1][0]
+
+
+def test_a_repeat_gets_one_more_try_for_a_new_point():
+    old = "You stayed in lane at half health with three enemies missing. Backing off would have saved you."
+    new = "Nice, you denied the ranged creep there. That costs their laner gold."
+    rig = Rig(mode="continuous", replies=[old, old, new])
+    rig.play(21)
+    assert [t for t, _ in rig.said][-1].endswith("you denied the ranged creep there. That costs their laner gold.")
 
 
 def test_no_new_look_while_the_coach_is_talking():

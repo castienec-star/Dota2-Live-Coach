@@ -311,7 +311,7 @@ class ReplayReview:
         return True
 
     def _answer(self, prompt: str, frames: list[Frame], reason: str, unused: list[str] | None = None,
-                fought: bool = False, when: int | None = None) -> None:
+                fought: bool = False, when: int | None = None, again: bool = False) -> None:
         started = time.monotonic()
         try:
             reply = self.ask(prompt, frames)
@@ -334,6 +334,13 @@ class ReplayReview:
             log.info("Replay review: dropped a line about kills that didn't happen (%s): %s", took, reply)
             return
         fresh = self.fresh(reply)
+        if not fresh and not again and self.gate.open | self.prepare and not self._asked:
+            # The big model said the same old point again and again, and the
+            # review went quiet (Castien's test): ask once more for another one.
+            log.info("Replay review: dropped a repeat, asking again (%s): %s", took, reply)
+            self._busy = True
+            self._answer(prompt + "\n" + AGAIN, frames, reason, unused, fought, when, again=True)
+            return
         if not fresh:
             log.info("Replay review: dropped a repeat (%s): %s", took, reply)
             return
@@ -602,6 +609,8 @@ def _sentences(text: str) -> list[str]:
 CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
 # How long guided pauses wait for the player to go back before looking again.
 HOLD = 60.0
+AGAIN = ("Your last answer only repeated a point you already made. Look again: say something different that "
+         "these frames show (a mistake or a good play), or answer only: skip")
 NOTE_LATE = 15  # game seconds: a prepared comment isn't said after a jump further past it
 IMPORTANT = re.compile(r"^\W*(important|importante)\W*:?\s*", re.IGNORECASE)
 # Words that don't make a question on their own.

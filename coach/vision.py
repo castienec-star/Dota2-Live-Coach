@@ -44,6 +44,10 @@ Grab = Callable[[], "Frame | None"]
 SeeAsk = Callable[[str, "list[Frame]"], "str | None"]
 
 
+GRAB_FAILS_SAID = 3  # failures in a row before the window hears about it
+_failed = 0
+
+
 def grab_screen(max_width: int = MAX_WIDTH, crop_bars: bool = False) -> Frame | None:
     """The main screen as a JPEG, or None where it can't be captured. With
     crop_bars, black bars around a video (a 16:9 video on an ultrawide
@@ -53,11 +57,16 @@ def grab_screen(max_width: int = MAX_WIDTH, crop_bars: bool = False) -> Frame | 
     except ImportError:
         log.warning("Screen capture needs Pillow: py -m pip install pillow")
         return None
+    global _failed
     try:
         image = ImageGrab.grab()
-    except Exception as exc:  # no display, or not Windows
-        log.warning("Could not capture the screen (%s)", exc)
+    except Exception as exc:  # no display, not Windows, or a moment on the secure desktop (UAC, lock screen)
+        _failed += 1
+        # One frame missed now and then doesn't matter (Castien saw a lone
+        # "screen grab failed"): only say so when it keeps failing.
+        (log.warning if _failed == GRAB_FAILS_SAID else log.debug)("Could not capture the screen (%s)", exc)
         return None
+    _failed = 0
     if crop_bars:
         image = without_bars(image)
     if image.width > max_width:
