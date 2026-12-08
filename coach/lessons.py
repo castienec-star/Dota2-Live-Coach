@@ -5,7 +5,8 @@ file on your PC into lesson cards the replay review can learn from:
 
 1. faster-whisper (the voice extra) writes down what the coach says, with
    times; the advice is cut into stretches of about 20 seconds.
-2. For each stretch, two frames from that moment (read with PyAV, which
+2. For each stretch, frames from that moment (a burst four a second when
+   the coach starts talking, plus a few over the stretch) (read with PyAV, which
    faster-whisper installs) and the coach's words go to your vision model,
    which writes a card: the situation on screen, the point, why it matters,
    what to do, and tags.
@@ -62,7 +63,7 @@ CARD_SCHEMA = {
 
 SYSTEM = """\
 You turn a moment from a Dota 2 coaching video into a lesson card. You get \
-two frames from that moment and what the coach said over them. Write what \
+frames from that moment (oldest first) and what the coach said over them. Write what \
 the coach teaches, in your own short words: the situation on screen, the \
 point the coach makes, why it matters, and what to do. In "line", write \
 what a coach would say about it to the player afterwards, in the past tense, \
@@ -162,6 +163,22 @@ def frames_at(video: Path, times: list[float], max_width: int = MAX_WIDTH) -> li
     return out
 
 
+# Like replay review's looks: a few frames over the stretch for the context,
+# then a burst four a second around when the coach starts talking (coaches
+# talk about what just happened, or pause on it).
+CONTEXT_FRAMES = 3
+BURST = 5
+BURST_STEP = 0.25
+
+
+def moment_times(chunk: Chunk) -> list[float]:
+    """Times (seconds) of the frames for one stretch, oldest first."""
+    first = max(chunk.start - 0.5, 0.0)
+    burst = [first + i * BURST_STEP for i in range(BURST)]
+    later = [chunk.start + (chunk.end - chunk.start) * k / CONTEXT_FRAMES for k in range(1, CONTEXT_FRAMES + 1)]
+    return burst + [t for t in later if t > burst[-1] + 1]
+
+
 def card(reply: str | None, chunk: Chunk, source: str) -> Lesson | None:
     """A Lesson from the model's JSON, or None to skip."""
     try:
@@ -197,8 +214,7 @@ def learn(
     stretches = list(chunks(segments))
     lessons = []
     for n, chunk in enumerate(stretches, 1):
-        # The start, middle and end of the moment, like replay review's looks.
-        frames = grab(video, [chunk.start + 1, (chunk.start + chunk.end) / 2, max(chunk.end - 1, chunk.start + 1)])
+        frames = grab(video, moment_times(chunk))
         if not frames:
             continue
         lesson = card(ask(f'The coach said: "{chunk.text}"', frames), chunk, video.stem)

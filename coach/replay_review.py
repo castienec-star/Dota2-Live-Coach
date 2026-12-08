@@ -43,12 +43,16 @@ log = logging.getLogger(__name__)
 
 MODES = ("moments", "continuous")
 DEFAULT_INTERVAL = {"moments": 90.0, "continuous": 10.0}
-# A frame every second (Castien, 2026-11-06), kept for this long.
-FRAME_EVERY = 1.0
-FRAMES_KEPT = 30
-# At most this many frames go to the model per look, spread over the seconds
-# it looks back on: more would be slow and overflow a 7B model's context.
-FRAMES_PER_LOOK = 4
+# Four frames a second (Castien, 2026-12-07: a second is a lot in Dota),
+# kept for about 35 seconds.
+FRAME_EVERY = 0.25
+FRAMES_KEPT = 140
+# Frames per look: a few spread over the seconds it looks back on, for the
+# context, and the rest close together just before the moment (a burst at
+# four a second). Eight 896-wide frames are about 4,600 tokens.
+FRAMES_PER_LOOK = 8
+BURST = 5
+BURST_SECONDS = 1.25
 # How far back each kind of look reaches, in seconds.
 LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0}
 # Health lost within HURT_WINDOW seconds that counts as a fight going badly.
@@ -190,7 +194,7 @@ class ReplayReview:
     # Looking at the screen ----------------------------------------------
 
     def tick(self) -> None:
-        """Once a second: a frame and the numbers, and the regular looks."""
+        """Four times a second: a frame and the numbers, and the regular looks."""
         if not self.gate.open or self.ask is None:
             self._forget()
             return
@@ -223,7 +227,8 @@ class ReplayReview:
             self._busy = True
         now = self.clock()
         since = max(now - LOOK_BACK[reason], self._last_ask) if reason == REGULAR else now - LOOK_BACK[reason]
-        frames = [f for t, f in self.frames if t >= since] or [f for _, f in list(self.frames)[-1:]]
+        timed = [(t, f) for t, f in self.frames if t >= since] or list(self.frames)[-1:]
+        frames = [f for _, f in timed]
         if not frames:
             frame = self.grab()
             frames = [frame] if frame is not None else []
@@ -235,7 +240,7 @@ class ReplayReview:
         unused = unused_at_death(window) if reason == DIED else []
         fought = any(s.kills > window[0].kills or s.deaths > window[0].deaths or not s.alive for s in window)
         prompt = self.prompt(reason, since, unused)
-        picked = spread(frames, FRAMES_PER_LOOK)
+        picked = burst(timed, FRAMES_PER_LOOK, BURST, now - BURST_SECONDS) if timed else frames
         self._run(lambda: self._answer(prompt, picked, reason, unused, fought))
         return True
 
@@ -317,10 +322,20 @@ class ReplayReview:
             log.warning("%s", text)
 
 
+def burst(timed: list[tuple[float, Frame]], n: int, dense: int, since: float) -> list[Frame]:
+    """n frames, oldest first: the last `dense` from after `since` (the
+    moment itself, close together) and the rest spread over what came before."""
+    recent = [f for t, f in timed if t >= since][-dense:]
+    before = [f for t, f in timed if t < since]
+    return spread(before, n - len(recent)) + recent if before else spread(recent, n)
+
+
 def spread(items: list, n: int) -> list:
     """Up to n items, evenly spread and always ending with the newest."""
     if len(items) <= n:
         return list(items)
+    if n <= 1:
+        return items[-1:] if n == 1 else []
     step = (len(items) - 1) / (n - 1)
     return [items[round(i * step)] for i in range(n)]
 

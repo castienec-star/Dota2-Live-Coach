@@ -1,7 +1,7 @@
 import pytest
 
 from coach.gsi_server import Coach
-from coach.replay_review import DIED, PAUSED, ReplayReview, numbers, spread, stage
+from coach.replay_review import DIED, PAUSED, ReplayReview, burst, numbers, spread, stage
 from coach.speaker import HIGH, NORMAL
 from coach.state import Snapshot
 
@@ -59,13 +59,17 @@ def test_coach_sees_only_your_hero():
     assert snap.team == "radiant"
 
 
-def test_a_frame_every_second_and_a_few_go_to_the_model():
+def test_four_frames_a_second_and_a_burst_before_the_moment_goes_to_the_model():
     rig = Rig()
-    rig.play(12)
-    assert rig.grabs == 12
+    rig.play(3)
+    for _ in range(36):  # 9 more seconds, ticking four times a second
+        rig.now += 0.25
+        rig.review.tick()
+    assert rig.grabs == 3 + 36
     rig.send(replay(clock=253, health=0, alive=False), dt=0.1)
     prompt, frames = rig.asked[-1]
-    assert len(frames) == 4 and frames[-1] == b"frame12"  # spread over the last 10 s
+    assert len(frames) == 8 and frames[-1] == b"frame39"
+    assert frames[-5:] == [b"frame35", b"frame36", b"frame37", b"frame38", b"frame39"]  # the last 1.25 s, all of it
     assert "died at the end" in prompt and "laning stage" in prompt
     assert "juggernaut" in prompt and "lion" not in prompt
     assert rig.said[-1][1] == {"priority": HIGH, "max_delay": 30.0}
@@ -95,7 +99,7 @@ def test_continuous_looks_back_over_everything_since_last_time():
                                           "Your wave pushed into their tower and you followed it."])
     rig.play(21)
     assert len(rig.asked) == 2  # every 10 s
-    assert len(rig.asked[1][1]) == 4
+    assert len(rig.asked[1][1]) == 8
     assert rig.said[0][1] == {"priority": NORMAL, "max_delay": 30.0}
     assert "Points you already made" in rig.asked[1][0]
 
@@ -161,6 +165,9 @@ def test_numbers_and_stage():
     assert text.startswith("From 3:50 to 4:00: health 80% to 30%") and "last hits 17 to 17" in text and "died" in text
     assert "laning stage" in stage(240) and "mid game" in stage(900) and stage(None) == ""
     assert spread(list(range(10)), 4) == [0, 3, 6, 9] and spread([1, 2], 4) == [1, 2]
+    assert spread([1, 2, 3], 1) == [3] and spread([1, 2], 0) == []
+    timed = [(t / 4, t) for t in range(40)]
+    assert burst(timed, 8, 5, 8.75) == [0, 17, 34, 35, 36, 37, 38, 39]
 
 
 def test_bad_mode():

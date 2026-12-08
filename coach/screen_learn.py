@@ -1,7 +1,7 @@
 """Lessons from a coaching video you play on screen: py -m coach learn-screen NAME
 
 For videos you can watch but not download (YouTube in the browser): while
-you play the video, this records the screen (a frame a second) and what the
+you play the video, this records the screen (four frames a second) and what the
 PC plays through its speakers (Windows loopback, with the `soundcard`
 package). When the video ends (or you press Ctrl+C, or the time runs out),
 it writes down what the coach said and makes lesson cards exactly like
@@ -32,7 +32,7 @@ log = logging.getLogger(__name__)
 
 FOLDER = "screen-recordings"
 RATE = 16000  # what Whisper wants
-FRAME_EVERY = 1.0
+FRAME_EVERY = 0.25  # four a second, like replay review
 SILENCE = 0.003  # below this level (0..1) a second counts as silent
 
 
@@ -45,18 +45,22 @@ class Recording:
         self.audio = folder / "audio.wav"
 
     def frame_times(self) -> list[float]:
-        return sorted(float(p.stem) for p in self.frames_dir.glob("*.jpg"))
+        return sorted(self._paths())
+
+    def _paths(self) -> dict[float, Path]:
+        return {float(p.stem): p for p in self.frames_dir.glob("*.jpg")}
 
     def frames_at(self, times: list[float]) -> list[Frame]:
         """The saved frame nearest each time."""
-        have = self.frame_times()
+        paths = self._paths()
+        have = sorted(paths)
         out = []
         for t in times:
             if not have:
                 break
             i = bisect.bisect_left(have, t)
             near = min(have[max(i - 1, 0):i + 1], key=lambda x: abs(x - t))
-            out.append((self.frames_dir / f"{near:08.1f}.jpg").read_bytes())
+            out.append(paths[near].read_bytes())
         return out
 
 
@@ -85,7 +89,7 @@ def record(
             if now >= next_at:
                 frame = grab()
                 if frame:
-                    (rec.frames_dir / f"{now:08.1f}.jpg").write_bytes(frame)
+                    (rec.frames_dir / f"{now:09.2f}.jpg").write_bytes(frame)
                 next_at += FRAME_EVERY
             stop.wait(0.05)
 

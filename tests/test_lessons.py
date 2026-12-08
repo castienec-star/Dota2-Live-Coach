@@ -135,3 +135,10 @@ def test_the_schema_makes_the_model_write_the_card_before_skipping():
                         "line": "There you waited for the wave instead of taking the camps.",
                         "stage": "laning", "tags": ["farming"], "skip": False})
     assert card(reply, Chunk(0, 20, "x"), "v").point == "Farm the lane, then the camps"
+
+
+def test_moment_times_burst_then_context():
+    times = lessons.moment_times(Chunk(30, 50, "x"))
+    assert times[:5] == [29.5, 29.75, 30.0, 30.25, 30.5]
+    assert times[5:] == pytest.approx([30 + 20 / 3, 30 + 40 / 3, 50])
+    assert lessons.moment_times(Chunk(0, 1, "x"))[0] == 0.0

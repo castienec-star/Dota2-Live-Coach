@@ -562,7 +562,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
 
     def ticking() -> None:
         while True:
-            time.sleep(1)
+            time.sleep(replay_review_mod.FRAME_EVERY)
             try:
                 review.tick()
             except Exception:

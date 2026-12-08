@@ -59,4 +59,6 @@ def test_screen_lessons_use_the_recorded_frames(tmp_path):
                         [(10, 20, "Stack this camp now.")], grab=lambda _v, times: rec.frames_at(times),
                         say=lambda _t: None)
     assert out[0].source == "BSJ lane review at 0:10"
-    assert (tmp_path / "lessons" / "bsj-lane-review" / "001-0.jpg").read_bytes() == b"frame11"
+    folder = tmp_path / "lessons" / "bsj-lane-review"
+    assert (folder / "001-0.jpg").read_bytes() in (b"frame9", b"frame10")  # half a second before the coach talks
+    assert len(out[0].frames) == 8  # a burst of 5 and 3 over the stretch

@@ -79,7 +79,7 @@ def main() -> None:
             remove_unused_columns=False,
             dataset_text_field="",
             dataset_kwargs={"skip_prepare_dataset": True},
-            max_seq_length=4096,
+            max_seq_length=8192,
             report_to="none",
         ),
     )
