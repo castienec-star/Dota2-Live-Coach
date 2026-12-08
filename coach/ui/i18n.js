@@ -40,6 +40,10 @@ const ES = {
   "Current MMR": "MMR actual", "Since first entry": "Desde el primer registro", "Games recorded": "Partidas grabadas",
   "Win rate": "Tasa de victorias", "Coach's recommendations": "Recomendaciones del coach",
   "From your last 20 recorded games.": "De tus últimas 20 partidas grabadas.",
+  "Your Dota account": "Tu cuenta de Dota",
+  "Your ranked games from OpenDota fill this page. Your Friend ID is in Dota under your profile.":
+    "Tus partidas ranked de OpenDota llenan esta página. Tu Friend ID está en Dota, en tu perfil.",
+  "Using account {id}.": "Usando la cuenta {id}.", "No account found yet.": "Todavía no hay cuenta.",
   "MMR over time": "MMR en el tiempo", "Update your MMR": "Actualiza tu MMR",
   "Find it in Dota under your profile. The coach uses it to compare you with players of your rank, so it won't ask during games.":
     "Lo encuentras en tu perfil de Dota. El coach lo usa para compararte con jugadores de tu rango, así no pregunta durante las partidas.",

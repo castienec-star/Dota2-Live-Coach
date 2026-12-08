@@ -808,6 +808,11 @@ UI_ES: list[tuple[str, str]] = [
     ("Write your MMR as a number, like 2450.", "Escribe tu MMR como número, por ejemplo 2450."),
     ("Saved: {mmr} MMR ({medal}).", "Guardado: {mmr} MMR ({medal})."),
     ("Saved: {mmr} MMR.", "Guardado: {mmr} MMR."),
+    ("Saved: account {account}.", "Guardado: cuenta {account}."),
+    (
+        "Write your Dota account id (Friend ID), a number like 123456789.",
+        "Escribe tu id de cuenta de Dota (Friend ID), un número como 123456789.",
+    ),
     ("Switched to Experienced mode for your rank: only item gold, stacks, the power rune and buyback. "
      "Change it any time on the Reminders page.",
      "Cambiado al modo Experimentado por tu rango: solo oro para objetos, stacks, la runa de poder y buyback. "
