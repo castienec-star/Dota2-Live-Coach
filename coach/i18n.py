@@ -594,6 +594,10 @@ SPEECH_ES: list[tuple[str, str]] = [
     ("Check the enemy items, then tell me what you see.", "Revisa los objetos enemigos y dime qué ves."),
     ("How did your lane go: won, even or lost?", "¿Cómo te fue en la línea: ganada, pareja o perdida?"),
     ("Open a replay first, then ask me about it.", "Primero abre un replay y luego pregúntame."),
+    ("Yes? Ask me about this moment.", "¿Sí? Pregúntame sobre este momento."),
+    ("Let me look at that.", "Déjame ver."),
+    ("You're welcome.", "De nada."),
+    ("Sorry, I took too long. Ask me again.", "Perdón, me tardé mucho. Pregúntame otra vez."),
     (
         "I can't tell from these frames. Pause on the moment and ask again.",
         "No lo veo en estas imágenes. Pausa en ese momento y pregúntame otra vez.",
@@ -808,6 +812,11 @@ UI_ES: list[tuple[str, str]] = [
     ("Write your MMR as a number, like 2450.", "Escribe tu MMR como número, por ejemplo 2450."),
     ("Saved: {mmr} MMR ({medal}).", "Guardado: {mmr} MMR ({medal})."),
     ("Saved: {mmr} MMR.", "Guardado: {mmr} MMR."),
+    ("Saved: account {account}.", "Guardado: cuenta {account}."),
+    (
+        "Write your Dota account id (Friend ID), a number like 123456789.",
+        "Escribe tu id de cuenta de Dota (Friend ID), un número como 123456789.",
+    ),
     ("Switched to Experienced mode for your rank: only item gold, stacks, the power rune and buyback. "
      "Change it any time on the Reminders page.",
      "Cambiado al modo Experimentado por tu rango: solo oro para objetos, stacks, la runa de poder y buyback. "

@@ -51,7 +51,7 @@ function render(out) {
   const go = $("#go");
   go.textContent = t(running ? "Stop review" : "Start review");
   go.className = "btn big " + (running ? "stop" : "primary");
-  $$("#modes button, #model, #interval, #hero").forEach((x) => (x.disabled = running));
+  $$("#modes button, #model, #interval, #hero, #guided, #prepare").forEach((x) => (x.disabled = running));
 }
 
 function addEvents(events) {
@@ -101,6 +101,12 @@ async function boot(bridge) {
   const hero = $("#hero");
   for (const h of data.heroes) hero.append(el("option", { value: h.key, selected: h.key === settings.hero }, h.name));
   hero.addEventListener("change", (e) => (settings.hero = e.target.value));
+  const guided = $("#guided");
+  guided.checked = !!settings.guided;
+  guided.addEventListener("change", (e) => (settings.guided = e.target.checked));
+  const prepare = $("#prepare");
+  prepare.checked = !!settings.prepare;
+  prepare.addEventListener("change", (e) => (settings.prepare = e.target.checked));
   chooseMode(settings.mode);
   checkModel();
   await poll();

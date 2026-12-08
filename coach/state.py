@@ -61,6 +61,7 @@ class Snapshot:
     denies: int = 0
     gpm: int = 0
     xpm: int = 0
+    net_worth: int = 0  # 0 where Dota doesn't send it
 
     hero_name: str | None = None
     x: float | None = None
@@ -124,6 +125,7 @@ class Snapshot:
             denies=int(player.get("denies", 0)),
             gpm=int(player.get("gpm", 0)),
             xpm=int(player.get("xpm", 0)),
+            net_worth=int(player.get("net_worth", 0) or 0),
             hero_name=hero.get("name"),
             x=hero.get("xpos"),
             y=hero.get("ypos"),

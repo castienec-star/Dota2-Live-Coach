@@ -6,13 +6,19 @@ recent matches.
   same rank.json the voice answer writes), so it stops asking. After
   ASK_EVERY_DAYS without an update the app asks for a fresh number.
 - Heroes and matches: from the coach's own match recordings (coach/profile.py
-  summarizes them), so nothing leaves the PC. Only the player's own hero and
-  numbers are used. Each match links to its public OpenDota page by match id.
+  summarizes them), plus the player's last 20 ranked matches from their
+  OpenDota profile (Castien, 2026-12-08: a PC without recordings showed
+  nothing). Only the player's own numbers are used. Each match links to its
+  public OpenDota page by match id.
+- The account: the one saved in account.json, else the one in the coach's
+  recordings, else the Steam account that signed in last on this PC
+  (Steam's loginusers.vdf).
 """
 
 from __future__ import annotations
 
 import json
+import re
 import time
 from dataclasses import dataclass
 from datetime import date, datetime
@@ -30,6 +36,18 @@ MMR_FILE = "mmr.json"
 RANK_FILE = "rank.json"  # PlayerRank's store (coach/__main__.make_rank)
 MAX_MMR = 15000
 OPENDOTA_MATCH = "https://www.opendota.com/matches/{}"
+ACCOUNT_FILE = "account.json"
+# Where Steam keeps who signed in, on a usual Windows install.
+STEAM_LOGINS = (
+    Path("C:/Program Files (x86)/Steam/config/loginusers.vdf"),
+    Path("C:/Program Files/Steam/config/loginusers.vdf"),
+)
+RECENT_MAX_AGE = 3600  # seconds before asking OpenDota for new matches
+RANKED = 7  # OpenDota's lobby_type for ranked matchmaking
+# Ranked only (Castien, 2026-12-08), with the numbers the page shows.
+FIELDS = ("player_slot", "radiant_win", "duration", "hero_id", "start_time", "kills", "deaths", "assists",
+          "last_hits", "denies", "gold_per_min", "xp_per_min", "lobby_type")
+RANKED_MATCHES = "/players/{}/matches?lobby_type=7&limit=20&" + "&".join(f"project={f}" for f in FIELDS)
 
 
 @dataclass(frozen=True)
@@ -94,6 +112,88 @@ def mode_switch_due(app_dir: Path, mode: str) -> bool:
 
 def mode_switched(app_dir: Path) -> None:
     (app_dir / MODE_FLAG).write_text(json.dumps({"mmr": latest_mmr(app_dir), "mode": "experienced"}), encoding="utf-8")
+
+
+def save_account(app_dir: Path, raw) -> tuple[bool, str]:
+    from .opendota import account_id
+
+    account = account_id(str(raw).strip())
+    if account is None:
+        return False, "Write your Dota account id (Friend ID), a number like 123456789."
+    app_dir.mkdir(parents=True, exist_ok=True)
+    (app_dir / ACCOUNT_FILE).write_text(json.dumps({"account_id": account}), encoding="utf-8")
+    return True, f"Saved: account {account}."
+
+
+def steam_account(paths=STEAM_LOGINS) -> int | None:
+    """The account that signed in to Steam last on this PC (MostRecent)."""
+    from .opendota import account_id
+
+    for path in paths:
+        try:
+            text = Path(path).read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        users = re.findall(r'"(\d{17})"\s*\{([^}]*)\}', text)
+        for steam_id, block in users:
+            if re.search(r'"MostRecent"\s*"1"', block, re.IGNORECASE):
+                return account_id(steam_id)
+        # Newer Steam leaves MostRecent out: the newest sign-in Timestamp then.
+        stamped = [(int(m.group(1)), steam_id) for steam_id, block in users
+                   if (m := re.search(r'"Timestamp"\s*"(\d+)"', block, re.IGNORECASE))]
+        if stamped:
+            return account_id(max(stamped)[1])
+    return None
+
+
+def player_account(app_dir: Path, record_dir: Path, steam=steam_account) -> int | None:
+    from .replay_view import known_accounts
+
+    try:
+        saved = json.loads((app_dir / ACCOUNT_FILE).read_text(encoding="utf-8")).get("account_id")
+        if saved:
+            return int(saved)
+    except (OSError, ValueError, AttributeError, TypeError):
+        pass
+    recorded = known_accounts(record_dir)
+    if len(recorded) == 1:
+        return next(iter(recorded))
+    return steam()
+
+
+def opendota_matches(get, account: int, heroes_by_id: dict) -> list[MatchSummary]:
+    """The player's last 20 ranked public matches as summaries (get is OpenDota.get)."""
+    rows = get(RANKED_MATCHES.format(account), RECENT_MAX_AGE) or []
+    out = []
+    for r in rows if isinstance(rows, list) else []:
+        if not isinstance(r, dict) or "match_id" not in r or r.get("lobby_type", RANKED) != RANKED:
+            continue
+        hero = heroes_by_id.get(r.get("hero_id"))
+        radiant = int(r.get("player_slot") or 0) < 128
+        won = None if r.get("radiant_win") is None else bool(r["radiant_win"]) == radiant
+        out.append(MatchSummary(
+            hero=hero.key if hero else str(r.get("hero_id", "")),
+            duration=int(r.get("duration") or 0),
+            won=won,
+            kills=int(r.get("kills") or 0),
+            deaths=int(r.get("deaths") or 0),
+            assists=int(r.get("assists") or 0),
+            last_hits_10=None,
+            started=float(r.get("start_time") or 0),
+            match_id=str(r["match_id"]),
+            last_hits=r.get("last_hits"),
+            denies=r.get("denies"),
+            gpm=r.get("gold_per_min"),
+            xpm=r.get("xp_per_min"),
+            account_id=str(account),
+        ))
+    return out
+
+
+def merged(recorded: list[MatchSummary], public: list[MatchSummary]) -> list[MatchSummary]:
+    """Recorded matches, plus public ones the coach didn't record (a recording has more numbers)."""
+    have = {m.match_id for m in recorded if m.match_id}
+    return recorded + [m for m in public if m.match_id not in have]
 
 
 def hero_label(key: str, names: dict[str, str]) -> str:
@@ -282,22 +382,32 @@ def match_details(get, match_id: str, account_id: str | None) -> dict:
     return {"ok": True, "stats": stats, "ranks": ranks, "tips": tips}
 
 
-def summary(app_dir: Path, record_dir: Path, today=date.today) -> dict:
-    """Everything the Progress page shows."""
+def summary(app_dir: Path, record_dir: Path, today=date.today, get=None, account: int | None = None) -> dict:
+    """Everything the Progress page shows. get is OpenDota.get, for the
+    player's public matches and medal (None: recordings only)."""
     from .heroes import load_heroes
     from .items import load_items
 
     history = MmrHistory(app_dir, today)
     points = history.points()
-    heroes_by_key = {h.key: h for h in load_heroes().values()}
+    heroes = load_heroes()
+    heroes_by_key = {h.key: h for h in heroes.values()}
     names = {k: h.name for k, h in heroes_by_key.items()}
     items = load_items()
     matches = Profile(record_dir, app_dir / "profile.json", items).update()
+    medal = rank_mod.name(rank_mod.from_mmr(points[-1].mmr)) if points else ""
+    if get is not None and account:
+        matches = merged(matches, opendota_matches(get, account, heroes))
+        if not medal:
+            profile = get(f"/players/{account}", 86400) or {}
+            tier = rank_mod.from_tier(profile.get("rank_tier")) if isinstance(profile, dict) else None
+            medal = rank_mod.name(tier) if tier else ""
     finished = [m for m in matches if m.won is not None]
     return {
+        "account": account or "",
         "mmr": [p.__dict__ for p in points],
         "mmr_due": history.due(),
-        "medal": rank_mod.name(rank_mod.from_mmr(points[-1].mmr)) if points else "",
+        "medal": medal,
         "ask_every_days": ASK_EVERY_DAYS,
         "heroes": hero_stats(matches, names),
         "matches": match_rows(matches, names, heroes_by_key=heroes_by_key, items=items),

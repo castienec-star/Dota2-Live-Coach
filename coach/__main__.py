@@ -36,6 +36,7 @@ from .rank import TIERS, PlayerRank, tell
 from .recorder import MatchRecorder
 from .replay import replay
 from . import replay_review as replay_review_mod
+from . import replay_notes as replay_notes_mod
 from . import vision
 from . import lessons as lessons_mod
 from .replay_view import known_accounts
@@ -550,7 +551,12 @@ def replay_pace(benchmarks: Benchmarks) -> Callable[[Snapshot], str]:
         rank = benchmarks.bracket()
         minute = snap.clock_time / 60
         lines = []
-        if not support:
+        mine = benchmarks_mod.hero_pace(benchmarks, snap)
+        name = hero.name if hero is not None else "this hero"
+        if mine:  # the hero's own public games first (Castien: Riki, not cores in general)
+            lines.append(f"Public {name} games have about {mine.get('last_hits', '?')} last hits and "
+                         f"{mine.get('gpm', '?')} GPM at this minute; the player has {snap.last_hits} and {snap.gpm}.")
+        elif not support:
             target = benchmarks_mod.last_hit_target(minute, rank)
             lines.append(f"A fair core has about {target} last hits at this minute{f' in {rank}' if rank else ''}; "
                          f"the player has {snap.last_hits}.")
@@ -578,6 +584,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         found = HeroIndex(load_heroes()).find(hero)
         hero = "npc_dota_hero_" + (found.key if found is not None else hero.removeprefix("npc_dota_hero_"))
     accounts = known_accounts(cfg.record_dir)
+    notes = replay_notes_mod.Notes(cfg.app_dir / replay_notes_mod.DIRECTORY)
     url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
     ask = None
     if args.vision_model != "off":
@@ -595,6 +602,11 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
         busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(make_benchmarks(cfg)),
+        guided=args.guided, notes=notes, prepare=args.prepare,
+        sample=cfg.app_dir / LOG_DIR / "replay-gsi-sample.json",
+        # Preparing has no hurry: more frames for each look.
+        frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS and not args.prepare
+                                        else replay_review_mod.FRAMES_PER_LOOK),
     )
     coach.replay = review
     coach.listeners.append(review)
@@ -617,7 +629,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
 
     threading.Thread(target=ticking, name="replay-review", daemon=True).start()
     # "Hey coach, what should I have done there?": asked about the last seconds.
-    if ask is not None:
+    if ask is not None and not args.prepare:
         voice.listen(cfg.listen, review.question, reply_say(speaker), lambda: speaker.busy)
     logging.info("Listening for Dota 2 on %s", cfg.url)
     try:
@@ -950,7 +962,12 @@ def main(argv: list[str] | None = None) -> int:
                       help="seconds between looks back (0 = the mode's own); a frame is taken every second")
     p_rr.add_argument("--vision-model", default=vision.DEFAULT_MODEL, help='an Ollama vision model, or "off"')
     p_rr.add_argument("--hero", default="", help="your hero in the replay, when the coach can't tell")
-    p_rr.add_argument("--timeout", type=float, default=60.0, help="seconds to wait for the vision model")
+    p_rr.add_argument("--timeout", type=float, default=120.0, help="seconds to wait for the vision model")
+    p_rr.add_argument("--guided", action="store_true",
+                      help="for a moment worth seeing again, say to pause and go back to it")
+    p_rr.add_argument("--prepare", action="store_true",
+                      help="watch the replay alone first and save the comments for the review (no voice)")
+    p_rr.add_argument("--frames", type=int, default=0, help="frames per look (0 = 8, or 4 for a big model)")
     p_learn = sub.add_parser("learn-video", help="lessons for replay review from a coaching video on this PC")
     p_learn.add_argument("video", type=Path, help="a video file, or a folder of them")
     p_learn.add_argument("--vision-model", default=vision.DEFAULT_MODEL)

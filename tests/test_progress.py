@@ -136,3 +136,48 @@ def test_summary_reads_recordings(tmp_path):
     assert out["heroes"][0]["name"] == "Anti-Mage"
     assert out["matches"][0]["match_id"] == "8012345678" and out["matches"][0]["gpm"] == 512
     assert len(out["trend"]) == 1
+
+
+def test_ranked_public_matches_fill_the_page(tmp_path):
+    from coach import progress
+
+    asked = []
+    rows = [
+        {"match_id": 111, "player_slot": 2, "radiant_win": True, "duration": 2400, "hero_id": 32,
+         "start_time": 1765000000, "kills": 7, "deaths": 3, "assists": 9, "last_hits": 180, "denies": 6,
+         "gold_per_min": 520, "xp_per_min": 640, "lobby_type": 7},
+        {"match_id": 112, "player_slot": 130, "radiant_win": True, "duration": 1800, "hero_id": 32,
+         "start_time": 1765100000, "kills": 1, "deaths": 8, "assists": 2, "lobby_type": 0},  # unranked
+    ]
+
+    def get(path, max_age=None):
+        asked.append(path)
+        return rows if "/matches" in path else {"rank_tier": 54}
+
+    out = progress.summary(tmp_path, tmp_path / "recordings", get=get, account=123456789)
+    assert "lobby_type=7" in asked[0]
+    assert out["games"] == 1 and out["wins"] == 1
+    assert out["matches"][0]["hero"] == "Riki" and out["matches"][0]["last_hits"] == "180/6"
+    assert out["medal"].startswith("Legend")
+
+
+def test_account_from_file_then_steam(tmp_path):
+    from coach import progress
+
+    vdf = tmp_path / "loginusers.vdf"
+    vdf.write_text('"users"\n{\n"76561198000000001"\n{\n"MostRecent" "0"\n}\n'
+                   '"76561198083722517"\n{\n"AccountName" "x"\n"MostRecent" "1"\n}\n}\n')
+    assert progress.steam_account([vdf]) == 123456789
+    assert progress.player_account(tmp_path, tmp_path / "rec", steam=lambda: 5) == 5
+    assert progress.save_account(tmp_path, "123456789")[0]
+    assert progress.player_account(tmp_path, tmp_path / "rec", steam=lambda: 5) == 123456789
+    assert not progress.save_account(tmp_path, "abc")[0]
+
+
+def test_steam_account_by_newest_sign_in(tmp_path):
+    from coach import progress
+
+    vdf = tmp_path / "loginusers.vdf"
+    vdf.write_text('"users"\n{\n"76561198000000001"\n{\n"Timestamp" "1700000000"\n}\n'
+                   '"76561198000000002"\n{\n"Timestamp" "1765000000"\n}\n}\n')
+    assert progress.steam_account([vdf]) == 76561198000000002 - 76561197960265728

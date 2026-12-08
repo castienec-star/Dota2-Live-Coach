@@ -214,6 +214,37 @@ def share_below(curve: Curve, value: float) -> float:
     return 1.0
 
 
+def value_at(curve: Curve, share: float = 0.5) -> float | None:
+    """The value at this share of public matches (0.5: the median)."""
+    low: tuple[float, float] | None = None
+    for point in curve:
+        if point[0] >= share:
+            if low is None or point[0] == low[0]:
+                return point[1]
+            return low[1] + (share - low[0]) / (point[0] - low[0]) * (point[1] - low[1])
+        low = point
+    return curve[-1][1] if curve else None
+
+
+def hero_pace(benchmarks: "Benchmarks", snap: Snapshot) -> dict[str, int]:
+    """What the median public game of this hero has at this minute: last
+    hits and GPM (Castien: compare with Riki, not with cores in general)."""
+    hero = (snap.hero_name or "").removeprefix("npc_dota_hero_")
+    curves = benchmarks.curves(hero) if hero else None
+    clock = snap.clock_time or 0
+    if not curves or clock < 60:
+        return {}
+    scale = ramp(clock)
+    out = {}
+    lh = value_at(curves.get("last_hits_per_min", []))
+    if lh is not None:
+        out["last_hits"] = round(lh * scale * clock / 60)
+    gpm = value_at(curves.get("gold_per_min", []))
+    if gpm is not None:
+        out["gpm"] = round(gpm * scale)
+    return out
+
+
 def ramp(clock: int) -> float:
     return min(1.0, RAMP_START + (1.0 - RAMP_START) * clock / RAMP_UNTIL)
 

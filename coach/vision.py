@@ -25,9 +25,11 @@ DEFAULT_MODEL = "qwen2.5vl:7b"
 LIGHT_MODEL = "gemma3:4b"
 # For a big graphics card (24 GB): reasons much better about what it sees.
 BIG_MODEL = "qwen3-vl:30b-a3b-instruct"  # not the default tag: that one thinks first and answers empty
+# Slow per frame: replay review sends them fewer frames so comments come sooner.
+BIG_MODELS = {BIG_MODEL, "qwen2.5vl:32b", "qwen3-vl:32b"}
 MODELS = {
     DEFAULT_MODEL: "Qwen2.5-VL 7B (best, about 6 GB)",
-    BIG_MODEL: "Qwen3-VL 30B (smartest and still fast, needs 24 GB)",
+    BIG_MODEL: "Qwen3-VL 30B (smartest, about 20 GB; slower on smaller cards)",
     LIGHT_MODEL: "Gemma 3 4B (lighter, about 4 GB)",
 }
 # Wide enough to read health bars and the minimap, small enough that a few
@@ -42,6 +44,10 @@ Grab = Callable[[], "Frame | None"]
 SeeAsk = Callable[[str, "list[Frame]"], "str | None"]
 
 
+GRAB_FAILS_SAID = 3  # failures in a row before the window hears about it
+_failed = 0
+
+
 def grab_screen(max_width: int = MAX_WIDTH, crop_bars: bool = False) -> Frame | None:
     """The main screen as a JPEG, or None where it can't be captured. With
     crop_bars, black bars around a video (a 16:9 video on an ultrawide
@@ -51,11 +57,16 @@ def grab_screen(max_width: int = MAX_WIDTH, crop_bars: bool = False) -> Frame | 
     except ImportError:
         log.warning("Screen capture needs Pillow: py -m pip install pillow")
         return None
+    global _failed
     try:
         image = ImageGrab.grab()
-    except Exception as exc:  # no display, or not Windows
-        log.warning("Could not capture the screen (%s)", exc)
+    except Exception as exc:  # no display, not Windows, or a moment on the secure desktop (UAC, lock screen)
+        _failed += 1
+        # One frame missed now and then doesn't matter (Castien saw a lone
+        # "screen grab failed"): only say so when it keeps failing.
+        (log.warning if _failed == GRAB_FAILS_SAID else log.debug)("Could not capture the screen (%s)", exc)
         return None
+    _failed = 0
     if crop_bars:
         image = without_bars(image)
     if image.width > max_width:
@@ -85,13 +96,13 @@ def without_bars(image, dark: int = 16, min_share: float = 0.25):
     return image.crop(box)
 
 
-def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict: int = 90,
+def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict: int = 120,
                   fmt: dict | None = None) -> SeeAsk:
     """Ask a local Ollama vision model about a few frames (oldest first);
     None if it is off or slow."""
     warned = False
 
-    def ask(prompt: str, frames: list[Frame]) -> str | None:
+    def ask(prompt: str, frames: list[Frame], temperature: float = 0.4) -> str | None:
         nonlocal warned
         body = {
             "model": model,
@@ -101,7 +112,7 @@ def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict
             ],
             "stream": False,
             "keep_alive": llm.KEEP_ALIVE,
-            "options": {"num_predict": num_predict, "temperature": 0.4, "num_ctx": CONTEXT},
+            "options": {"num_predict": num_predict, "temperature": temperature, "num_ctx": CONTEXT},
         }
         if fmt is not None:
             body["format"] = fmt  # a JSON schema the reply must follow
