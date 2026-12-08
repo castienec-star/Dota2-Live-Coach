@@ -49,7 +49,7 @@ FRAME_EVERY = 0.25
 FRAMES_KEPT = 140
 # Frames per look: a few spread over the seconds it looks back on, for the
 # context, and the rest close together just before the moment (a burst at
-# four a second). Eight 896-wide frames are about 4,600 tokens.
+# four a second). Eight 896-wide frames are up to about 8,000 tokens.
 FRAMES_PER_LOOK = 8
 BURST = 5
 BURST_SECONDS = 1.25

@@ -33,8 +33,8 @@ def rows(path: Path, root: Path) -> list[dict]:
     return out
 
 
-# Eight 896-wide frames (about 4,600 tokens), the prompt and the answer.
-MAX_TOKENS = 8192
+# Eight 896-wide frames (up to about 1,000 tokens each), the prompt and the answer.
+MAX_TOKENS = 12288
 
 
 def main() -> None:
