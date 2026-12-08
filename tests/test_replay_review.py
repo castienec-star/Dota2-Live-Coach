@@ -355,3 +355,65 @@ def test_a_mistake_without_its_fix_is_not_said():
 def test_the_prompt_asks_for_a_concrete_cause():
     from coach.replay_review import SYSTEM
     assert "creep aggro" in SYSTEM and "vulnerable to last hits" in SYSTEM
+
+
+def _prepared_rig(tmp_path, prepare, replies=("IMPORTANT: You walked past your creeps at low health. Staying behind them would have saved you.",), guided=False):
+    from coach.replay_notes import Notes
+    rig = Rig(replies=replies)
+    rig.review = ReplayReview({42}, None, "moments", rig.review.ask, rig.review.grab,
+                              lambda text, **kw: rig.said.append((text, kw)), clock=lambda: rig.now,
+                              run=lambda job: job(), busy=lambda: rig.talking,
+                              notes=Notes(tmp_path), prepare=prepare, guided=guided)
+    rig.coach.replay = rig.review
+    rig.coach.listeners[-1] = rig.review
+    return rig
+
+
+def test_preparing_saves_comments_by_game_time_and_says_nothing(tmp_path):
+    from coach.replay_notes import Notes
+    rig = _prepared_rig(tmp_path, prepare=True)
+    rig.talking = True  # nothing waits for the voice while preparing
+    rig.play(5)
+    rig.send(replay(clock=246, health=0, alive=False), dt=0.1)
+    assert rig.asked and rig.said == []
+    notes = Notes(tmp_path).load("1")
+    assert [(n.at, n.reason, n.important) for n in notes] == [(246, DIED, True)]
+    assert notes[0].text.startswith("You walked past")
+
+
+def test_the_review_says_prepared_comments_on_time_without_looking(tmp_path):
+    from coach.replay_notes import Note, Notes
+    Notes(tmp_path).add("1", Note(250, DIED, "You walked past your creeps.", True))
+    Notes(tmp_path).add("1", Note(300, "regular", "Nice deny on the ranged creep.", False))
+    rig = _prepared_rig(tmp_path, prepare=False, guided=True)
+    rig.play(9)  # 240..248
+    assert rig.said == []
+    rig.play(3)  # reaches 250
+    assert rig.said[-1][0] == "Pause the replay here. You walked past your creeps."
+    rig.send(replay(clock=245), dt=1)  # rewound before it: said again when reached
+    rig.play(70)
+    assert [t for t, _ in rig.said].count("Pause the replay here. You walked past your creeps.") == 2
+    assert rig.said[-1] == ("Nice deny on the ranged creep.", {"priority": NORMAL, "max_delay": 15})
+    assert rig.asked == []  # no live looks with prepared comments
+    rig.send(replay(clock=200), dt=1)
+    rig.send(replay(clock=400), dt=1)  # a jump far past them: not said late
+    assert len(rig.said) == 3
+
+
+def test_replay_window_passes_prepare(tmp_path):
+    from coach.replay_api import ReplayApi
+    started = []
+
+    class Proc:
+        running = True
+        def __init__(self, args): started.append(args)
+        def start(self): pass
+        def stop(self): pass
+        def poll(self): return []
+
+    api = ReplayApi(tmp_path, process=Proc, installed=lambda m, u: True, trained=lambda u: [])
+    try:
+        api.start({"prepare": True})
+    except Exception:
+        pass
+    assert "--prepare" in started[0]

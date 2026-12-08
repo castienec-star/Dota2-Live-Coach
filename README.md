@@ -94,6 +94,12 @@ team and the camera to your hero, so you see what you saw in the game.
 - Ask it out loud: "hey coach, what should I have done there?" It answers
   from the last seconds of the replay (pause on the moment first), then
   keeps listening a few seconds for a follow-up.
+- **Prepare first** (or `--prepare`): the coach watches the replay alone,
+  at normal speed or 2x, with more frames and as much time as each moment
+  needs, and saves its comments by game time without talking. Turn it off and
+  open the replay again: each comment comes right when the replay reaches it,
+  the graphics card stays free, and "hey coach" questions are still answered
+  live. Saved in `%APPDATA%\Dota2LiveCoach\replay_notes`.
 - **Key moments**: it talks over the seconds before each of your deaths,
   fights that went badly, every pause, and every 90 seconds. Any graphics
   card with 6 GB or more.

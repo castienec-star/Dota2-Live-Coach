@@ -42,6 +42,9 @@ const ES = {
   "From your last 20 recorded games.": "De tus últimas 20 partidas grabadas.",
   "Your Dota account": "Tu cuenta de Dota",
   "Guided pauses": "Pausas guiadas",
+  "Prepare first": "Preparar primero",
+  "The coach watches the replay alone first and saves its comments, without talking. Then turn this off and review with it: each comment comes right on time.":
+    "El coach ve el replay solo primero y guarda sus comentarios, sin hablar. Después apaga esta opción y revisa con él: cada comentario llega justo a tiempo.",
   "For a moment worth seeing again, the coach says to pause and go back to it, then waits for you.":
     "Cuando algo valga la pena verlo otra vez, el coach te dice que pauses y regreses a ese minuto, y te espera.",
   "Your ranked games from OpenDota fill this page. Your Friend ID is in Dota under your profile.":

@@ -25,6 +25,7 @@ at once, and this mode then says to use the live coach instead.
 from __future__ import annotations
 
 import difflib
+import queue
 import logging
 import re
 import threading
@@ -34,6 +35,7 @@ from collections.abc import Callable
 from typing import Any
 
 from . import lessons as lessons_mod
+from .replay_notes import Note, Notes
 from .replay_view import ScreenGate, find_slot, is_own_match, is_spectating, own_payload
 from .speaker import HIGH, NORMAL
 from .state import MatchState, Snapshot
@@ -154,6 +156,8 @@ class ReplayReview:
         pace: Callable[[Snapshot], str] | None = None,
         frames_per_look: int = FRAMES_PER_LOOK,
         guided: bool = False,
+        notes: Notes | None = None,
+        prepare: bool = False,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -171,6 +175,17 @@ class ReplayReview:
         self.guided = guided
         self._hold_until: float | None = None  # no new looks until a rewind or this time
         self.interval = interval or DEFAULT_INTERVAL[mode]
+        # Prepared comments (coach/replay_notes.py): with prepare, the coach
+        # watches alone and saves them; otherwise it says the saved ones on time.
+        self.notes, self.prepare = notes, prepare and notes is not None
+        self.planned: list[Note] = []
+        self._spoken: set[int] = set()
+        self._match: str | None = None
+        self._jobs: queue.Queue | None = None
+        if self.prepare and run is None:  # every look waits its turn: nothing is dropped as busy
+            self._jobs = queue.Queue()
+            threading.Thread(target=self._work, name="replay-prepare", daemon=True).start()
+            run = self._jobs.put
         self.gate = ScreenGate(clock)
         self.where: tuple[str, str] | None = None
         self.snap = Snapshot()
@@ -219,10 +234,14 @@ class ReplayReview:
         if cur.clock_time is not None and prev.clock_time is not None and cur.clock_time < prev.clock_time - 5:
             self._forget()  # the replay was rewound: those seconds are gone
             self._hold_until = None  # the player went back, as asked
+        if cur.match_id and cur.match_id != self._match:
+            self._new_match(cur.match_id)
+        if self.planned:
+            self._say_notes(cur, prev)
         self.health.append((now, cur.health))
         while self.health and now - self.health[0][0] > HURT_WINDOW:
             self.health.popleft()
-        if self.mode != "moments" or not cur.in_game or cur.hero_name is None:
+        if self.mode != "moments" or not cur.in_game or cur.hero_name is None or self.planned:
             return
         if prev.alive and not cur.alive and prev.hero_name == cur.hero_name:
             self.moment(DIED)
@@ -247,7 +266,7 @@ class ReplayReview:
             if frame is not None:
                 self.frames.append((now, frame))
                 self.history.append((now, self.snap))
-        if playing and now - self._last_ask >= self.interval:
+        if playing and not self.planned and now - self._last_ask >= self.interval:
             self.look(REGULAR)
 
     def moment(self, reason: str) -> None:
@@ -262,12 +281,15 @@ class ReplayReview:
         shut, the model or the voice is busy, or there are no frames."""
         if self._hold_until is not None and self.clock() >= self._hold_until:
             self._hold_until = None
-        if self.ask is None or not self.gate.open or self.speaking() or self._asked or self._hold_until is not None:
+        if self.ask is None or not self.gate.open:
             return False
-        with self._lock:
-            if self._busy:
+        if not self.prepare:
+            if self.speaking() or self._asked or self._hold_until is not None:
                 return False
-            self._busy = True
+            with self._lock:
+                if self._busy:
+                    return False
+                self._busy = True
         now = self.clock()
         since = max(now - LOOK_BACK[reason], self._last_ask) if reason == REGULAR else now - LOOK_BACK[reason]
         timed = [(t, f) for t, f in self.frames if t >= since] or list(self.frames)[-1:]
@@ -300,7 +322,7 @@ class ReplayReview:
         if not reply:
             log.info("Replay review: the vision model gave no answer (%s). Is Ollama running?", took)
             return
-        if reply.strip(" .\"'").lower() in ("skip", "omitir") or not self.gate.open:
+        if reply.strip(" .\"'").lower() in ("skip", "omitir") or not (self.gate.open or self.prepare):
             log.info("Replay review: looked (%s), nothing stood out (%s)", reason, took)
             return
         # Small vision models tie items to farming ("use your wand to farm
@@ -324,6 +346,10 @@ class ReplayReview:
         if fresh != reply:
             log.info("Replay review: cut repeated parts (%s): %s", took, reply)
             reply = fresh
+        if self.prepare:
+            self.recent.append(reply)
+            self._note(reply, reason, when)
+            return
         if reason == REGULAR and time.monotonic() - started > self.interval:
             log.info("Replay review: the vision model took %s, longer than the %.0f s you set, so it looks "
                      "less often. Try the lighter model or a longer time.", took, self.interval)
@@ -341,6 +367,57 @@ class ReplayReview:
             elif not CLOCK.search(reply):
                 reply = f"At {at}, {reply[:1].lower()}{reply[1:]}"
         self.say(reply, priority=NORMAL if reason == REGULAR else HIGH, max_delay=MAX_DELAY)
+
+    # Prepared comments ------------------------------------------------------
+
+    def _new_match(self, match_id: str) -> None:
+        self._match = match_id
+        self.planned, self._spoken = [], set()
+        if self.notes is None:
+            return
+        if self.prepare:
+            self.notes.start(match_id)
+            log.info("Replay review: preparing comments for match %s. Let the replay play to the end "
+                     "(normal speed or 2x); the coach says nothing until the review.", match_id)
+            return
+        self.planned = self.notes.load(match_id)
+        if self.planned:
+            log.info("Replay review: using %d comments prepared for match %s; questions are still answered live.",
+                     len(self.planned), match_id)
+
+    def _say_notes(self, cur: Snapshot, prev: Snapshot) -> None:
+        """Each prepared comment when the replay reaches its second: not
+        after a jump far past it, and again after a rewind before it."""
+        if cur.clock_time is None:
+            return
+        if prev.clock_time is not None and cur.clock_time < prev.clock_time - 5:
+            self._spoken = {at for at in self._spoken if at < cur.clock_time}
+        for note in self.planned:
+            if note.at in self._spoken or note.at > cur.clock_time or cur.clock_time - note.at > NOTE_LATE:
+                continue
+            self._spoken.add(note.at)
+            self.recent.append(note.text)
+            text = f"Pause the replay here. {note.text}" if self.guided and note.important else note.text
+            self.say(text, priority=NORMAL if note.reason == REGULAR else HIGH, max_delay=NOTE_LATE)
+
+    def _note(self, reply: str, reason: str, when: int | None) -> None:
+        if self.notes is None or not self._match or when is None:
+            return
+        important = bool(IMPORTANT.match(reply)) or reason in (DIED, HURT)
+        reply = IMPORTANT.sub("", reply).strip()
+        count = self.notes.add(self._match, Note(when, reason, reply, important))
+        waiting = self._jobs.qsize() if self._jobs is not None else 0
+        log.info("Replay review: prepared a comment for %d:%02d (%d so far, %d moments waiting)",
+                 when // 60, when % 60, count, waiting)
+
+    def _work(self) -> None:
+        assert self._jobs is not None
+        while True:
+            job = self._jobs.get()
+            try:
+                job()
+            except Exception:
+                log.exception("Replay review: a prepared look failed")
 
     def question(self, text: str) -> str | None:
         """Answers a question the player said out loud ("hey coach, what
@@ -525,6 +602,7 @@ def _sentences(text: str) -> list[str]:
 CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
 # How long guided pauses wait for the player to go back before looking again.
 HOLD = 60.0
+NOTE_LATE = 15  # game seconds: a prepared comment isn't said after a jump further past it
 IMPORTANT = re.compile(r"^\W*(important|importante)\W*:?\s*", re.IGNORECASE)
 # Words that don't make a question on their own.
 FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um"}

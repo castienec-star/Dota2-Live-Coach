@@ -36,6 +36,7 @@ from .rank import TIERS, PlayerRank, tell
 from .recorder import MatchRecorder
 from .replay import replay
 from . import replay_review as replay_review_mod
+from . import replay_notes as replay_notes_mod
 from . import vision
 from . import lessons as lessons_mod
 from .replay_view import known_accounts
@@ -578,6 +579,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         found = HeroIndex(load_heroes()).find(hero)
         hero = "npc_dota_hero_" + (found.key if found is not None else hero.removeprefix("npc_dota_hero_"))
     accounts = known_accounts(cfg.record_dir)
+    notes = replay_notes_mod.Notes(cfg.app_dir / replay_notes_mod.DIRECTORY)
     url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
     ask = None
     if args.vision_model != "off":
@@ -595,8 +597,10 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
         busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(make_benchmarks(cfg)),
-        guided=args.guided,
-        frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS else replay_review_mod.FRAMES_PER_LOOK),
+        guided=args.guided, notes=notes, prepare=args.prepare,
+        # Preparing has no hurry: more frames for each look.
+        frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS and not args.prepare
+                                        else replay_review_mod.FRAMES_PER_LOOK),
     )
     coach.replay = review
     coach.listeners.append(review)
@@ -619,7 +623,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
 
     threading.Thread(target=ticking, name="replay-review", daemon=True).start()
     # "Hey coach, what should I have done there?": asked about the last seconds.
-    if ask is not None:
+    if ask is not None and not args.prepare:
         voice.listen(cfg.listen, review.question, reply_say(speaker), lambda: speaker.busy)
     logging.info("Listening for Dota 2 on %s", cfg.url)
     try:
@@ -955,6 +959,8 @@ def main(argv: list[str] | None = None) -> int:
     p_rr.add_argument("--timeout", type=float, default=120.0, help="seconds to wait for the vision model")
     p_rr.add_argument("--guided", action="store_true",
                       help="for a moment worth seeing again, say to pause and go back to it")
+    p_rr.add_argument("--prepare", action="store_true",
+                      help="watch the replay alone first and save the comments for the review (no voice)")
     p_rr.add_argument("--frames", type=int, default=0, help="frames per look (0 = 8, or 4 for a big model)")
     p_learn = sub.add_parser("learn-video", help="lessons for replay review from a coaching video on this PC")
     p_learn.add_argument("video", type=Path, help="a video file, or a folder of them")
