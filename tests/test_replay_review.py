@@ -304,3 +304,13 @@ def test_the_style_example_is_never_said():
     copied = ("There you stayed at half health with three of them missing from the map. "
               "Then you walked under their tower.")
     assert rig.review.fresh(copied) == "Then you walked under their tower."
+
+
+def test_a_misheard_wake_word_or_copied_example_isnt_an_answer():
+    rig = Rig(replies=("You stayed at half health with three of them missing from the map.",))
+    rig.play(3)
+    assert rig.review.question("a star coach") == "Yes? Ask me about this moment."
+    assert not rig.asked[3:]  # the model wasn't asked
+    assert rig.review.question("what did I do wrong there?") == (
+        "I can't tell from these frames. Pause on the moment and ask again."
+    )

@@ -594,6 +594,7 @@ SPEECH_ES: list[tuple[str, str]] = [
     ("Check the enemy items, then tell me what you see.", "Revisa los objetos enemigos y dime qué ves."),
     ("How did your lane go: won, even or lost?", "¿Cómo te fue en la línea: ganada, pareja o perdida?"),
     ("Open a replay first, then ask me about it.", "Primero abre un replay y luego pregúntame."),
+    ("Yes? Ask me about this moment.", "¿Sí? Pregúntame sobre este momento."),
     (
         "I can't tell from these frames. Pause on the moment and ask again.",
         "No lo veo en estas imágenes. Pausa en ese momento y pregúntame otra vez.",

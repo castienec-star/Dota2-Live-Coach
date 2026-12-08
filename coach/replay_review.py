@@ -309,6 +309,8 @@ class ReplayReview:
             return None
         if not self.gate.open:
             return "Open a replay first, then ask me about it."
+        if len([w for w in _words(text) if w not in FILLER]) < 2:  # "a star coach": a misheard wake word
+            return "Yes? Ask me about this moment."
         waited = time.monotonic()
         while True:  # one question to the model at a time: wait for a look in progress
             with self._lock:
@@ -335,6 +337,8 @@ class ReplayReview:
             log.info("Replay review: you asked %r; answer in %.0f s: %s", text, time.monotonic() - started, reply)
         finally:
             self._busy = False
+        if reply:  # never the prompt's style examples
+            reply = " ".join(x for x in _sentences(reply.split("|")[0]) if not copied(x))
         if not reply or reply.strip(" .\"'").lower() in ("skip", "omitir"):
             return "I can't tell from these frames. Pause on the moment and ask again."
         self.talk.append((text, reply))
@@ -346,10 +350,11 @@ class ReplayReview:
         "points you already made" back, glued with "|" (Castien's first
         replay test), so each sentence is checked on its own."""
         reply = reply.split("|")[0].strip()
-        said = [x for old in self.recent for x in _sentences(old)] + EXAMPLES
+        said = [x for old in self.recent for x in _sentences(old)]
         kept: list[str] = []
-        for x in _sentences(reply):  # neither said before nor twice in this reply
-            if not any(difflib.SequenceMatcher(None, _words(x), _words(o)).ratio() >= SAME for o in said + kept):
+        for x in _sentences(reply):  # neither said before nor twice in this reply, nor an example
+            if not any(difflib.SequenceMatcher(None, _words(x), _words(o)).ratio() >= SAME for o in said + kept) \
+                    and not copied(x):
                 kept.append(x)
         keep = " ".join(kept)
         return "" if not keep or self.repeats(keep) else keep
@@ -461,8 +466,18 @@ def _sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
 
 
+# Words that don't make a question on their own.
+FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um"}
+# A sentence this close to a style example is the example said back (a real
+# praise of a deny may share words with it, so only near copies go).
+COPIED = 0.85
 # The style examples in SYSTEM: a big model sometimes says them word for word.
 EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) for x in _sentences(q)]
+
+
+def copied(sentence: str) -> bool:
+    """Whether a sentence is one of the prompt's style examples said back."""
+    return any(difflib.SequenceMatcher(None, _words(sentence), _words(e)).ratio() >= COPIED for e in EXAMPLES)
 
 
 def numbers(snaps: list[Snapshot]) -> str:
