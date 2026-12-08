@@ -200,7 +200,7 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
     have no ward, buy one" when no observer ward has been in the inventory
     for a few minutes. *Why:* supports hear almost nothing from the coach
     today, and the side with any vision wins low-bracket fights.
-28. [ ] **Aegis means push.** When `item_aegis` appears in the player's own
+28. [x] **Aegis means push.** When `item_aegis` appears in the player's own
     items, say once "You have the Aegis: take high ground with your whole
     team now, not farm." *Why:* low-bracket teams take Roshan and then split
     up to farm, wasting the one item that wins the base fight. GSI shows
@@ -294,6 +294,10 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
   the per-medal numbers in `coach/data/brackets.json`; and for a core who
   told the coach "we're losing fights", say to fight together near a tower
   rather than farm.
+- Done: "Aegis means push" (item 28 in the research PR #103): when the
+  Aegis appears in the player's own inventory, "take high ground with your
+  whole team now, don't go farm", and a minute before it runs out a last
+  push line (`AegisPush` in `coach/rules/hero.py`, `[reminders.aegis]`).
 - Upgrade-aware builds: know that Dragon Lance went into Hurricane Pike (from
   dotaconstants' item components) so builds can list both steps.
 - Questions during the match (issue #11 step 3): done in the
