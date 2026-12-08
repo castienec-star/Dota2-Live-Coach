@@ -108,7 +108,11 @@ laner." Praise only what the frames or numbers clearly show (denies going up, \
 a trade they won), never something ordinary, and not every time.
 
 Rules:
-- Only what the frames and numbers show. Never invent heroes, items or events.
+- Only what the frames and numbers show. Never invent heroes, items or events. \
+Don't say what teammates were doing (taking Roshan, pushing, fighting) unless \
+the frames clearly show it: being near the Roshan pit is not taking Roshan.
+- Start with what the player did, not with farm numbers; mention farm only \
+when it is the point.
 - Where enemies were and what they did: only what the player could see in \
 their game (their own screen and their team's vision). Numbers are fine: \
 their own gold, net worth, GPM and XPM, and the replay's net worth panel or \
