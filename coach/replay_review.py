@@ -205,6 +205,7 @@ class ReplayReview:
         self._last_frame = -FRAME_EVERY
         self._told: set[str] = set()
         self._focus = -1
+        self.board = ""  # the replay's net worth panel, from the spectator data
         self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
         self._asked = False  # a spoken question waits: no new looks until it is answered
 
@@ -228,6 +229,7 @@ class ReplayReview:
             self.where = where
             hero = ((payload.get("hero") or {}).get(where[0]) or {}).get(where[1], {}).get("name", "")
             log.info("Replay review: following your hero %s", hero.removeprefix("npc_dota_hero_"))
+        self.board = net_worth_board(payload, where)
         return own_payload(payload, where)
 
     def __call__(self, state: MatchState) -> None:
@@ -518,6 +520,7 @@ class ReplayReview:
             stage(s.clock_time),
             numbers([snap for t, snap in self.history if t >= since] + [s]),
             self._pace(s),
+            self.board,
             f"Items: {items}." if items else "",
             f"When they died they still had ready: {', '.join(unused)}." if unused else "",
             REASONS[reason],
@@ -647,6 +650,33 @@ def net_worth(snap: Snapshot) -> int:
         except (OSError, ValueError, KeyError):
             _PRICES = {}
     return snap.gold + sum(_PRICES.get(i.name, 0) for i in snap.items)
+
+
+def net_worth_board(payload: dict[str, Any], where: tuple[str, str]) -> str:
+    """The replay's net worth panel as a line: the player's place, their team's
+    total against the other's (Castien: the replay shows it on screen, and
+    Dota sends it with the spectator data). Empty when Dota doesn't send it."""
+    players, heroes = payload.get("player") or {}, payload.get("hero") or {}
+    rows: list[tuple[int, str, str]] = []
+    for team, slots in players.items():
+        for slot, p in (slots or {}).items() if isinstance(slots, dict) else ():
+            if isinstance(p, dict) and p.get("net_worth") is not None:
+                rows.append((int(p["net_worth"]), team, slot))
+    if len(rows) < 2:
+        return ""
+    rows.sort(reverse=True)
+    own = next((i for i, (_, t, sl) in enumerate(rows) if (t, sl) == where), None)
+    if own is None:
+        return ""
+    mine = sum(n for n, t, _ in rows if t == where[0])
+    theirs = sum(n for n, t, _ in rows if t != where[0])
+    lead = mine - theirs
+    top = rows[0]
+    top_hero = (((heroes.get(top[1]) or {}).get(top[2]) or {}).get("name") or "").removeprefix("npc_dota_hero_")
+    side = "ally" if top[1] == where[0] else "enemy"
+    return (f"Net worth panel: the player has {rows[own][0]}, {own + 1} of {len(rows)} heroes; their team "
+            f"{mine} against {theirs} ({'+' if lead >= 0 else ''}{lead}); the richest is the {side} "
+            f"{top_hero.replace('_', ' ') or 'hero'} with {top[0]}.")
 
 
 def numbers(snaps: list[Snapshot]) -> str:

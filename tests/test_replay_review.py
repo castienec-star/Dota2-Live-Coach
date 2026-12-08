@@ -444,3 +444,17 @@ def test_mumbled_filler_is_not_a_question():
     rig.play(3)
     assert rig.review.question("Mhm. Mhm. Mhm. Mhm. Mhm") == "Yes? Ask me about this moment."
     assert rig.asked == []
+
+
+def test_the_net_worth_panel_comes_from_the_spectator_data():
+    from coach.replay_review import net_worth_board
+    payload = replay()
+    payload["player"]["team2"]["player0"]["net_worth"] = 4490
+    payload["player"]["team2"]["player1"] = {"net_worth": 6222}
+    payload["player"]["team3"]["player5"]["net_worth"] = 4936
+    line = net_worth_board(payload, ("team2", "player0"))
+    assert line.startswith("Net worth panel: the player has 4490, 3 of 3 heroes; their team 10712 against 4936 (+5776)")
+    assert net_worth_board(replay(), ("team2", "player0")) == ""
+    rig = Rig()
+    rig.send(payload)
+    assert "Net worth panel" in rig.review.board
