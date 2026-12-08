@@ -898,7 +898,7 @@ def main(argv: list[str] | None = None) -> int:
     p_screen = sub.add_parser("learn-screen", help="lessons from a coaching video you play on screen (YouTube)")
     p_screen.add_argument("name", nargs="?", default="", help="the video's name, for the lessons folder")
     p_screen.add_argument("--minutes", type=float, default=0, help="stop after this long (0 = when the video ends)")
-    p_screen.add_argument("--idle", type=float, default=45, help="seconds of silence that end the recording")
+    p_screen.add_argument("--idle", type=float, default=20, help="seconds of silence that end the recording")
     p_screen.add_argument("--wait", type=int, default=10, help="seconds to start the video before recording")
     p_screen.add_argument("--keep", action="store_true", help="keep the recording after the lessons are made")
     p_screen.add_argument("--vision-model", default=vision.DEFAULT_MODEL)

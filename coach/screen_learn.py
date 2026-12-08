@@ -71,7 +71,7 @@ class Recording:
 def record(
     folder: Path,
     minutes: float = 0,
-    idle: float = 45,
+    idle: float = 20,
     grab: Callable[[], Frame | None] = partial(grab_screen, crop_bars=True),
     listen: Callable[[], Callable[[], list[float] | None]] | None = None,
     clock: Callable[[], float] = time.monotonic,
