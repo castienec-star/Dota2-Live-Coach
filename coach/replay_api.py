@@ -27,11 +27,13 @@ PREFIX = "Replay review: "
 class ReplayApi:
     def __init__(self, app_dir: Path, stop_live: Callable[[], object] = lambda: None,
                  process: Callable[[tuple[str, ...]], CoachProcess] = lambda args: CoachProcess(args=args),
-                 installed: Callable[[str, str], bool | None] = vision.installed) -> None:
+                 installed: Callable[[str, str], bool | None] = vision.installed,
+                 trained: Callable[[str], list[str]] = vision.trained) -> None:
         self._app_dir = app_dir
         self._stop_live = stop_live
         self._process = process
         self._installed = installed
+        self._trained = trained
         self._proc: CoachProcess | None = None
         self._lock = threading.Lock()
         self._following = ""
@@ -51,7 +53,9 @@ class ReplayApi:
         heroes = sorted((h.name, h.key) for h in load_heroes().values())
         return {
             "settings": self._settings(),
-            "models": [{"id": k, "label": v} for k, v in vision.MODELS.items()],
+            "models": [{"id": k, "label": v} for k, v in vision.MODELS.items()]
+            + [{"id": m, "label": i18n.ui("{model} (trained on coaching videos)", self.language()).replace("{model}", m)}
+               for m in self._trained(llm.DEFAULT_URL)],
             "heroes": [{"key": k, "name": n} for n, k in heroes],
             "intervals": [5, 8, 10, 15, 20, 30],
             "language": self.language(),

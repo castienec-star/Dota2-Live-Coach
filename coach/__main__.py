@@ -891,7 +891,7 @@ def main(argv: list[str] | None = None) -> int:
     p_learn = sub.add_parser("learn-video", help="lessons for replay review from a coaching video on this PC")
     p_learn.add_argument("video", type=Path, help="a video file, or a folder of them")
     p_learn.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
-    p_learn.add_argument("--whisper", default="small", help="faster-whisper model: small, medium...")
+    p_learn.add_argument("--whisper", default="medium", help="faster-whisper model: small (faster), medium, large-v3")
     p_learn.add_argument("--language", default="", help='"en" or "es"; empty = detect')
     p_learn.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
                          help="where Whisper runs; auto falls back to the CPU without the CUDA libraries")
@@ -902,7 +902,7 @@ def main(argv: list[str] | None = None) -> int:
     p_screen.add_argument("--wait", type=int, default=10, help="seconds to start the video before recording")
     p_screen.add_argument("--keep", action="store_true", help="keep the recording after the lessons are made")
     p_screen.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
-    p_screen.add_argument("--whisper", default="small", help="faster-whisper model: small, medium...")
+    p_screen.add_argument("--whisper", default="medium", help="faster-whisper model: small (faster), medium, large-v3")
     p_screen.add_argument("--language", default="", help='"en" or "es"; empty = detect')
     p_screen.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p_export = sub.add_parser("export-lessons", help="the saved lessons as a training set (training/README.md)")

@@ -117,7 +117,18 @@ def chunks(segments: Iterable[tuple[float, float, str]], seconds: float = CHUNK_
         yield current
 
 
-def transcribe(video: Path, model: str = "small", language: str | None = None,
+# Words Whisper mishears in Dota videos ("centuries" for sentries), given as
+# a prompt so it spells them right.
+DOTA_WORDS = (
+    "Dota 2 coaching. Sentry ward, observer ward, dewarding, Roshan, Aegis, Tormentor, lotus pool, "
+    "wisdom rune, bounty rune, power rune, creep wave, last hit, deny, creep equilibrium, pull, stack, "
+    "ancients, safelane, offlane, midlane, carry, pos 1, pos 5, gank, smoke, TP scroll, buyback, "
+    "BKB, Black King Bar, Blink Dagger, Magic Wand, Battle Fury, Manta Style, Aghanim's Scepter, "
+    "Mars, Marci, Rubick, Juggernaut, Anti-Mage, Faceless Void, Phantom Assassin, Spectre, Medusa."
+)
+
+
+def transcribe(video: Path, model: str = "medium", language: str | None = None,
                device: str = "auto") -> list[tuple[float, float, str]]:
     """Speech segments with times. With device "auto", a GPU without the
     CUDA 12 libraries (cublas64_12.dll, cuDNN) falls back to the CPU."""
@@ -125,7 +136,7 @@ def transcribe(video: Path, model: str = "small", language: str | None = None,
 
     def run(on: str) -> list[tuple[float, float, str]]:
         whisper = WhisperModel(model, device=on, compute_type="int8")
-        segments, _ = whisper.transcribe(str(video), language=language, vad_filter=True)
+        segments, _ = whisper.transcribe(str(video), language=language, vad_filter=True, initial_prompt=DOTA_WORDS)
         return [(s.start, s.end, s.text) for s in segments]  # the work happens here
 
     try:

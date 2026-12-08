@@ -142,3 +142,14 @@ def test_moment_times_burst_then_context():
     assert times[:5] == [29.5, 29.75, 30.0, 30.25, 30.5]
     assert times[5:] == pytest.approx([30 + 20 / 3, 30 + 40 / 3, 50])
     assert lessons.moment_times(Chunk(0, 1, "x"))[0] == 0.0
+
+
+def test_trained_lists_only_coach_models(monkeypatch):
+    import io
+
+    from coach import vision
+
+    body = json.dumps({"models": [{"name": "qwen2.5vl:7b"}, {"name": "dota-coach-vision:latest"},
+                                  {"name": "dota-coach-vision-v2:latest"}]}).encode()
+    monkeypatch.setattr(vision.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(body))
+    assert vision.trained("http://x") == ["dota-coach-vision", "dota-coach-vision-v2"]
