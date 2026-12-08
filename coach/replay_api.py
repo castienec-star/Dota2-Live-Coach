@@ -17,7 +17,7 @@ from . import config as config_mod
 from . import i18n, llm, options, vision
 from .app import CoachProcess, Event
 from .heroes import load_heroes
-from .replay_review import DEFAULT_INTERVAL, MODES
+from .replay_review import DEEP_FILE, DEFAULT_INTERVAL, MODES
 
 SETTINGS = "replay_review.json"
 DEFAULTS = {"mode": "moments", "interval": DEFAULT_INTERVAL["continuous"], "model": vision.DEFAULT_MODEL, "hero": "",
@@ -94,6 +94,16 @@ class ReplayApi:
             self._proc = self._process(tuple(args))
             self._proc.start()
         return self.poll()
+
+    def deep(self) -> dict:
+        """"Analyze this moment in depth": the running review picks it up."""
+        if not self.running:
+            return {"ok": False}
+        try:
+            (self._app_dir / DEEP_FILE).write_text("1", encoding="utf-8")
+        except OSError:
+            return {"ok": False}
+        return {"ok": True}
 
     def stop(self) -> dict:
         with self._lock:

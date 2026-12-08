@@ -183,6 +183,7 @@ class ReplayReview:
         notes: Notes | None = None,
         prepare: bool = False,
         sample: Path | None = None,
+        deep_file: Path | None = None,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -227,6 +228,7 @@ class ReplayReview:
         self._last_frame = -FRAME_EVERY
         self._told: set[str] = set()
         self._focus = -1
+        self.deep_file = deep_file  # the window's in-depth button drops this file
         self.sample = sample  # the first replay update is saved here, to check Dota's field names
         self.lead: int | None = None  # the team's net worth lead now, and at the last look
         self._lead_before: int | None = None
@@ -303,6 +305,12 @@ class ReplayReview:
         if not self.gate.open or self.ask is None:
             self._forget()
             return
+        if self.deep_file is not None and self.deep_file.exists():
+            try:
+                self.deep_file.unlink()
+            except OSError:
+                pass
+            threading.Thread(target=self.deep, name="replay-deep", daemon=True).start()
         now = self.clock()
         playing = self.snap.in_game and not self.snap.paused
         if playing and now - self._last_frame >= FRAME_EVERY:
@@ -441,6 +449,19 @@ class ReplayReview:
         except TypeError:  # an ask without a temperature
             return self.ask(prompt, frames)
 
+    def _ask_long(self, prompt: str, frames: list[Frame]) -> str | None:
+        assert self.ask is not None
+        try:
+            return self.ask(prompt, frames, num_predict=DEEP_WORDS)
+        except TypeError:  # an ask without num_predict
+            return self.ask(prompt, frames)
+
+    def deep(self) -> None:
+        """The window's "Analyze this moment in depth" button."""
+        reply = self.question("analyze this moment in depth")
+        if reply:
+            self.say(reply, priority=HIGH, max_delay=MAX_DELAY)
+
     # Prepared comments ------------------------------------------------------
 
     def _new_match(self, match_id: str) -> None:
@@ -501,10 +522,11 @@ class ReplayReview:
             return "Open a replay first, then ask me about it."
         if set(_words(text)) & THANKS and len(_words(text)) <= 4:
             return "You're welcome."
-        if len([w for w in _words(text) if w not in FILLER]) < 2:  # "a star coach": a misheard wake word
+        deep = bool(DEEP.search(text))
+        if not deep and len([w for w in _words(text) if w not in FILLER]) < 2:  # "a star coach": a misheard wake word
             return "Yes? Ask me about this moment."
         self._asked = True
-        self.say(HEARD, priority=HIGH, max_delay=5)
+        self.say(DEEP_HEARD if deep else HEARD, priority=HIGH, max_delay=5)
         waited = time.monotonic()
         try:
             while True:  # one question to the model at a time: wait for a look in progress
@@ -519,21 +541,30 @@ class ReplayReview:
             self._asked = False
         try:
             now = self.clock()
-            since = now - LOOK_BACK[ASKED]
+            since = now - (DEEP_SECONDS if deep else LOOK_BACK[ASKED])
             timed = [(t, f) for t, f in self.frames if t >= since] or list(self.frames)[-1:]
-            frames = burst(timed, self.frames_per_look, self.burst_frames, now - BURST_SECONDS) if timed else []
+            count = max(self.frames_per_look, DEEP_FRAMES) if deep else self.frames_per_look
+            frames = burst(timed, count, self.burst_frames, now - BURST_SECONDS) if timed else []
             if not frames:
                 return None
             prompt = self.prompt(ASKED, since)
+            if deep:
+                events = timeline([(t, s) for t, s in self.history if t >= since], now)
+                if events:
+                    prompt += "\nWhat happened, second by second (seconds before now):\n" + "\n".join(
+                        f"- {e}" for e in events)
             if self.talk:
                 prompt += "\nEarlier questions:\n" + "\n".join(f"- Player: {q}\n- You (about another moment): {topic(a)}"
                                                           for q, a in self.talk)
-            prompt += (f"\nThe player asks: {text}\nAnswer from the frames and numbers in one to three short "
-                       "sentences. Health, mana and farm come from the numbers above, not from your earlier "
-                       "points (those were about other moments). Never answer skip; if the frames don't show "
-                       "it, say so.")
+            if deep:
+                prompt += "\n" + DEEP_ASK
+            else:
+                prompt += (f"\nThe player asks: {text}\nAnswer from the frames and numbers in one to three short "
+                           "sentences. Health, mana and farm come from the numbers above, not from your earlier "
+                           "points (those were about other moments). Never answer skip; if the frames don't show "
+                           "it, say so.")
             started = time.monotonic()
-            reply = self.ask(prompt, frames)
+            reply = self._ask_long(prompt, frames) if deep else self.ask(prompt, frames)
             log.info("Replay review: you asked %r; answer in %.0f s: %s", text, time.monotonic() - started, reply)
         finally:
             self._busy = False
@@ -722,6 +753,19 @@ CLOCK_PREFIX = re.compile(r"^at \d{1,2}:\d{2},\s*", re.IGNORECASE)
 # How long guided pauses wait for the player to go back before looking again.
 HOLD = 60.0
 AGAIN_TEMPERATURE = 0.8
+# "Analyze this moment in depth" (Castien): a longer look at one moment.
+DEEP = re.compile(r"\b(in depth|in detail|deep|a fondo|en detalle|profundidad|analy[sz]e this|analiza)", re.IGNORECASE)
+DEEP_SECONDS = 20.0
+DEEP_FILE = "replay_deep.request"
+DEEP_FRAMES = 12
+DEEP_WORDS = 380
+DEEP_HEARD = "Let me look at this moment in depth."
+DEEP_ASK = ("The player asked for an in-depth look at this moment. Answer in five short parts, one or two "
+            "sentences each, each starting with its name: Reaction time: how fast they reacted once the danger "
+            "or chance started, using the seconds in the timeline. Decision making: what they chose to do and "
+            "whether it was right. Abilities: which spells they used, when, and what they should have used. "
+            "Items: which items they used or should have used (only the ones in the timeline count as used). "
+            "To improve: the one thing to practise. Only what the frames, numbers and timeline show.")
 AGAIN = ("Your last answer only repeated a point you already made. Look again: say something different that "
          "these frames show (a mistake or a good play), or answer only: skip")
 NOTE_LATE = 15  # game seconds: a prepared comment isn't said after a jump further past it
@@ -854,6 +898,32 @@ def items_for_farming(reply: str, snap: Snapshot) -> bool:
         if words & (ITEM_WORDS | own) and words & FARM_WORDS:
             return True
     return False
+
+
+def timeline(history: list[tuple[float, Snapshot]], now: float) -> list[str]:
+    """The player's moment second by second: health lost or regained, spells
+    and items used, kills and death, with how long before now; then the
+    reaction time from the first hit to the first spell or item."""
+    events: list[str] = []
+    first_hit = first_use = None
+    for (t0, a), (t1, b) in zip(history, history[1:]):
+        at = f"{now - t1:.1f} s"
+        if a.max_health and b.max_health and abs(b.health_percent - a.health_percent) >= 8:
+            events.append(f"{at}: health {a.health_percent:.0f}% to {b.health_percent:.0f}%")
+            if b.health_percent < a.health_percent and first_hit is None:
+                first_hit = t1
+        for name in used_in([a, b]):
+            events.append(f"{at}: used {name}")
+            if first_hit is not None and first_use is None:
+                first_use = t1
+        if b.kills > a.kills:
+            events.append(f"{at}: got a kill")
+        if a.alive and not b.alive:
+            events.append(f"{at}: died")
+    if first_hit is not None:
+        events.append(f"Reaction time: {first_use - first_hit:.1f} s from the first hit to the first spell or item"
+                      if first_use is not None else "No spell or item was used after the first hit.")
+    return events[-25:]
 
 
 def used_in(snaps: list[Snapshot]) -> list[str]:

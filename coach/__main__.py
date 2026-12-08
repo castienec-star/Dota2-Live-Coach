@@ -621,6 +621,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(benchmarks, near),
         guided=args.guided, notes=notes, prepare=args.prepare,
         sample=cfg.app_dir / LOG_DIR / "replay-gsi-sample.json",
+        deep_file=cfg.app_dir / replay_review_mod.DEEP_FILE,
         # Preparing has no hurry: more frames for each look.
         frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS and not args.prepare
                                         else replay_review_mod.FRAMES_PER_LOOK),

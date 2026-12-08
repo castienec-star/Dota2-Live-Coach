@@ -94,6 +94,12 @@ team and the camera to your hero, so you see what you saw in the game.
 - Ask it out loud: "hey coach, what should I have done there?" It answers
   from the last seconds of the replay (pause on the moment first), then
   keeps listening a few seconds for a follow-up.
+- **Analyze this moment in depth**: pause on a moment and press the button,
+  or say "hey coach, analyze this moment in depth". The coach takes the last
+  20 seconds (12 frames, and second by second: health, every spell and item
+  used and when) and answers in five parts: reaction time (measured from the
+  first hit to the first spell or item), decision making, abilities, items,
+  and what to improve. It takes about 30 to 60 seconds.
 - **Prepare first** (or `--prepare`): the coach watches the replay alone,
   at normal speed or 2x, with more frames and as much time as each moment
   needs, and saves its comments by game time without talking. Turn it off and

@@ -52,6 +52,7 @@ function render(out) {
   go.textContent = t(running ? "Stop review" : "Start review");
   go.className = "btn big " + (running ? "stop" : "primary");
   $$("#modes button, #model, #interval, #hero, #guided, #prepare").forEach((x) => (x.disabled = running));
+  $("#deep").hidden = !running;
 }
 
 function addEvents(events) {
@@ -83,6 +84,10 @@ $("#go").addEventListener("click", async () => {
   addEvents(out.events);
   render(out);
   if (out.running) toast(t("Review started. Open your replay in Dota 2."));
+});
+$("#deep").addEventListener("click", async () => {
+  const out = await api.deep();
+  if (out.ok) toast(t("Looking at the last 20 seconds in depth. This takes about 30 to 60 seconds."));
 });
 $$(".mode-card").forEach((b) => b.addEventListener("click", () => chooseMode(b.dataset.mode)));
 
