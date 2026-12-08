@@ -177,3 +177,43 @@ def test_enemy_items_check_settings():
     questions = build({"enemy_items_at": [10, 15], "enemy_items_every": 5}, INDEX, check_items=str)
     assert questions.item_checks == (600, 900)
     assert questions._check_time(2) == 1200
+
+
+def finish_fixed_questions(game):
+    """Answer (or skip) the lane, trouble, carry and fights questions."""
+    for clock in (610, 920, 1230, 1540):
+        question = game.at(clock)
+        if question is not None and not question.talk:
+            question.answer("")
+
+
+def test_check_in_needs_a_model(payload):
+    game = Game(payload, GameQuestions(INDEX))
+    finish_fixed_questions(game)
+    assert game.at(1900) is None
+
+
+def test_check_in_goes_to_the_model_and_comes_back_later(payload):
+    talked = []
+    questions = GameQuestions(INDEX)
+    questions.talk = lambda asked, said: talked.append((asked, said)) or "Then group up."
+    game = Game(payload, questions)
+    finish_fixed_questions(game)
+    question = game.at(1900)
+    assert question.talk
+    assert question.text == "How's the game going? Tell me what's happening and I'll help."
+    assert question.answer("we keep losing fights") == "Then group up."
+    assert talked == [(question.text, "we keep losing fights")]
+    assert game.at(1901) is None
+    assert game.at(1900 + 470) is None  # every 8 minutes
+    again = game.at(1900 + 480, alive=False, respawn=30)
+    assert again.text == "While you wait: how's the game going? Tell me what happened."
+    assert again.answer("skip") is None
+
+
+def test_check_in_can_be_turned_off(payload):
+    questions = build({"check_in": False}, INDEX)
+    questions.talk = lambda asked, said: "reply"
+    game = Game(payload, questions)
+    finish_fixed_questions(game)
+    assert game.at(1900) is None

@@ -40,7 +40,11 @@ knowledge. You cannot see the \
 map, the enemies or their items: never claim to know where enemies are or what \
 they have unless the player told you, and never name a hero that isn't in the \
 data below. If you don't know, say so in a few words. For what to buy, use the \
-item the coach suggests below. Reply with the answer only, without quotes."""
+item the coach suggests below. This is a live conversation: the player can \
+answer you straight away. When good advice depends on something only the player \
+can see (what the enemies have, where they are, how fights or the lane went), \
+ask one short question back instead of guessing. Reply with the answer only, \
+without quotes."""
 
 # Said when the model is off or too slow.
 OFF = (
@@ -89,7 +93,7 @@ class Chat:
     """Answers a free question from the match facts, or None when the model
     is off, missing or slow."""
 
-    HISTORY = 3  # earlier questions and answers kept, this match only
+    HISTORY = 6  # earlier turns of the conversation kept, this match only
 
     def __init__(
         self,
@@ -126,13 +130,17 @@ class Chat:
         self.stats = stats
         self.bracket = bracket or (lambda: None)
 
-    def __call__(self, question: str, snap: Snapshot) -> str | None:
-        """The spoken reply; "" when it came too late to say."""
+    def __call__(self, question: str, snap: Snapshot, asked: str = "") -> str | None:
+        """The spoken reply; "" when it came too late to say. asked is the
+        coach's own open question when this is the player's answer to it."""
         if self.ask is None:
             return None
         match = (snap.match_id, snap.hero_name)
         if match != self._match:
             self._match, self.history = match, []
+        if asked:
+            # Kept as a turn, so the model knows what the player is answering.
+            self.history = (self.history + [("", asked)])[-self.HISTORY :]
         prompt = self.describe(question, snap)
         reply = self.ask(prompt)
         if not reply:
@@ -208,8 +216,10 @@ class Chat:
         if self.history:
             lines.append("Earlier this match:")
             for asked, said in self.history:
-                lines += [f"- Player: {asked}", f"- You: {said}"]
-        lines.append(f"The player asks: {question}")
+                if asked:
+                    lines.append(f"- Player: {asked}")
+                lines.append(f"- You: {said}")
+        lines.append(f"The player says: {question}")
         return "\n".join(lines)
 
     def _advice(self, snap: Snapshot) -> list[str]:

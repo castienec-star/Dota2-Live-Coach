@@ -127,6 +127,9 @@ class Question:
 
     text: str
     answer: Callable[[str], str | None]
+    # True for an open question ("how's the game going?"): after the reply the
+    # coach keeps listening, so the player can carry on the conversation.
+    talk: bool = False
 
 
 class Interview:

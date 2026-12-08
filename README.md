@@ -650,6 +650,17 @@ of health isn't said at all. Without Ollama running (or slower than
 `provider`, so `provider = "builtin"` turns it off too. No microphone? Type
 the question in the coach window instead, e.g. `how do I play against pudge`.
 
+It's a conversation, not one question at a time. After each answer the coach
+beeps and listens again for `follow_up` seconds (6 by default), with no wake
+word, so you can reply, say what you see or ask "and then?"; stay quiet and
+the talk ends. When good advice needs something it can't see (what the
+enemies bought, how the last fight went), the model may ask you back. From
+15:00, every 8 minutes at a calm moment, the coach also starts the talk
+itself: "How's the game going? Tell me what's happening and I'll help."
+Whatever you say goes to the model, which answers for your situation.
+Turn that question off with `check_in = false`, or the listening after
+answers with `follow_up = 0`.
+
 The chat also knows this patch's win rate of your hero and every hero you
 told it about, in public games of your own rank bracket over the last week
 (a Legend player gets Legend numbers only), so "is Pudge strong right now?"

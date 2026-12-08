@@ -463,6 +463,9 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         bracket=bracket_of(benchmarks),
     )
     coach.chat = chat
+    if questions is not None and chat is not None:
+        # "How's the game going?": the answer goes to the model, then the talk goes on.
+        questions.talk = lambda asked, said: chat(said, coach.state.current, asked=asked)
     # Keeps "what should I buy?" ready, and says when the pick changes.
     coach.listeners.append(Engine(item_advisor.watch(cfg.items, advice), speaker.say, prioritized=True))
     listening = voice.start(
