@@ -186,7 +186,8 @@ def test_improvised_item_advice_and_fake_kills_are_dropped():
     ])
     rig.play(31)
     assert len(rig.asked) == 3
-    assert [text for text, _ in rig.said] == ["You let the wave push to their tower and lost three last hits."]
+    # Said with the game time of the moment it looked at, since the replay moved on.
+    assert [text for text, _ in rig.said] == ["At 4:29, you let the wave push to their tower and lost three last hits."]
     assert "Items: magic wand." in rig.asked[0][0]  # the coach still sees the items
 
 
@@ -314,3 +315,11 @@ def test_a_misheard_wake_word_or_copied_example_isnt_an_answer():
     assert rig.review.question("what did I do wrong there?") == (
         "I can't tell from these frames. Pause on the moment and ask again."
     )
+
+
+def test_big_models_get_fewer_frames():
+    rig = Rig()
+    rig.review.frames_per_look, rig.review.burst_frames = 4, 3
+    rig.play(12)
+    rig.send(replay(clock=300, health=0, alive=False), dt=0.1)
+    assert len(rig.asked[-1][1]) == 4

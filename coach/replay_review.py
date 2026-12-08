@@ -145,6 +145,7 @@ class ReplayReview:
         busy: Callable[[], bool] = lambda: False,
         lessons: list | None = None,
         pace: Callable[[Snapshot], str] | None = None,
+        frames_per_look: int = FRAMES_PER_LOOK,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -154,6 +155,9 @@ class ReplayReview:
         self.lessons = lessons or []  # lesson cards from coaching videos (coach/lessons.py)
         # How the player's farm compares with public games at this minute (coach/benchmarks.py).
         self.pace = pace or (lambda snap: "")
+        # Fewer frames make a big model answer sooner (each frame is about 1,000 tokens).
+        self.frames_per_look = frames_per_look
+        self.burst_frames = min(BURST, max(1, frames_per_look - 1))
         self.interval = interval or DEFAULT_INTERVAL[mode]
         self.gate = ScreenGate(clock)
         self.where: tuple[str, str] | None = None
@@ -264,12 +268,13 @@ class ReplayReview:
         unused = unused_at_death(window) if reason == DIED else []
         fought = any(s.kills > window[0].kills or s.deaths > window[0].deaths or not s.alive for s in window)
         prompt = self.prompt(reason, since, unused)
-        picked = burst(timed, FRAMES_PER_LOOK, BURST, now - BURST_SECONDS) if timed else frames
-        self._run(lambda: self._answer(prompt, picked, reason, unused, fought))
+        picked = burst(timed, self.frames_per_look, self.burst_frames, now - BURST_SECONDS) if timed else frames
+        when = self.snap.clock_time
+        self._run(lambda: self._answer(prompt, picked, reason, unused, fought, when))
         return True
 
     def _answer(self, prompt: str, frames: list[Frame], reason: str, unused: list[str] | None = None,
-                fought: bool = False) -> None:
+                fought: bool = False, when: int | None = None) -> None:
         started = time.monotonic()
         try:
             reply = self.ask(prompt, frames)
@@ -303,6 +308,9 @@ class ReplayReview:
                      "less often. Try the lighter model or a longer time.", took, self.interval)
         self.recent.append(reply)
         log.info("Replay review: said (%s, %s): %s", reason, took, reply)
+        # The replay has moved on while the model looked: say which moment it means.
+        if when is not None and when >= 0 and not CLOCK.search(reply):
+            reply = f"At {when // 60}:{when % 60:02d}, {reply[:1].lower()}{reply[1:]}"
         self.say(reply, priority=NORMAL if reason == REGULAR else HIGH, max_delay=MAX_DELAY)
 
     def question(self, text: str) -> str | None:
@@ -333,7 +341,7 @@ class ReplayReview:
             now = self.clock()
             since = now - LOOK_BACK[ASKED]
             timed = [(t, f) for t, f in self.frames if t >= since] or list(self.frames)[-1:]
-            frames = burst(timed, FRAMES_PER_LOOK, BURST, now - BURST_SECONDS) if timed else []
+            frames = burst(timed, self.frames_per_look, self.burst_frames, now - BURST_SECONDS) if timed else []
             if not frames:
                 return None
             prompt = self.prompt(ASKED, since)
@@ -475,6 +483,7 @@ def _sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
 
 
+CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
 # Words that don't make a question on their own.
 FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um"}
 # A sentence this close to a style example is the example said back (a real

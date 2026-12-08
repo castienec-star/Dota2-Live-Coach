@@ -25,6 +25,8 @@ DEFAULT_MODEL = "qwen2.5vl:7b"
 LIGHT_MODEL = "gemma3:4b"
 # For a big graphics card (24 GB): reasons much better about what it sees.
 BIG_MODEL = "qwen3-vl:30b-a3b-instruct"  # not the default tag: that one thinks first and answers empty
+# Slow per frame: replay review sends them fewer frames so comments come sooner.
+BIG_MODELS = {BIG_MODEL, "qwen2.5vl:32b", "qwen3-vl:32b"}
 MODELS = {
     DEFAULT_MODEL: "Qwen2.5-VL 7B (best, about 6 GB)",
     BIG_MODEL: "Qwen3-VL 30B (smartest and still fast, needs 24 GB)",
