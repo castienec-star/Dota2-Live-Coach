@@ -116,6 +116,18 @@ the app folder's `lessons\` (open the JSON files to read or delete them). In
 replay review, the lessons that match the moment (same stage of the game,
 same kind of moment) are given to the model as a real coach's examples.
 
+For a video you can only watch online (YouTube), play it on screen and let
+the coach watch and listen along:
+
+```
+py -m coach learn-screen "Lane review by a coach"
+```
+
+Start the video full screen within 10 seconds. It saves four frames a second and
+the sound the PC plays, stops when the video has been quiet for 45 seconds
+(or on Ctrl+C), then makes lesson cards the same way. The recording is
+deleted once the lessons are saved. Never run it during a match of your own.
+
 ## Update
 
 New features only reach you once you update. Close the coach window, then

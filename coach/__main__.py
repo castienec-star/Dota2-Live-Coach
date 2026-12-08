@@ -578,7 +578,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
 
     def ticking() -> None:
         while True:
-            time.sleep(1)
+            time.sleep(replay_review_mod.FRAME_EVERY)
             try:
                 review.tick()
             except Exception:
@@ -617,6 +617,41 @@ def cmd_learn_video(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         print(f"Learning from {video.name}...", flush=True)
         segments = lessons_mod.transcribe(video, args.whisper, args.language or None, args.device)
         lessons_mod.learn(video, cfg.app_dir, ask, segments, say=lambda text: print(text, flush=True))
+    return 0
+
+
+def cmd_learn_screen(cfg: config_mod.Config, args: argparse.Namespace) -> int:
+    """Lesson cards from a coaching video you play on screen (YouTube)."""
+    from . import screen_learn
+
+    url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
+    if vision.installed(args.vision_model, url) is not True:
+        print(f"Needs Ollama running with {args.vision_model}: ollama pull {args.vision_model}")
+        return 1
+    try:
+        import faster_whisper  # noqa: F401
+        import soundcard  # noqa: F401
+    except ImportError:
+        print('Needs the voice packages: py -m pip install -e ".[voice]"')
+        return 1
+    name = args.name.strip() or time.strftime("screen video %Y-%m-%d %H-%M")
+    folder = cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(name)
+    if args.wait:
+        print(f"Recording starts in {args.wait} seconds: start the video now.", flush=True)
+        time.sleep(args.wait)
+    print("Recording the screen and the PC sound. Play the video full screen; Ctrl+C stops.", flush=True)
+    rec = screen_learn.record(folder, args.minutes, args.idle, say=lambda text: print(text, flush=True))
+    if not rec.frame_times():
+        print("No frames were captured.")
+        return 1
+    print("Writing down what the coach said...", flush=True)
+    segments = lessons_mod.transcribe(rec.audio, args.whisper, args.language or None, args.device)
+    ask = vision.ollama_vision(args.vision_model, url, 120, lessons_mod.SYSTEM, num_predict=300,
+                               fmt=lessons_mod.CARD_SCHEMA)
+    lessons_mod.learn(Path(name + ".screen"), cfg.app_dir, ask, segments, grab=lambda _v, times: rec.frames_at(times),
+                      say=lambda text: print(text, flush=True))
+    if not args.keep:
+        screen_learn.cleanup(rec)
     return 0
 
 
@@ -860,6 +895,16 @@ def main(argv: list[str] | None = None) -> int:
     p_learn.add_argument("--language", default="", help='"en" or "es"; empty = detect')
     p_learn.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
                          help="where Whisper runs; auto falls back to the CPU without the CUDA libraries")
+    p_screen = sub.add_parser("learn-screen", help="lessons from a coaching video you play on screen (YouTube)")
+    p_screen.add_argument("name", nargs="?", default="", help="the video's name, for the lessons folder")
+    p_screen.add_argument("--minutes", type=float, default=0, help="stop after this long (0 = when the video ends)")
+    p_screen.add_argument("--idle", type=float, default=45, help="seconds of silence that end the recording")
+    p_screen.add_argument("--wait", type=int, default=10, help="seconds to start the video before recording")
+    p_screen.add_argument("--keep", action="store_true", help="keep the recording after the lessons are made")
+    p_screen.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
+    p_screen.add_argument("--whisper", default="small", help="faster-whisper model: small, medium...")
+    p_screen.add_argument("--language", default="", help='"en" or "es"; empty = detect')
+    p_screen.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p_export = sub.add_parser("export-lessons", help="the saved lessons as a training set (training/README.md)")
     p_export.add_argument("--out", type=Path, default=None, help="folder (default: training in the app folder)")
     p_refresh = sub.add_parser("refresh-items", help="save popular items per hero from OpenDota")
@@ -894,6 +939,7 @@ def main(argv: list[str] | None = None) -> int:
         "replay": cmd_replay,
         "replay-review": cmd_replay_review,
         "learn-video": cmd_learn_video,
+        "learn-screen": cmd_learn_screen,
         "export-lessons": cmd_export_lessons,
         "refresh-items": cmd_refresh_items,
         "refresh-benchmarks": cmd_refresh_benchmarks,

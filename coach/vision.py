@@ -30,8 +30,9 @@ MODELS = {
 # Wide enough to read health bars and the minimap, small enough that a few
 # frames fit in one ask (about 600 tokens each for Qwen2.5-VL).
 MAX_WIDTH = 896
-# Room for four frames, the numbers and the instructions.
-CONTEXT = 8192
+# Room for eight frames (about 1,000 tokens each in Ollama), the numbers and
+# the instructions.
+CONTEXT = 16384
 
 Frame = bytes  # a JPEG
 Grab = Callable[[], "Frame | None"]

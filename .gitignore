@@ -7,3 +7,4 @@ dist/
 *.egg-info/
 .pytest_cache/
 recordings/
+unsloth_compiled_cache/

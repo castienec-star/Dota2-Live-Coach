@@ -30,15 +30,24 @@ py -m coach export-lessons --out "C:\coach-training"
 This writes `train.jsonl`, `test.jsonl` (every tenth lesson of each video,
 kept out of training to check the result) and `images\`.
 
-## 3. Train (NVIDIA GPU with 16 GB or more, or a cloud GPU)
+## 3. Train (your own NVIDIA GPU with 16 GB or more)
 
-On Linux or WSL with CUDA, or a rented GPU (an RTX 4090 or A100 on RunPod or
-similar costs a few dollars for a run of 1 to 3 hours):
+Works on Windows directly (checked on an RTX 5090 Laptop GPU, 24 GB: the
+model takes about 7 GB, training peaks under 10 GB), in a Python 3.12 venv:
 
 ```
-pip install unsloth
-python training/train_vision_lora.py --data /path/to/coach-training --out dota-coach-lora
+py -3.12 -m venv .venv
+.venv\Scripts\activate
+pip install -e .
+pip install torch --index-url https://download.pytorch.org/whl/cu128
+pip install unsloth "pandas<3"
+python training\train_vision_lora.py --data C:\coach-training --out dota-coach-lora
 ```
+
+`pandas<3`: Windows Smart App Control blocked a DLL of pandas 3. It also
+blocked ctranslate2 4.9 (Whisper's engine, for learn-video and learn-screen):
+`pip install "ctranslate2==4.6.0"` works. If it blocks another package, pin
+an older version of it, or train in WSL2.
 
 It trains a LoRA adapter on the language side (the model already reads the
 game; it learns the judgement), and saves a merged model in
@@ -46,30 +55,38 @@ game; it learns the judgement), and saves a merged model in
 
 ## 4. Load it into Ollama
 
-Convert the merged model with llama.cpp (the model and its vision part are
-two files), then create an Ollama model from them:
+Ollama 0.40 can't import Qwen2.5-VL safetensors or a LoRA adapter, so convert
+the merged model to GGUF with llama.cpp's converter (Python only, nothing to
+compile; checked on Windows with Ollama 0.40.21):
 
 ```
-python llama.cpp/convert_hf_to_gguf.py dota-coach-lora/merged --outfile dota-coach.gguf --outtype q8_0
-python llama.cpp/convert_hf_to_gguf.py dota-coach-lora/merged --mmproj --outfile dota-coach-mmproj.gguf
+git clone --depth 1 https://github.com/ggml-org/llama.cpp
+py -3.12 -m venv gguf-venv
+gguf-venv\Scripts\python -m pip install -r llama.cpp\requirements\requirements-convert_hf_to_gguf.txt
+gguf-venv\Scripts\python llama.cpp\convert_hf_to_gguf.py dota-coach-lora\merged --outtype q8_0 --outfile dota-coach-q8_0.gguf
+gguf-venv\Scripts\python llama.cpp\convert_hf_to_gguf.py dota-coach-lora\merged --mmproj --outtype f16 --outfile dota-coach-mmproj-f16.gguf
 ```
 
-`Modelfile`:
+`Modelfile`: the model, then its vision part, then the chat template copied
+from `ollama show qwen2.5vl:7b --modelfile` (the `TEMPLATE """..."""` block):
 
 ```
-FROM ./dota-coach.gguf
-FROM ./dota-coach-mmproj.gguf
+FROM ./dota-coach-q8_0.gguf
+FROM ./dota-coach-mmproj-f16.gguf
+TEMPLATE """(paste the qwen2.5vl:7b template here)"""
+SYSTEM You are a helpful assistant.
+PARAMETER temperature 0.0001
 ```
 
 ```
 ollama create dota-coach-vision -f Modelfile
 ```
 
+(No `--quantize`: the GGUF is already q8_0.)
+
 Then pick it in Replay review, or run
 `py -m coach replay-review --vision-model dota-coach-vision`.
 
-This step depends on llama.cpp's and Ollama's support for Qwen2.5-VL, which
-changes between versions: check it on the first run.
 
 ## 5. Check it got better
 
