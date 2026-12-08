@@ -526,7 +526,8 @@ class ReplayReview:
                 return None
             prompt = self.prompt(ASKED, since)
             if self.talk:
-                prompt += "\nEarlier questions:\n" + "\n".join(f"- Player: {q}\n- You: {a}" for q, a in self.talk)
+                prompt += "\nEarlier questions:\n" + "\n".join(f"- Player: {q}\n- You (about another moment): {topic(a)}"
+                                                          for q, a in self.talk)
             prompt += (f"\nThe player asks: {text}\nAnswer from the frames and numbers in one to three short "
                        "sentences. Health, mana and farm come from the numbers above, not from your earlier "
                        "points (those were about other moments). Never answer skip; if the frames don't show "
