@@ -19,7 +19,7 @@ class FakeProcess:
         return out
 
 
-def make(tmp_path, have=True):
+def make(tmp_path, have=True, trained=()):
     procs, stopped = [], []
 
     def process(args):
@@ -27,7 +27,7 @@ def make(tmp_path, have=True):
         return procs[-1]
 
     api = ReplayApi(tmp_path, stop_live=lambda: stopped.append(1), process=process,
-                    installed=lambda model, url: have)
+                    installed=lambda model, url: have, trained=lambda url: list(trained))
     return api, procs, stopped
 
 
@@ -73,3 +73,11 @@ def test_load_lists_heroes_and_models(tmp_path):
     data = make(tmp_path)[0].load()
     assert any(h["key"] == "juggernaut" for h in data["heroes"])
     assert data["models"][0]["id"] == "qwen2.5vl:7b"
+
+
+def test_models_trained_on_coaching_videos_can_be_picked(tmp_path):
+    api, procs, _ = make(tmp_path, trained=["dota-coach-vision-v2"])
+    models = api.load()["models"]
+    assert models[-1] == {"id": "dota-coach-vision-v2", "label": "dota-coach-vision-v2 (trained on coaching videos)"}
+    api.start({"model": "dota-coach-vision-v2"})
+    assert procs[0].args[3:5] == ("--vision-model", "dota-coach-vision-v2")

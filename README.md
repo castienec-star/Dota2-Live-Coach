@@ -128,6 +128,10 @@ the sound the PC plays, stops when the video has been quiet for 45 seconds
 (or on Ctrl+C), then makes lesson cards the same way. The recording is
 deleted once the lessons are saved. Never run it during a match of your own.
 
+Trained a model on your lessons (`training/README.md`)? Name it
+`dota-coach-...` in Ollama and it shows up in the Replay review window's
+model list.
+
 ## Update
 
 New features only reach you once you update. Close the coach window, then

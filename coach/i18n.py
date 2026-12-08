@@ -1007,6 +1007,7 @@ UI_ES: list[tuple[str, str]] = [
     ("Not installed yet. In Command Prompt: ollama pull {model}",
      "Todavía no está instalado. En el Símbolo del sistema: ollama pull {model}"),
     ("Installed and ready.", "Instalado y listo."),
+    ("{model} (trained on coaching videos)", "{model} (entrenado con videos de coaching)"),
 ]
 
 UI = Catalog(UI_ES)

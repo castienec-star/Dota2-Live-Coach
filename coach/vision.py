@@ -102,6 +102,21 @@ def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict
     return ask
 
 
+TRAINED = "dota-coach"
+
+
+def trained(url: str, timeout: float = 3) -> list[str]:
+    """Installed models trained on coaching videos (training/README.md
+    names them dota-coach-...), newest name last."""
+    try:
+        with urllib.request.urlopen(url.rstrip("/") + "/api/tags", timeout=timeout) as response:
+            tags = json.load(response)
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return []
+    names = {m.get("name", "").removesuffix(":latest") for m in tags.get("models", [])}
+    return sorted(n for n in names if n.startswith(TRAINED))
+
+
 def installed(model: str, url: str, timeout: float = 3) -> bool | None:
     """True if Ollama has the model, False if not, None if Ollama isn't running."""
     try:
