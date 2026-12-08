@@ -510,7 +510,7 @@ def test_earlier_points_are_topics_and_the_retry_is_more_varied():
         "you used Blink Strike to jump on ..."
     temps = []
     rig = Rig()
-    old = "You used Blink Strike to jump on their support and got the kill there."
+    old = "You walked up the river alone without vision and their support saw you coming."
     rig.review.recent.append(old)
 
     def ask(prompt, frames, temperature=0.4):
