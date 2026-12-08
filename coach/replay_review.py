@@ -581,6 +581,7 @@ class ReplayReview:
             f"The player is {hero}, level {s.level}.",
             stage(s.clock_time),
             numbers([snap for t, snap in self.history if t >= since] + [s]),
+            used_line([snap for t, snap in self.history if t >= since] + [s]),
             self._pace(s),
             self.board,
             self._lead_change(),
@@ -849,6 +850,28 @@ def items_for_farming(reply: str, snap: Snapshot) -> bool:
         if words & (ITEM_WORDS | own) and words & FARM_WORDS:
             return True
     return False
+
+
+def used_in(snaps: list[Snapshot]) -> list[str]:
+    """Items and spells that went on cooldown in these seconds: what the
+    player really used (Castien: the coach said Manta, which wasn't used)."""
+    out: list[str] = []
+    for a, b in zip(snaps, snaps[1:]):
+        before = {i.name: i.cooldown for i in a.items} | {x.name: x.cooldown for x in a.abilities}
+        for name, cooldown in [(i.name, i.cooldown) for i in b.items] + [(x.name, x.cooldown) for x in b.abilities]:
+            if cooldown > before.get(name, cooldown) and name not in out:
+                out.append(name)
+    return [n.removeprefix("item_").replace("_", " ") if n.startswith("item_") else n.split("_", 1)[-1].replace("_", " ")
+            for n in out]
+
+
+def used_line(snaps: list[Snapshot]) -> str:
+    if len(snaps) < 2 or not any(s.items or s.abilities for s in snaps):
+        return ""
+    used = used_in(snaps)
+    if not used:
+        return "No item or spell was used in these seconds: never say the player used one."
+    return f"Used in these seconds: {', '.join(used)}. Never say they used any other item or spell."
 
 
 def unused_at_death(snaps: list[Snapshot]) -> list[str]:

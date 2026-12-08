@@ -533,3 +533,14 @@ def test_the_team_net_worth_lead_change_goes_into_the_next_look():
     payload["player"]["team3"]["player5"]["net_worth"] = 7000
     rig.send(payload)
     assert rig.review._lead_change() == "Since the last look, the team's net worth lead went from +1000 to -2000."
+
+
+def test_only_items_and_spells_that_went_on_cooldown_were_used():
+    from coach.replay_review import used_line
+    from coach.state import Ability, Item
+    a = Snapshot(items=[Item("slot0", "item_manta", None, True, 0)],
+                 abilities=[Ability("riki_blink_strike", 4, True, 0, False)])
+    b = Snapshot(items=[Item("slot0", "item_manta", None, True, 0)],
+                 abilities=[Ability("riki_blink_strike", 4, True, 7, False)])
+    assert used_line([a, b]) == "Used in these seconds: blink strike. Never say they used any other item or spell."
+    assert used_line([a, a]).startswith("No item or spell was used")
