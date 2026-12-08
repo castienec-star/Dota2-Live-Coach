@@ -551,7 +551,12 @@ def replay_pace(benchmarks: Benchmarks) -> Callable[[Snapshot], str]:
         rank = benchmarks.bracket()
         minute = snap.clock_time / 60
         lines = []
-        if not support:
+        mine = benchmarks_mod.hero_pace(benchmarks, snap)
+        name = hero.name if hero is not None else "this hero"
+        if mine:  # the hero's own public games first (Castien: Riki, not cores in general)
+            lines.append(f"Public {name} games have about {mine.get('last_hits', '?')} last hits and "
+                         f"{mine.get('gpm', '?')} GPM at this minute; the player has {snap.last_hits} and {snap.gpm}.")
+        elif not support:
             target = benchmarks_mod.last_hit_target(minute, rank)
             lines.append(f"A fair core has about {target} last hits at this minute{f' in {rank}' if rank else ''}; "
                          f"the player has {snap.last_hits}.")
