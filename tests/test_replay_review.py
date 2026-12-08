@@ -300,7 +300,7 @@ def test_pace_line_compares_farm_with_public_games():
 
     snap = Snapshot(clock_time=480, hero_name="npc_dota_hero_riki", last_hits=27, gpm=380, xpm=420)
     line = replay_pace(Benchmarks())(snap)
-    assert line.startswith("Public Riki games have about") and "the player has 27 and 380" in line
+    assert line.startswith("Public Riki games have about") and "the player has 27, 380 GPM, 0 kills" in line
     assert replay_pace(Benchmarks())(Snapshot(clock_time=30, hero_name="npc_dota_hero_riki")) == ""
 
 
