@@ -365,7 +365,7 @@ def test_a_mistake_without_its_fix_is_not_said():
 
 def test_the_prompt_asks_for_a_concrete_cause():
     from coach.replay_review import SYSTEM
-    assert "creep aggro" in SYSTEM and "vulnerable to last hits" in SYSTEM
+    assert "creep aggro" in SYSTEM and "vulnerable" in SYSTEM and "enemy tower range" in SYSTEM
 
 
 def _prepared_rig(tmp_path, prepare, replies=("IMPORTANT: You walked past your creeps at low health. Staying behind them would have saved you.",), guided=False):
@@ -479,3 +479,18 @@ def test_a_kill_is_talked_over_and_a_jump_ahead_drops_old_frames():
     assert KILL in rig.asked[-1][0] or "got a kill" in rig.asked[-1][0]
     rig.send(replay(clock=400))
     assert not rig.review.frames
+
+
+def test_an_unfinished_sentence_is_not_said():
+    from coach.replay_review import finished
+    assert finished("You walked into their tower range. Better: disengage and fall back to your tower when you") == \
+        "You walked into their tower range."
+    assert finished("Better: fall back to your") == ""
+    assert finished("Nice kill.") == "Nice kill."
+
+
+def test_thanks_gets_youre_welcome_without_the_model():
+    rig = Rig()
+    rig.play(3)
+    assert rig.review.question("Thank you") == "You're welcome."
+    assert rig.asked == []

@@ -96,7 +96,7 @@ def without_bars(image, dark: int = 16, min_share: float = 0.25):
     return image.crop(box)
 
 
-def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict: int = 90,
+def ollama_vision(model: str, url: str, timeout: float, system: str, num_predict: int = 120,
                   fmt: dict | None = None) -> SeeAsk:
     """Ask a local Ollama vision model about a few frames (oldest first);
     None if it is off or slow."""

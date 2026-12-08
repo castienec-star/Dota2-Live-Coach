@@ -118,6 +118,10 @@ read exactly as shown. Never guess a number you can't read.
 talk about last hits, denies, trading hits, creep equilibrium, staying near \
 your creeps, runes and rotations; never tell them to leave their lane or \
 move to another lane.
+- After the laning stage, first work out what the player was trying to do \
+(hunting a kill, farming, pushing, escaping) and judge that: for a kill \
+attempt, how they approached, whether they walked into enemy tower range or \
+enemy vision and were seen coming, and the timing.
 - Items: Magic Wand and Magic Stick charges are saved for fights and \
 escapes (a fight over the lotus, a gank) and used when health is low; they \
 have nothing to do with farming, last hits or denies. Potions and other \
@@ -135,8 +139,8 @@ tower or a lot of farm, or a really good play), start your answer with \
 IMPORTANT: and then the comment.
 - Name the concrete cause and effect in plain Dota words: who or what hit \
 the player (the enemy hero's harass, creep aggro, the tower) and what it cost \
-(health, a death, missed last hits). Never vague phrases like "vulnerable to \
-last hits" or "leaving yourself exposed".
+(health, a death, missed last hits). Never vague words like "vulnerable" or \
+"exposed".
 - Don't repeat a point you already made, even in other words.
 - The examples above only show the style: never say them, talk about what \
 these frames show.
@@ -351,6 +355,10 @@ class ReplayReview:
         if reply.strip(" .\"'").lower() in ("skip", "omitir") or not (self.gate.open or self.prepare):
             log.info("Replay review: looked (%s), nothing stood out (%s)", reason, took)
             return
+        reply = finished(reply)
+        if not reply:
+            log.info("Replay review: dropped an unfinished answer (%s)", took)
+            return
         # Small vision models tie items to farming ("use your wand to farm
         # creeps") and call last hits kills (Castien, 2026-11-06): those go.
         if items_for_farming(reply, self.snap):
@@ -460,6 +468,8 @@ class ReplayReview:
             return None
         if not self.gate.open:
             return "Open a replay first, then ask me about it."
+        if set(_words(text)) & THANKS and len(_words(text)) <= 4:
+            return "You're welcome."
         if len([w for w in _words(text) if w not in FILLER]) < 2:  # "a star coach": a misheard wake word
             return "Yes? Ask me about this moment."
         self._asked = True
@@ -495,8 +505,9 @@ class ReplayReview:
             log.info("Replay review: you asked %r; answer in %.0f s: %s", text, time.monotonic() - started, reply)
         finally:
             self._busy = False
-        if reply:  # never the prompt's style examples
-            reply = " ".join(x for x in _sentences(reply.split("|")[0]) if not copied(x))
+        if reply:  # never the prompt's style examples, nor the IMPORTANT: marker
+            reply = " ".join(x for x in _sentences(finished(IMPORTANT.sub("", reply.split("|")[0].strip())))
+                             if not copied(x))
         if not reply or reply.strip(" .\"'").lower() in ("skip", "omitir"):
             return "I can't tell from these frames. Pause on the moment and ask again."
         self.talk.append((text, reply))
@@ -608,7 +619,8 @@ def stage(clock: int | None) -> str:
     if clock < 600:
         return f"Game time {when}: the laning stage."
     if clock < 1800:
-        return f"Game time {when}: the mid game."
+        return (f"Game time {when}: the mid game. The laning stage is over: heroes roam, hunt for kills, push "
+                "towers and farm the jungle, so don't talk about the lane or laning.")
     return f"Game time {when}: the late game."
 
 
@@ -617,7 +629,7 @@ FOCUS = {
     "laning": ("last hits and denies", "trading hits with the enemy laner", "where you stood compared with your creeps",
                "the creep equilibrium (where the waves meet) and pulling creep aggro", "the minimap and missing enemies",
                "using your spells well (mana, timing)"),
-    "mid": ("where you farmed and how safe it was", "the minimap and missing enemies",
+    "mid": ("where you farmed and how safe it was", "how you went for kills: approach, tower range and enemy vision", "the minimap and missing enemies",
             "how you joined or avoided fights", "towers, Roshan and other objectives", "using your spells well"),
     "late": ("positioning in fights", "buyback and dying before objectives", "the minimap and missing enemies",
              "farming safe areas between fights", "using your spells and items in fights"),
@@ -629,6 +641,18 @@ def stage_name(clock: int | None) -> str:
     if clock is None or clock < 600:
         return "laning"
     return "mid" if clock < 1800 else "late"
+
+
+def finished(text: str) -> str:
+    """The text without a last sentence cut off mid-way (the model ran out of
+    words: "Better: fall back to your tower when you"), and without a lone
+    "Better:" left over."""
+    parts = _sentences(text.strip())
+    if parts and not re.search(r"[.!?\"')]$", parts[-1]):
+        parts = parts[:-1]
+    if parts and re.fullmatch(r"\W*better\W*", parts[-1], re.IGNORECASE):
+        parts = parts[:-1]
+    return " ".join(parts)
 
 
 def _sentences(text: str) -> list[str]:
@@ -647,6 +671,7 @@ FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um
 # A sentence this close to a style example is the example said back (a real
 # praise of a deny may share words with it, so only near copies go).
 COPIED = 0.85
+THANKS = {"thanks", "thank", "thx", "gracias", "cool", "nice", "great", "perfect", "perfecto", "vale"}
 # The style examples in SYSTEM: a big model sometimes says them word for word.
 # The praise example stays out: a real deny praised in nearly its words is fine.
 EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) if not q.startswith("Nice") for x in _sentences(q)]
