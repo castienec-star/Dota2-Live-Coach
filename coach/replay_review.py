@@ -472,7 +472,8 @@ FILLER = {"hey", "hi", "a", "the", "coach", "ok", "okay", "oye", "eh", "uh", "um
 # praise of a deny may share words with it, so only near copies go).
 COPIED = 0.85
 # The style examples in SYSTEM: a big model sometimes says them word for word.
-EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) for x in _sentences(q)]
+# The praise example stays out: a real deny praised in nearly its words is fine.
+EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) if not q.startswith("Nice") for x in _sentences(q)]
 
 
 def copied(sentence: str) -> bool:
