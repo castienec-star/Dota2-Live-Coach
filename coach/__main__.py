@@ -23,6 +23,7 @@ from . import i18n, llm
 from . import pregame as pregame_mod
 from . import review as review_mod
 from . import voice
+from . import benchmarks as benchmarks_mod
 from .benchmarks import Benchmarks, status
 from .gsi_server import Coach, make_app
 from .heroes import HeroIndex, load_heroes
@@ -536,6 +537,33 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def replay_pace(benchmarks: Benchmarks) -> Callable[[Snapshot], str]:
+    """For Replay review: the player's farm against public games of their
+    hero (and medal, when known) at this minute, as a line for the prompt."""
+    heroes = HeroIndex(load_heroes())
+
+    def pace(snap: Snapshot) -> str:
+        if not snap.hero_name or not snap.clock_time or snap.clock_time < 60:
+            return ""
+        hero = heroes.by_key(snap.hero_name)
+        support = benchmarks_mod.is_support(hero)
+        rank = benchmarks.bracket()
+        minute = snap.clock_time / 60
+        lines = []
+        if not support:
+            target = benchmarks_mod.last_hit_target(minute, rank)
+            lines.append(f"A fair core has about {target} last hits at this minute{f' in {rank}' if rank else ''}; "
+                         f"the player has {snap.last_hits}.")
+        verdict = benchmarks.verdict(snap, support)
+        if verdict is not None:
+            weakest = verdict.weakest.replace("_per_min", " per minute").replace("_", " ")
+            lines.append(f"Compared with public games of this hero{f' in {rank}' if rank else ''}: "
+                         f"{verdict.kind} (weakest: {weakest}).")
+        return " ".join(lines)
+
+    return pace
+
+
 def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     """Review a replay with the coach: your own hero only, plus a vision model
     looking at the replay on screen (only while a replay plays)."""
@@ -566,7 +594,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         logging.info("Replay review: %d lessons from coaching videos", len(lessons))
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
-        busy=lambda: speaker.busy, lessons=lessons,
+        busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(make_benchmarks(cfg)),
     )
     coach.replay = review
     coach.listeners.append(review)

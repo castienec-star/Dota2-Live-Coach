@@ -23,8 +23,11 @@ log = logging.getLogger(__name__)
 DEFAULT_MODEL = "qwen2.5vl:7b"
 # For smaller graphics cards: about 4 GB.
 LIGHT_MODEL = "gemma3:4b"
+# For a big graphics card (24 GB): reasons much better about what it sees.
+BIG_MODEL = "qwen2.5vl:32b"
 MODELS = {
     DEFAULT_MODEL: "Qwen2.5-VL 7B (best, about 6 GB)",
+    BIG_MODEL: "Qwen2.5-VL 32B (smartest, needs 24 GB)",
     LIGHT_MODEL: "Gemma 3 4B (lighter, about 4 GB)",
 }
 # Wide enough to read health bars and the minimap, small enough that a few

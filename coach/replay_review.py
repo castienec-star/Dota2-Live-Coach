@@ -109,7 +109,8 @@ items are for health, mana, fights and escapes. Only mention using an item \
 when it would have changed a fight or a death, for example dying with wand \
 charges still unused.
 - When you talk about last hits or denies, use the game totals for the game \
-time ("27 last hits at 8:00"), never only the change in these seconds.
+time ("27 last hits at 8:00"), never only the change in these seconds, and \
+judge them with the comparison with public games when it is given.
 - Last hits are creeps the player finished for gold. A kill means an enemy \
 hero died. Never call last hits kills.
 - If nothing clearly went wrong and nothing stood out as well played, answer only: skip
@@ -138,6 +139,7 @@ class ReplayReview:
         run: Callable[[Callable[[], None]], None] | None = None,
         busy: Callable[[], bool] = lambda: False,
         lessons: list | None = None,
+        pace: Callable[[Snapshot], str] | None = None,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -145,6 +147,8 @@ class ReplayReview:
         self.ask, self.grab, self.say, self.clock = ask, grab, say, clock
         self.speaking = busy
         self.lessons = lessons or []  # lesson cards from coaching videos (coach/lessons.py)
+        # How the player's farm compares with public games at this minute (coach/benchmarks.py).
+        self.pace = pace or (lambda snap: "")
         self.interval = interval or DEFAULT_INTERVAL[mode]
         self.gate = ScreenGate(clock)
         self.where: tuple[str, str] | None = None
@@ -363,6 +367,7 @@ class ReplayReview:
             f"The player is {hero}, level {s.level}.",
             stage(s.clock_time),
             numbers([snap for t, snap in self.history if t >= since] + [s]),
+            self._pace(s),
             f"Items: {items}." if items else "",
             f"When they died they still had ready: {', '.join(unused)}." if unused else "",
             REASONS[reason],
@@ -377,6 +382,13 @@ class ReplayReview:
             facts.append("Points you already made (never say these again, not even in part):")
             facts += [f"- {old}" for old in self.recent]
         return "\n".join(f for f in facts if f)
+
+    def _pace(self, snap: Snapshot) -> str:
+        try:
+            return self.pace(snap)
+        except Exception:  # a comparison must never stop a look
+            log.exception("Replay review: couldn't compare with public games")
+            return ""
 
     def focus(self) -> str:
         """A different thing to look at each regular look, so the coach

@@ -280,3 +280,20 @@ def test_a_sentence_said_twice_in_one_reply_is_said_once():
     rig = Rig()
     twice = "Nice deny on the ranged creep. Then you stood too close. Nice deny on the ranged creep."
     assert rig.review.fresh(twice) == "Nice deny on the ranged creep. Then you stood too close."
+
+
+def test_pace_line_compares_farm_with_public_games():
+    from coach.__main__ import replay_pace
+    from coach.benchmarks import Benchmarks
+
+    snap = Snapshot(clock_time=480, hero_name="npc_dota_hero_riki", last_hits=27, gpm=380, xpm=420)
+    line = replay_pace(Benchmarks())(snap)
+    assert "the player has 27" in line and "last hits at this minute" in line
+    assert replay_pace(Benchmarks())(Snapshot(clock_time=30, hero_name="npc_dota_hero_riki")) == ""
+
+
+def test_a_broken_comparison_doesnt_stop_a_look():
+    rig = Rig()
+    rig.review.pace = lambda snap: 1 / 0
+    rig.play(3)
+    assert rig.review._pace(rig.review.snap) == ""
