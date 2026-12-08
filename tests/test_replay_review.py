@@ -297,3 +297,10 @@ def test_a_broken_comparison_doesnt_stop_a_look():
     rig.review.pace = lambda snap: 1 / 0
     rig.play(3)
     assert rig.review._pace(rig.review.snap) == ""
+
+
+def test_the_style_example_is_never_said():
+    rig = Rig()
+    copied = ("There you stayed at half health with three of them missing from the map. "
+              "Then you walked under their tower.")
+    assert rig.review.fresh(copied) == "Then you walked under their tower."

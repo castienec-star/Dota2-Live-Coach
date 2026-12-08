@@ -115,6 +115,8 @@ judge them with the comparison with public games when it is given.
 hero died. Never call last hits kills.
 - If nothing clearly went wrong and nothing stood out as well played, answer only: skip
 - Don't repeat a point you already made, even in other words.
+- The examples above only show the style: never say them, talk about what \
+these frames show.
 - One or two short sentences, at most 30 words, spoken aloud, no lists."""
 
 
@@ -344,7 +346,7 @@ class ReplayReview:
         "points you already made" back, glued with "|" (Castien's first
         replay test), so each sentence is checked on its own."""
         reply = reply.split("|")[0].strip()
-        said = [x for old in self.recent for x in _sentences(old)]
+        said = [x for old in self.recent for x in _sentences(old)] + EXAMPLES
         kept: list[str] = []
         for x in _sentences(reply):  # neither said before nor twice in this reply
             if not any(difflib.SequenceMatcher(None, _words(x), _words(o)).ratio() >= SAME for o in said + kept):
@@ -457,6 +459,10 @@ def stage_name(clock: int | None) -> str:
 
 def _sentences(text: str) -> list[str]:
     return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+
+
+# The style examples in SYSTEM: a big model sometimes says them word for word.
+EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) for x in _sentences(q)]
 
 
 def numbers(snaps: list[Snapshot]) -> str:
