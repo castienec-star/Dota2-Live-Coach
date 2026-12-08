@@ -101,7 +101,7 @@ team and the camera to your hero, so you see what you saw in the game.
   the graphics card stays free, and "hey coach" questions are still answered
   live. Saved in `%APPDATA%\Dota2LiveCoach\replay_notes`.
 - **Key moments**: it talks over the seconds before each of your deaths,
-  fights that went badly, every pause, and every 90 seconds. Any graphics
+  fights that went badly, every pause, every kill, and every 45 seconds. Any graphics
   card with 6 GB or more.
 - **Continuous**: it looks back every few seconds (10 by default) for the
   whole replay. Needs a stronger graphics card, about 8 GB free.

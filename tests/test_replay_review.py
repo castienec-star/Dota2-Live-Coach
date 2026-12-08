@@ -332,7 +332,7 @@ def test_big_models_get_fewer_frames():
     rig = Rig()
     rig.review.frames_per_look, rig.review.burst_frames = 4, 3
     rig.play(12)
-    rig.send(replay(clock=300, health=0, alive=False), dt=0.1)
+    rig.send(replay(clock=252, health=0, alive=False), dt=0.1)
     assert len(rig.asked[-1][1]) == 4
 
 
@@ -467,3 +467,15 @@ def test_the_first_replay_update_is_saved_once(tmp_path):
     rig.send(replay(clock=240))
     rig.send(replay(clock=300))
     assert json.loads((tmp_path / "logs" / "sample.json").read_text())["map"]["clock_time"] == 240
+
+
+def test_a_kill_is_talked_over_and_a_jump_ahead_drops_old_frames():
+    from coach.replay_review import KILL
+    rig = Rig()
+    rig.play(15)
+    payload = replay(clock=256)
+    payload["player"]["team2"]["player0"]["kills"] = 1
+    rig.send(payload)
+    assert KILL in rig.asked[-1][0] or "got a kill" in rig.asked[-1][0]
+    rig.send(replay(clock=400))
+    assert not rig.review.frames

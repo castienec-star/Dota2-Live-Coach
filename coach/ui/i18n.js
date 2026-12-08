@@ -121,8 +121,8 @@ const ES = {
   "Reviewing your {hero}.": "Revisando tu {hero}.", "Last: ": "Último: ",
   "Review started. Open your replay in Dota 2.": "Revisión iniciada. Abre tu replay en Dota 2.",
   "Key moments": "Momentos clave",
-  "The coach talks over the seconds before your deaths, fights that went badly, every pause, and every 90 seconds.":
-    "El coach comenta los segundos antes de tus muertes, las peleas que salieron mal, cada pausa y cada 90 segundos.",
+  "The coach talks over the seconds before your deaths, fights that went badly, every pause, every kill, and every 45 seconds.":
+    "El coach comenta los segundos antes de tus muertes, las peleas que salieron mal, cada pausa, cada kill y cada 45 segundos.",
   "Any graphics card with 6 GB or more. Good when you have little time: pause where you want advice.":
     "Cualquier tarjeta gráfica de 6 GB o más. Ideal si tienes poco tiempo: pausa donde quieras un consejo.",
   "Continuous": "Continuo",

@@ -46,7 +46,9 @@ from .vision import Frame, Grab
 log = logging.getLogger(__name__)
 
 MODES = ("moments", "continuous")
-DEFAULT_INTERVAL = {"moments": 90.0, "continuous": 10.0}
+# Key moments also look every 45 s, so the coach is never quiet for long
+# (Castien: "the coach stayed quiet for too long"; a look takes ~15 s on a 5090).
+DEFAULT_INTERVAL = {"moments": 45.0, "continuous": 10.0}
 # Four frames a second (Castien, 2026-12-07: a second is a lot in Dota),
 # kept for about 35 seconds.
 FRAME_EVERY = 0.25
@@ -58,23 +60,27 @@ FRAMES_PER_LOOK = 8
 BURST = 5
 BURST_SECONDS = 1.25
 # How far back each kind of look reaches, in seconds.
-LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0, "asked": 8.0}
+LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0, "asked": 8.0, "kill": 8.0}
 # Health lost within HURT_WINDOW seconds that counts as a fight going badly.
 HURT_SHARE = 0.35
 HURT_WINDOW = 3.0
 # Moments closer together than this are one moment.
 MOMENT_GAP = 12.0
+# Game seconds skipped at once that count as a jump ahead, not playing on.
+JUMP = 20
 # A reply this similar to one of the last few is a repeat and isn't said.
 SAME = 0.6
 # The coach comments on the past, so a line may wait a while for its turn.
 MAX_DELAY = 30.0
 
-DIED, HURT, PAUSED, REGULAR, ASKED = "died", "hurt", "paused", "regular", "asked"
+DIED, HURT, PAUSED, REGULAR, ASKED, KILL = "died", "hurt", "paused", "regular", "asked", "kill"
 REASONS = {
     DIED: "The player died at the end of these seconds. Say what they did wrong just before it.",
     HURT: "The player lost a lot of health in these seconds. Say what went wrong.",
     PAUSED: "The player paused the replay here to talk about what just happened.",
     REGULAR: "Look over these seconds for the biggest mistake, or for something the player did well.",
+    KILL: "The player got a kill or an assist at the end of these seconds. Say what they did well to get it, "
+          "or what was risky about it.",
     ASKED: "The player asked you a question about these seconds (below). Answer it.",
 }
 # How long a spoken question waits for a look already running.
@@ -250,6 +256,8 @@ class ReplayReview:
         if cur.clock_time is not None and prev.clock_time is not None and cur.clock_time < prev.clock_time - 5:
             self._forget()  # the replay was rewound: those seconds are gone
             self._hold_until = None  # the player went back, as asked
+        elif cur.clock_time is not None and prev.clock_time is not None and cur.clock_time > prev.clock_time + JUMP:
+            self._forget()  # skipped ahead: the old frames are from another moment
         if cur.match_id and cur.match_id != self._match:
             self._new_match(cur.match_id)
         if self.planned:
@@ -263,6 +271,8 @@ class ReplayReview:
             self.moment(DIED)
         elif cur.paused and not prev.paused:
             self.moment(PAUSED)
+        elif prev.hero_name == cur.hero_name and (cur.kills > prev.kills or cur.assists > prev.assists):
+            self.moment(KILL)
         elif cur.alive and cur.max_health and max(h for _, h in self.health) - cur.health >= HURT_SHARE * cur.max_health:
             self.health.clear()
             self.moment(HURT)
@@ -477,7 +487,9 @@ class ReplayReview:
             if self.talk:
                 prompt += "\nEarlier questions:\n" + "\n".join(f"- Player: {q}\n- You: {a}" for q, a in self.talk)
             prompt += (f"\nThe player asks: {text}\nAnswer from the frames and numbers in one to three short "
-                       "sentences. Never answer skip; if the frames don't show it, say so.")
+                       "sentences. Health, mana and farm come from the numbers above, not from your earlier "
+                       "points (those were about other moments). Never answer skip; if the frames don't show "
+                       "it, say so.")
             started = time.monotonic()
             reply = self.ask(prompt, frames)
             log.info("Replay review: you asked %r; answer in %.0f s: %s", text, time.monotonic() - started, reply)
