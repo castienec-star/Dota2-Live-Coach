@@ -162,7 +162,10 @@ def test_numbers_and_stage():
     b = Snapshot(clock_time=240, hero_name="h", health=300, max_health=1000, last_hits=17, gold=520, deaths=1,
                  alive=False)
     text = numbers([a, b])
-    assert text.startswith("From 3:50 to 4:00: health 80% to 30%") and "last hits 17 to 17" in text and "died" in text
+    assert text.startswith("Totals at 4:00: 17 last hits, 0 denies, 0/1/0. From 3:50 to 4:00: health 80% to 30%")
+    assert "died" in text and "+" not in text  # no change in last hits, so none listed
+    b.last_hits, b.denies = 22, 1
+    assert "Totals at 4:00: 22 last hits, 1 denies" in numbers([a, b]) and "+5 last hits, +1 denies" in numbers([a, b])
     assert "laning stage" in stage(240) and "mid game" in stage(900) and stage(None) == ""
     assert spread(list(range(10)), 4) == [0, 3, 6, 9] and spread([1, 2], 4) == [1, 2]
     assert spread([1, 2, 3], 1) == [3] and spread([1, 2], 0) == []
@@ -219,7 +222,7 @@ def test_quiet_looks_leave_a_note(caplog):
     rig = Rig(mode="continuous", replies=["skip"])
     with caplog.at_level("INFO"):
         rig.play(11)
-    assert "nothing clearly went wrong" in caplog.text
+    assert "nothing stood out" in caplog.text
 
 
 def test_replay_review_shows_matching_lessons():
@@ -230,3 +233,74 @@ def test_replay_review_shows_matching_lessons():
                                  "Stand behind your creep wave", "laning", ["positioning", "last hits"])]
     rig.play(11)
     assert "A real coach's lessons" in rig.asked[0][0] and "He stayed near his creeps" in rig.asked[0][0]
+
+
+def test_the_coach_also_praises_what_went_well():
+    from coach.replay_review import REASONS, REGULAR, SYSTEM
+
+    assert "did something well" in SYSTEM
+    assert "denied the ranged creep" in SYSTEM
+    assert "did well" in REASONS[REGULAR]
+
+
+def test_a_spoken_question_is_answered_from_the_last_seconds():
+    rig = Rig(replies=("You pulled the creeps well there and denied the ranged one.",
+                       "Yes, back to the tower would have been safer."))
+    assert rig.review.question("how did I do?") == "Open a replay first, then ask me about it."
+    rig.play(5)
+    first = len(rig.asked)
+    reply = rig.review.question("was that deny good?")
+    prompt, frames = rig.asked[first]
+    assert "The player asks: was that deny good?" in prompt and frames
+    assert reply == rig.replies[min(first + 1, 2) - 1]
+    rig.review.question("and then?")
+    assert "- Player: was that deny good?" in rig.asked[-1][0]
+    assert not rig.review._busy
+
+
+def test_a_question_the_frames_cant_answer():
+    rig = Rig(replies=("skip",))
+    rig.play(3)
+    assert rig.review.question("where was their mid?") == (
+        "I can't tell from these frames. Pause on the moment and ask again."
+    )
+
+
+def test_copied_old_points_are_cut():
+    rig = Rig()
+    rig.review.recent.append("You gained 5 last hits and denied 1 creep, which is good. Keep farming.")
+    glued = ("You gained 5 last hits and denied 1 creep, which is good. Keep farming. | You should have "
+             "pulled the creeps back toward your tower.")
+    assert rig.review.fresh(glued) == ""  # only the old point before the "|"
+    mixed = "You gained 5 last hits and denied 1 creep, which is good. Then you walked into their tower range."
+    assert rig.review.fresh(mixed) == "Then you walked into their tower range."
+
+
+def test_a_sentence_said_twice_in_one_reply_is_said_once():
+    rig = Rig()
+    twice = "Nice deny on the ranged creep. Then you stood too close. Nice deny on the ranged creep."
+    assert rig.review.fresh(twice) == "Nice deny on the ranged creep. Then you stood too close."
+
+
+def test_pace_line_compares_farm_with_public_games():
+    from coach.__main__ import replay_pace
+    from coach.benchmarks import Benchmarks
+
+    snap = Snapshot(clock_time=480, hero_name="npc_dota_hero_riki", last_hits=27, gpm=380, xpm=420)
+    line = replay_pace(Benchmarks())(snap)
+    assert "the player has 27" in line and "last hits at this minute" in line
+    assert replay_pace(Benchmarks())(Snapshot(clock_time=30, hero_name="npc_dota_hero_riki")) == ""
+
+
+def test_a_broken_comparison_doesnt_stop_a_look():
+    rig = Rig()
+    rig.review.pace = lambda snap: 1 / 0
+    rig.play(3)
+    assert rig.review._pace(rig.review.snap) == ""
+
+
+def test_the_style_example_is_never_said():
+    rig = Rig()
+    copied = ("There you stayed at half health with three of them missing from the map. "
+              "Then you walked under their tower.")
+    assert rig.review.fresh(copied) == "Then you walked under their tower."

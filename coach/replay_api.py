@@ -22,6 +22,8 @@ from .replay_review import DEFAULT_INTERVAL, MODES
 SETTINGS = "replay_review.json"
 DEFAULTS = {"mode": "moments", "interval": DEFAULT_INTERVAL["continuous"], "model": vision.DEFAULT_MODEL, "hero": ""}
 PREFIX = "Replay review: "
+# Log lines for the log file only, not the window (Castien: hide the "dropped" ones).
+HIDDEN = ("dropped ", "cut repeated", "looked", "said (", "you asked", "the vision model took")
 
 
 class ReplayApi:
@@ -107,6 +109,8 @@ class ReplayApi:
                     hero = next((h for h in load_heroes().values() if h.key == key), None)
                     self._following = hero.name if hero is not None else key.replace("_", " ")
                 elif e.kind == "log" and e.text.startswith(PREFIX):
+                    if text.startswith(HIDDEN):
+                        continue
                     kind = "problem" if "can't" in text or "live match" in text or "no answer" in text else "info"
                     e = Event(kind, i18n.ui(text, self._lang) if kind == "problem" else text, e.time)
                 shown.append(asdict(e))

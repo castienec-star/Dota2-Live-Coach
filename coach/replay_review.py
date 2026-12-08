@@ -4,7 +4,7 @@ While you watch one of your replays in Dota, the coach follows your own hero
 only, on the same data your game sent you, and drops the other nine heroes
 the replay knows about. It grabs a frame of the replay every second, and a
 vision model on your PC looks back over the last seconds (a few frames plus
-your numbers second by second) and talks the mistakes over with you, in the
+your numbers second by second) and talks the mistakes over with you (and what you did well), in the
 past tense, like a coach watching the replay next to you.
 
 Two ways to look, so you can pick what your time and graphics card allow:
@@ -54,7 +54,7 @@ FRAMES_PER_LOOK = 8
 BURST = 5
 BURST_SECONDS = 1.25
 # How far back each kind of look reaches, in seconds.
-LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0}
+LOOK_BACK = {"died": 10.0, "hurt": 6.0, "paused": 8.0, "regular": 30.0, "asked": 8.0}
 # Health lost within HURT_WINDOW seconds that counts as a fight going badly.
 HURT_SHARE = 0.35
 HURT_WINDOW = 3.0
@@ -65,13 +65,16 @@ SAME = 0.6
 # The coach comments on the past, so a line may wait a while for its turn.
 MAX_DELAY = 30.0
 
-DIED, HURT, PAUSED, REGULAR = "died", "hurt", "paused", "regular"
+DIED, HURT, PAUSED, REGULAR, ASKED = "died", "hurt", "paused", "regular", "asked"
 REASONS = {
     DIED: "The player died at the end of these seconds. Say what they did wrong just before it.",
     HURT: "The player lost a lot of health in these seconds. Say what went wrong.",
     PAUSED: "The player paused the replay here to talk about what just happened.",
-    REGULAR: "Look over these seconds for the biggest mistake.",
+    REGULAR: "Look over these seconds for the biggest mistake, or for something the player did well.",
+    ASKED: "The player asked you a question about these seconds (below). Answer it.",
 }
+# How long a spoken question waits for a look already running.
+QUESTION_WAIT = 20.0
 
 SYSTEM = """\
 You are a friendly Dota 2 coach watching a replay of the player's own game \
@@ -82,6 +85,14 @@ a coach talks a replay through: what they did, why it hurt them, and what \
 would have been better. For example: "There you stayed at half health with \
 three of them missing from the map. Backing off to the tower would have saved \
 that death."
+
+A good coach also says when the player did something well, so they keep \
+doing it: a deny, pulling the creeps' aggro to deny or fix the creep \
+equilibrium, a good trade, a clean escape, a well-timed spell. Say what they \
+did and why it worked, for example: "Nice, you pulled the creeps' aggro there \
+and denied the ranged creep. That takes gold and experience from their \
+laner." Praise only what the frames or numbers clearly show (denies going up, \
+a trade they won), never something ordinary, and not every time.
 
 Rules:
 - Only what the frames and numbers show. Never invent heroes, items or events.
@@ -97,10 +108,15 @@ have nothing to do with farming, last hits or denies. Potions and other \
 items are for health, mana, fights and escapes. Only mention using an item \
 when it would have changed a fight or a death, for example dying with wand \
 charges still unused.
+- When you talk about last hits or denies, use the game totals for the game \
+time ("27 last hits at 8:00"), never only the change in these seconds, and \
+judge them with the comparison with public games when it is given.
 - Last hits are creeps the player finished for gold. A kill means an enemy \
 hero died. Never call last hits kills.
-- If nothing clearly went wrong, answer only: skip
+- If nothing clearly went wrong and nothing stood out as well played, answer only: skip
 - Don't repeat a point you already made, even in other words.
+- The examples above only show the style: never say them, talk about what \
+these frames show.
 - One or two short sentences, at most 30 words, spoken aloud, no lists."""
 
 
@@ -125,6 +141,7 @@ class ReplayReview:
         run: Callable[[Callable[[], None]], None] | None = None,
         busy: Callable[[], bool] = lambda: False,
         lessons: list | None = None,
+        pace: Callable[[Snapshot], str] | None = None,
     ) -> None:
         if mode not in MODES:
             raise ValueError(f"mode must be one of {MODES}")
@@ -132,6 +149,8 @@ class ReplayReview:
         self.ask, self.grab, self.say, self.clock = ask, grab, say, clock
         self.speaking = busy
         self.lessons = lessons or []  # lesson cards from coaching videos (coach/lessons.py)
+        # How the player's farm compares with public games at this minute (coach/benchmarks.py).
+        self.pace = pace or (lambda snap: "")
         self.interval = interval or DEFAULT_INTERVAL[mode]
         self.gate = ScreenGate(clock)
         self.where: tuple[str, str] | None = None
@@ -149,6 +168,7 @@ class ReplayReview:
         self._last_frame = -FRAME_EVERY
         self._told: set[str] = set()
         self._focus = -1
+        self.talk: deque[tuple[str, str]] = deque(maxlen=3)  # the player's questions and the answers
 
     # Game state ---------------------------------------------------------
 
@@ -257,7 +277,7 @@ class ReplayReview:
             log.info("Replay review: the vision model gave no answer (%s). Is Ollama running?", took)
             return
         if reply.strip(" .\"'").lower() in ("skip", "omitir") or not self.gate.open:
-            log.info("Replay review: looked, nothing clearly went wrong (%s)", took)
+            log.info("Replay review: looked (%s), nothing stood out (%s)", reason, took)
             return
         # Small vision models tie items to farming ("use your wand to farm
         # creeps") and call last hits kills (Castien, 2026-11-06): those go.
@@ -267,14 +287,72 @@ class ReplayReview:
         if not fought and KILLS.search(reply):
             log.info("Replay review: dropped a line about kills that didn't happen (%s): %s", took, reply)
             return
-        if self.repeats(reply):
+        fresh = self.fresh(reply)
+        if not fresh:
             log.info("Replay review: dropped a repeat (%s): %s", took, reply)
             return
+        if fresh != reply:
+            log.info("Replay review: cut repeated parts (%s): %s", took, reply)
+            reply = fresh
         if reason == REGULAR and time.monotonic() - started > self.interval:
             log.info("Replay review: the vision model took %s, longer than the %.0f s you set, so it looks "
                      "less often. Try the lighter model or a longer time.", took, self.interval)
         self.recent.append(reply)
+        log.info("Replay review: said (%s, %s): %s", reason, took, reply)
         self.say(reply, priority=NORMAL if reason == REGULAR else HIGH, max_delay=MAX_DELAY)
+
+    def question(self, text: str) -> str | None:
+        """Answers a question the player said out loud ("hey coach, what
+        should I have done there?") from the last seconds. None when the
+        screen is off or there is no model."""
+        if self.ask is None:
+            return None
+        if not self.gate.open:
+            return "Open a replay first, then ask me about it."
+        waited = time.monotonic()
+        while True:  # one question to the model at a time: wait for a look in progress
+            with self._lock:
+                if not self._busy:
+                    self._busy = True
+                    break
+            if time.monotonic() - waited > QUESTION_WAIT:
+                return None
+            time.sleep(0.2)
+        try:
+            now = self.clock()
+            since = now - LOOK_BACK[ASKED]
+            timed = [(t, f) for t, f in self.frames if t >= since] or list(self.frames)[-1:]
+            frames = burst(timed, FRAMES_PER_LOOK, BURST, now - BURST_SECONDS) if timed else []
+            if not frames:
+                return None
+            prompt = self.prompt(ASKED, since)
+            if self.talk:
+                prompt += "\nEarlier questions:\n" + "\n".join(f"- Player: {q}\n- You: {a}" for q, a in self.talk)
+            prompt += (f"\nThe player asks: {text}\nAnswer from the frames and numbers in one to three short "
+                       "sentences. Never answer skip; if the frames don't show it, say so.")
+            started = time.monotonic()
+            reply = self.ask(prompt, frames)
+            log.info("Replay review: you asked %r; answer in %.0f s: %s", text, time.monotonic() - started, reply)
+        finally:
+            self._busy = False
+        if not reply or reply.strip(" .\"'").lower() in ("skip", "omitir"):
+            return "I can't tell from these frames. Pause on the moment and ask again."
+        self.talk.append((text, reply))
+        self.recent.append(reply)
+        return reply
+
+    def fresh(self, reply: str) -> str:
+        """The reply without what was already said: small models copy the
+        "points you already made" back, glued with "|" (Castien's first
+        replay test), so each sentence is checked on its own."""
+        reply = reply.split("|")[0].strip()
+        said = [x for old in self.recent for x in _sentences(old)] + EXAMPLES
+        kept: list[str] = []
+        for x in _sentences(reply):  # neither said before nor twice in this reply
+            if not any(difflib.SequenceMatcher(None, _words(x), _words(o)).ratio() >= SAME for o in said + kept):
+                kept.append(x)
+        keep = " ".join(kept)
+        return "" if not keep or self.repeats(keep) else keep
 
     def repeats(self, reply: str) -> bool:
         words = _words(reply)
@@ -291,6 +369,7 @@ class ReplayReview:
             f"The player is {hero}, level {s.level}.",
             stage(s.clock_time),
             numbers([snap for t, snap in self.history if t >= since] + [s]),
+            self._pace(s),
             f"Items: {items}." if items else "",
             f"When they died they still had ready: {', '.join(unused)}." if unused else "",
             REASONS[reason],
@@ -302,8 +381,16 @@ class ReplayReview:
                          "(only use one if the frames show the same thing):")
             facts += [f"- {ex.text()}" for ex in examples]
         if self.recent:
-            facts.append("Points you already made: " + " | ".join(self.recent))
+            facts.append("Points you already made (never say these again, not even in part):")
+            facts += [f"- {old}" for old in self.recent]
         return "\n".join(f for f in facts if f)
+
+    def _pace(self, snap: Snapshot) -> str:
+        try:
+            return self.pace(snap)
+        except Exception:  # a comparison must never stop a look
+            log.exception("Replay review: couldn't compare with public games")
+            return ""
 
     def focus(self) -> str:
         """A different thing to look at each regular look, so the coach
@@ -354,7 +441,7 @@ def stage(clock: int | None) -> str:
 # What a regular look focuses on, in turn, by stage of the game.
 FOCUS = {
     "laning": ("last hits and denies", "trading hits with the enemy laner", "where you stood compared with your creeps",
-               "the creep equilibrium (where the waves meet)", "the minimap and missing enemies",
+               "the creep equilibrium (where the waves meet) and pulling creep aggro", "the minimap and missing enemies",
                "using your spells well (mana, timing)"),
     "mid": ("where you farmed and how safe it was", "the minimap and missing enemies",
             "how you joined or avoided fights", "towers, Roshan and other objectives", "using your spells well"),
@@ -370,6 +457,14 @@ def stage_name(clock: int | None) -> str:
     return "mid" if clock < 1800 else "late"
 
 
+def _sentences(text: str) -> list[str]:
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+
+
+# The style examples in SYSTEM: a big model sometimes says them word for word.
+EXAMPLES = [x for q in re.findall(r'"([^"]{40,})"', SYSTEM) for x in _sentences(q)]
+
+
 def numbers(snaps: list[Snapshot]) -> str:
     """The player's own numbers from the first to the last of these seconds."""
     snaps = [s for s in snaps if s.clock_time is not None and s.hero_name]
@@ -383,8 +478,13 @@ def numbers(snaps: list[Snapshot]) -> str:
     parts = [f"health {a.health_percent:.0f}% to {b.health_percent:.0f}%"]
     if b.max_mana:
         parts.append(f"mana {100 * a.mana / max(a.max_mana, 1):.0f}% to {100 * b.mana / b.max_mana:.0f}%")
-    parts.append(f"last hits {a.last_hits} to {b.last_hits}")
-    parts.append(f"denies {a.denies} to {b.denies}")
+    # Totals for the game so far first (Castien: "27 last hits at 8:00", not
+    # "5 more in the last seconds"), then what changed in these seconds.
+    totals = f"Totals at {clock(b)}: {b.last_hits} last hits, {b.denies} denies, {b.kills}/{b.deaths}/{b.assists}."
+    if b.last_hits != a.last_hits:
+        parts.append(f"{b.last_hits - a.last_hits:+d} last hits")
+    if b.denies != a.denies:
+        parts.append(f"{b.denies - a.denies:+d} denies")
     parts.append(f"gold {a.gold} to {b.gold}")
     deaths = b.deaths - a.deaths
     if deaths > 0 or not b.alive:
@@ -392,7 +492,7 @@ def numbers(snaps: list[Snapshot]) -> str:
     if b.kills > a.kills:
         parts.append(f"{b.kills - a.kills} kill(s)")
     span = f"From {clock(a)} to {clock(b)}" if b.clock_time != a.clock_time else f"At {clock(b)}"
-    return f"{span}: " + ", ".join(parts) + "."
+    return f"{totals} {span}: " + ", ".join(parts) + "."
 
 
 # Item words; the player's own item names are added.

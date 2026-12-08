@@ -23,6 +23,7 @@ from . import i18n, llm
 from . import pregame as pregame_mod
 from . import review as review_mod
 from . import voice
+from . import benchmarks as benchmarks_mod
 from .benchmarks import Benchmarks, status
 from .gsi_server import Coach, make_app
 from .heroes import HeroIndex, load_heroes
@@ -536,6 +537,33 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def replay_pace(benchmarks: Benchmarks) -> Callable[[Snapshot], str]:
+    """For Replay review: the player's farm against public games of their
+    hero (and medal, when known) at this minute, as a line for the prompt."""
+    heroes = HeroIndex(load_heroes())
+
+    def pace(snap: Snapshot) -> str:
+        if not snap.hero_name or not snap.clock_time or snap.clock_time < 60:
+            return ""
+        hero = heroes.by_key(snap.hero_name)
+        support = benchmarks_mod.is_support(hero)
+        rank = benchmarks.bracket()
+        minute = snap.clock_time / 60
+        lines = []
+        if not support:
+            target = benchmarks_mod.last_hit_target(minute, rank)
+            lines.append(f"A fair core has about {target} last hits at this minute{f' in {rank}' if rank else ''}; "
+                         f"the player has {snap.last_hits}.")
+        verdict = benchmarks.verdict(snap, support)
+        if verdict is not None:
+            weakest = verdict.weakest.replace("_per_min", " per minute").replace("_", " ")
+            lines.append(f"Compared with public games of this hero{f' in {rank}' if rank else ''}: "
+                         f"{verdict.kind} (weakest: {weakest}).")
+        return " ".join(lines)
+
+    return pace
+
+
 def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     """Review a replay with the coach: your own hero only, plus a vision model
     looking at the replay on screen (only while a replay plays)."""
@@ -566,7 +594,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         logging.info("Replay review: %d lessons from coaching videos", len(lessons))
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
-        busy=lambda: speaker.busy, lessons=lessons,
+        busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(make_benchmarks(cfg)),
     )
     coach.replay = review
     coach.listeners.append(review)
@@ -588,6 +616,9 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
                 logging.exception("Replay review check failed")
 
     threading.Thread(target=ticking, name="replay-review", daemon=True).start()
+    # "Hey coach, what should I have done there?": asked about the last seconds.
+    if ask is not None:
+        voice.listen(cfg.listen, review.question, reply_say(speaker), lambda: speaker.busy)
     logging.info("Listening for Dota 2 on %s", cfg.url)
     try:
         web.run_app(make_app(coach), host=cfg.host, port=cfg.port, print=None, access_log=None)
@@ -881,6 +912,26 @@ def cmd_app(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+LOG_DIR = "logs"
+
+
+def log_to_file(app_dir: Path, command: str) -> Path | None:
+    """Also write the log to <app dir>/logs/<command>.log (dated lines, kept
+    small), so a run can be checked after the console window is gone."""
+    from logging.handlers import RotatingFileHandler
+
+    path = app_dir / LOG_DIR / f"{command}.log"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handler = RotatingFileHandler(path, maxBytes=2_000_000, backupCount=2, encoding="utf-8")
+    except OSError as exc:
+        logging.warning("No log file (%s)", exc)
+        return None
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    logging.getLogger().addHandler(handler)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="coach", description="Dota 2 Live Coach")
     parser.add_argument("--config", type=Path, help="path to a coach.toml")
@@ -946,6 +997,7 @@ def main(argv: list[str] | None = None) -> int:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     cfg = config_mod.load(args.config)
+    log_to_file(cfg.app_dir, args.command or "run")
     i18n.set_language(cfg.language)
     commands = {
         "run": cmd_run,
