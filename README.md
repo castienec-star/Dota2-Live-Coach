@@ -100,6 +100,12 @@ team and the camera to your hero, so you see what you saw in the game.
   used and when) and answers in five parts: reaction time (measured from the
   first hit to the first spell or item), decision making, abilities, items,
   and what to improve. It takes about 30 to 60 seconds.
+- **How a real coach talks**: after recording a live coaching session with
+  `learn-screen` (the recording is kept), `py -m coach learn-dialogue NAME`
+  writes down the session and picks out the coach's moves (questions,
+  corrections, praise, instructions, check-ins). Replay review and the live
+  chat get a few of them as examples of tone, never as facts, and never say
+  them word for word.
 - **Prepare first** (or `--prepare`): the coach watches the replay alone,
   at normal speed or 2x, with more frames and as much time as each moment
   needs, and saves its comments by game time without talking. Turn it off and

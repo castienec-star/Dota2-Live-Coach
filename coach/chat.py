@@ -252,10 +252,13 @@ def build(
     current: Callable[[], Snapshot] | None = None,
     enemy_items: Callable[[], list[str]] | None = None,
     bracket: Callable[[], int | None] | None = None,
+    style: str = "",
 ) -> Chat | None:
-    """[listen] chat, with the death tips' model and provider; None when off."""
+    """[listen] chat, with the death tips' model and provider; None when off.
+    `style`: how a real coach talks to a student (coach/dialogue.py)."""
     if not listen.get("chat", True):
         return None
+    system = SYSTEM_PROMPT + ("\n\n" + style if style else "")
     # The death tips' provider even when the tips are off; "builtin" means no model.
     provider = tip.get("provider", "ollama")
     timeout = float(listen.get("chat_timeout", 6))
@@ -265,7 +268,7 @@ def build(
             tip.get("ollama_model", llm.DEFAULT_MODEL),
             tip.get("ollama_url", llm.DEFAULT_URL),
             timeout,
-            i18n.prompt(SYSTEM_PROMPT),
+            i18n.prompt(system),
             num_predict=90,
             label="Ollama chat",
             temperature=0.5,
@@ -278,7 +281,7 @@ def build(
             tip.get("claude_model", "claude-opus-5-5"),
             tip.get("effort", "low"),
             timeout,
-            system=SYSTEM_PROMPT,
+            system=system,
             label="Chat",
         )
     else:
