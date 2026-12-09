@@ -35,3 +35,15 @@ def test_replay_review_never_says_a_real_coachs_line_word_for_word():
     review = ReplayReview({42}, None, "moments", None, lambda: None, lambda *a, **k: None, dialogue=moves)
     assert review.fresh("Nice pull, that's exactly how you do it. Then you walked into their tower range.") == \
         "Then you walked into their tower range."
+
+
+def test_ads_wrong_kinds_and_copies_are_cleaned():
+    reply = json.dumps({"moves": [
+        {"kind": "praise", "situation": "", "said": "We are partnering with Gameleap, check the link below guys."},
+        {"kind": "instruction", "situation": "", "said": "What's your net worth right now, can you see?"},
+        {"kind": "check-in", "situation": "", "said": "I hope you're feeling it today man."},
+    ]})
+    assert [(m["kind"], m["said"][:6]) for m in dialogue.parse(reply)] == [("question", "What's"), ("instruction", "I hope")]
+    moves = [{"kind": "instruction", "said": "Go back to where you died, over the cliff."},
+             {"kind": "instruction", "said": "Go back to where you died over the cliff."}]
+    assert len(dialogue.unique(moves)) == 1

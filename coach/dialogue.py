@@ -15,6 +15,7 @@ review and the live chat as style examples (never as facts).
 
 from __future__ import annotations
 
+import difflib
 import json
 import logging
 import random
@@ -58,9 +59,34 @@ talking to the student, up to four: a question to the student ("what are you \
 looking at right now?"), a correction, praise for a good play, an instruction, \
 or a check-in on how the student feels or what they plan. For each, write the \
 kind, the situation in a few words, and what the coach said, cleaned up into \
-one or two short sentences in the coach's own style. Leave out ads, chat with \
-viewers, and anything misheard or unclear. If there is nothing useful, \
+one or two short sentences in the coach's own style.
+Kinds: "question" asks the student something about the game ("what's your \
+net worth right now?"); "check-in" asks how they feel or what they think; \
+"correction" says what was wrong and why; "praise" says what was right; \
+"instruction" says what to do now.
+Only the coach's words: the student's answers are in the same transcript, \
+leave them out. Leave out ads, sponsors, links, talk to viewers ("guys"), \
+and anything unclear. Speech-to-text mishears Dota words: fix the obvious \
+ones (for example "network" is net worth, "arrested" is harassed, "Wanda" is \
+wand, "bench" is branch, "Hentar" is Centaur). If there is nothing useful, \
 answer with no moves."""
+
+
+# Sponsors and talk to the viewers, not to the student (Castien's first session kept a few).
+ADS = re.compile(r"\b(sponsor|partner(ing|ed)?|link|subscribe|discord|patreon|stream|course|tutorial|"
+                 r"gameleap|description|guys|chat|pause the video|code)\b", re.IGNORECASE)
+SAME = 0.8
+
+
+def kind_of(kind: str, said: str) -> str:
+    """The model's kind, put right: a question asks something; a check-in
+    that asks nothing is an instruction or praise."""
+    asks = said.rstrip().endswith("?")
+    if asks and kind not in ("question", "check-in"):
+        return "question"
+    if kind in ("question", "check-in") and not asks:
+        return "instruction"
+    return kind
 
 
 def parse(reply: str | None) -> list[dict]:
@@ -73,10 +99,21 @@ def parse(reply: str | None) -> list[dict]:
         if not isinstance(m, dict) or m.get("kind") not in KINDS:
             continue
         said = re.sub(r"\s+", " ", str(m.get("said") or "")).strip().strip('"')
-        if not MIN_WORDS <= len(said.split()) <= MAX_WORDS:
+        if not MIN_WORDS <= len(said.split()) <= MAX_WORDS or ADS.search(said):
             continue
-        out.append({"kind": m["kind"], "situation": str(m.get("situation") or "").strip(), "said": said})
+        out.append({"kind": kind_of(m["kind"], said), "situation": str(m.get("situation") or "").strip(),
+                    "said": said})
     return out
+
+
+def unique(moves: list[dict]) -> list[dict]:
+    """Without near-copies (the same line found in two stretches)."""
+    kept: list[dict] = []
+    for m in moves:
+        words = m["said"].lower().split()
+        if not any(difflib.SequenceMatcher(None, words, k["said"].lower().split()).ratio() >= SAME for k in kept):
+            kept.append(m)
+    return kept
 
 
 def learn(name: str, app_dir: Path, ask: Callable[[str, list], str | None],
@@ -89,6 +126,7 @@ def learn(name: str, app_dir: Path, ask: Callable[[str, list], str | None],
             m["at"] = round(chunk.start)
         moves += found
         say(f"{chunk.end / 60:.0f} min: {len(found)} coach moves ({len(moves)} so far)")
+    moves = unique(moves)
     folder = app_dir / FOLDER
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / f"{re.sub(r'[^0-9A-Za-z_-]+', '-', name).strip('-') or 'session'}.json"
