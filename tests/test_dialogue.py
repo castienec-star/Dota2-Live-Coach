@@ -47,3 +47,20 @@ def test_ads_wrong_kinds_and_copies_are_cleaned():
     moves = [{"kind": "instruction", "said": "Go back to where you died, over the cliff."},
              {"kind": "instruction", "said": "Go back to where you died over the cliff."}]
     assert len(dialogue.unique(moves)) == 1
+
+
+def test_misheard_words_student_lines_tags_and_cut_lines():
+    reply = json.dumps({"moves": [
+        {"kind": "instruction", "situation": "", "said": "Buy a Wanda and triple bench, check your network."},
+        {"kind": "question", "situation": "", "said": "Go small camp, you're going to get arrested a lot, right?"},
+        {"kind": "question", "situation": "", "said": "How comfortable are you with the healing ward?"},
+        {"kind": "instruction", "situation": "", "said": "I get really excited to farm, but I did try a couple of games."},
+        {"kind": "correction", "situation": "", "said": "I didn't see that the centaur had the..."},
+        {"kind": "praise", "situation": "", "said": "This is the single best thing that you can do to support me."},
+    ]})
+    got = [(m["kind"], m["said"]) for m in dialogue.parse(reply)]
+    assert got == [
+        ("instruction", "Buy a wand and triple branch, check your net worth."),
+        ("instruction", "Go small camp, you're going to get harassed a lot, right?"),
+        ("check-in", "How comfortable are you with the healing ward?"),
+    ]

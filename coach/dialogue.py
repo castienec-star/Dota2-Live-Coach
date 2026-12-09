@@ -74,14 +74,50 @@ answer with no moves."""
 
 # Sponsors and talk to the viewers, not to the student (Castien's first session kept a few).
 ADS = re.compile(r"\b(sponsor|partner(ing|ed)?|link|subscribe|discord|patreon|stream|course|tutorial|"
-                 r"gameleap|description|guys|chat|pause the video|code)\b", re.IGNORECASE)
-SAME = 0.8
+                 r"gameleap|description|guys|chat|pause the video|code|support me|"
+                 r"make a living|sign up|use my)\b", re.IGNORECASE)
+SAME = 0.7
+# Dota words speech-to-text gets wrong in coaching videos, put right after the
+# model (it doesn't fix them reliably).
+HEARD = [(re.compile(p, re.IGNORECASE), right) for p, right in (
+    (r"\bwanda\b", "wand"), (r"\btriple bench\b", "triple branch"), (r"\bbench(es)?\b", r"branch\1"),
+    (r"\bnetwork\b", "net worth"), (r"\bhentar\b", "Centaur"), (r"\barrested\b", "harassed"),
+    (r"\bregenting\b", "regenerating"), (r"\b(gom|dom)\b", "Dominator"),
+    (r"\bmythical hammer\b", "Mithril Hammer"), (r"\bover club\b", "Ogre Axe"),
+)]
+TAG = re.compile(r",?\s*\b(right|okay|ok|yeah|yes|no|you know|alright)\?$", re.IGNORECASE)
+
+
+CHECK = re.compile(r"\bhow (do you feel|are you feeling|comfortable|confident|was that)|\bwhat do you want\b|"
+                   r"\b(what's|what is) your plan\b|\bany other heroes\b|\bhow do you like\b", re.IGNORECASE)
+YOU = re.compile(r"\b(you|your|you're|yourself)\b", re.IGNORECASE)
+SELF = re.compile(r"\b(I|I'm|I'd|my)\b")
+
+
+def students(said: str) -> bool:
+    """True for a line that sounds like the student about their own play:
+    it talks about "I" and never to "you" (the coach's lines speak to the student)."""
+    return bool(SELF.search(said)) and not YOU.search(said)
+
+
+def heard(said: str) -> str:
+    for wrong, right in HEARD:
+        said = wrong.sub(right, said)
+    return said
+
+
+def finished(said: str) -> bool:
+    """False for a line cut mid-sentence."""
+    return said.endswith((".", "!", "?")) and not said.endswith(("...", "…"))
 
 
 def kind_of(kind: str, said: str) -> str:
     """The model's kind, put right: a question asks something; a check-in
     that asks nothing is an instruction or praise."""
-    asks = said.rstrip().endswith("?")
+    said = said.rstrip()
+    asks = said.endswith("?") and not TAG.search(said)
+    if asks and CHECK.search(said):
+        return "check-in"
     if asks and kind not in ("question", "check-in"):
         return "question"
     if kind in ("question", "check-in") and not asks:
@@ -98,8 +134,9 @@ def parse(reply: str | None) -> list[dict]:
     for m in moves:
         if not isinstance(m, dict) or m.get("kind") not in KINDS:
             continue
-        said = re.sub(r"\s+", " ", str(m.get("said") or "")).strip().strip('"')
-        if not MIN_WORDS <= len(said.split()) <= MAX_WORDS or ADS.search(said):
+        said = heard(re.sub(r"\s+", " ", str(m.get("said") or "")).strip().strip('"'))
+        if (not MIN_WORDS <= len(said.split()) <= MAX_WORDS or ADS.search(said) or not finished(said)
+                or students(said)):
             continue
         out.append({"kind": kind_of(m["kind"], said), "situation": str(m.get("situation") or "").strip(),
                     "said": said})
