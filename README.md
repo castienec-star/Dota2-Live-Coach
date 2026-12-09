@@ -106,6 +106,13 @@ team and the camera to your hero, so you see what you saw in the game.
   corrections, praise, instructions, check-ins). Replay review and the live
   chat get a few of them as examples of tone, never as facts, and never say
   them word for word.
+- **Check the live tips against the videos**: `py -m coach audit-tips` gives
+  every line the live coach says on its own (clock reminders with their
+  timings, and the written tips) to your Ollama model with the video lessons
+  about the same thing. It says whether the coaches agree, whether the timing
+  fits, how they would say it, and which tips the videos teach that the live
+  coach never says. It changes nothing: read `tip_audit/report.md` in the app
+  folder and apply what holds up.
 - **Prepare first** (or `--prepare`): the coach watches the replay alone,
   at normal speed or 2x, with more frames and as much time as each moment
   needs, and saves its comments by game time without talking. Turn it off and

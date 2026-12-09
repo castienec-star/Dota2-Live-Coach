@@ -757,6 +757,28 @@ def cmd_learn_dialogue(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_audit_tips(cfg: config_mod.Config, args: argparse.Namespace) -> int:
+    """The live coach's tips checked against the coaching-video lessons."""
+    from . import tip_audit
+
+    found = lessons_mod.load(cfg.app_dir)
+    if not found:
+        print("No lessons yet: make some with learn-video or learn-screen first.")
+        return 1
+    url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
+    if vision.installed(args.model, url) is not True:
+        print(f"Needs Ollama running with {args.model}: ollama pull {args.model}")
+        return 1
+    tip_list = tip_audit.tips(cfg.reminders)
+    print(f"Checking {len(tip_list)} tips against {len(found)} lessons...", flush=True)
+    check = vision.ollama_vision(args.model, url, 240, tip_audit.SYSTEM, num_predict=500, fmt=tip_audit.SCHEMA)
+    ideas = vision.ollama_vision(args.model, url, 240, tip_audit.IDEAS_SYSTEM, num_predict=700,
+                                 fmt=tip_audit.IDEAS_SCHEMA)
+    report = tip_audit.audit(found, tip_list, check, ideas, say=lambda text: print(text, flush=True))
+    print(f"Report: {tip_audit.save(report, cfg.app_dir)}")
+    return 0
+
+
 def cmd_export_lessons(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     """The saved lessons as a training set for fine-tuning the vision model."""
     out = args.out or cfg.app_dir / "training"
@@ -1040,6 +1062,8 @@ def main(argv: list[str] | None = None) -> int:
     p_dialogue.add_argument("--whisper", default="medium")
     p_dialogue.add_argument("--language", default="")
     p_dialogue.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    p_audit = sub.add_parser("audit-tips", help="check the live coach's tips and timings against the video lessons")
+    p_audit.add_argument("--model", default=vision.BIG_MODEL, help="an Ollama model that reads the tips and lessons")
     p_export = sub.add_parser("export-lessons", help="the saved lessons as a training set (training/README.md)")
     p_export.add_argument("--out", type=Path, default=None, help="folder (default: training in the app folder)")
     p_refresh = sub.add_parser("refresh-items", help="save popular items per hero from OpenDota")
@@ -1077,6 +1101,7 @@ def main(argv: list[str] | None = None) -> int:
         "learn-video": cmd_learn_video,
         "learn-screen": cmd_learn_screen,
         "learn-dialogue": cmd_learn_dialogue,
+        "audit-tips": cmd_audit_tips,
         "export-lessons": cmd_export_lessons,
         "refresh-items": cmd_refresh_items,
         "refresh-benchmarks": cmd_refresh_benchmarks,
