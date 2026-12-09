@@ -84,6 +84,8 @@ HEARD = [(re.compile(p, re.IGNORECASE), right) for p, right in (
     (r"\bnetwork\b", "net worth"), (r"\bhentar\b", "Centaur"), (r"\barrested\b", "harassed"),
     (r"\bregenting\b", "regenerating"), (r"\b(gom|dom)\b", "Dominator"),
     (r"\bmythical hammer\b", "Mithril Hammer"), (r"\bover club\b", "Ogre Axe"),
+    (r"\btorm\b", "Tormentor"), (r"\bwood docker\b", "Witch Doctor"), (r"\byour AA\b", "your Aghanim's"),
+    (r"\byour dumb\b", "your Dominator"),
 )]
 TAG = re.compile(r",?\s*\b(right|okay|ok|yeah|yes|no|you know|alright)\?$", re.IGNORECASE)
 
