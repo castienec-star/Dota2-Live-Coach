@@ -244,7 +244,7 @@ or `[coach] language = "es"` in coach.toml), and the app window follows.
 ## Voice reminders
 
 Once the horn sounds, the coach speaks clock reminders through Windows'
-built-in voice. Defaults follow patch 7.41:
+built-in voice. Defaults follow patch 7.42:
 
 | Reminder | Default timing |
 | --- | --- |
@@ -255,9 +255,9 @@ built-in voice. Defaults follow patch 7.41:
 | Stack the camp | at :53 each minute until 11:53, only when your hero is near a neutral camp |
 | Night has started | when night falls, for the first 3 nights (not Night Stalker's ultimate); `[reminders.night]` |
 | Think Roshan after a won fight | once, at 20:00; `[reminders.roshan]` |
-| Neutral items | when each tier opens: 5:00, 15:00, 25:00, 35:00 and 60:00 (the first time, how to craft one from Madstone) |
+| Neutral items | when each tier opens: 0:00, 15:00, 30:00 and 50:00 (the first time, how to craft one from Madstone) |
 
-"Near a camp" uses your own hero's position and the fixed 7.41 camp spots
+"Near a camp" uses your own hero's position and the fixed 7.42 camp spots
 (see `THIRD_PARTY_NOTICES.md`). Game State Integration does not say whether a
 camp is alive, already stacked or blocked, so the coach cannot check that.
 
@@ -335,7 +335,7 @@ Any reminder can be limited to some positions, e.g. `positions = [4, 5]` under
 The position is the one you said or typed at the start of the game, or the one
 set in `[pregame]`; until it is known, every reminder is said. Prices come from OpenDota's
 item data; `coach/data/PATCH` names the patch the bundled data is current for
-(7.41f).
+(7.42).
 
 ### After the match: three things to work on
 

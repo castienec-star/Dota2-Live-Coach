@@ -3,7 +3,7 @@ from datetime import date
 
 from coach import hero_stats
 from coach.chat import Chat
-from coach.hero_stats import HeroStat, check_patch, describe, fetch, load, save
+from coach.hero_stats import HeroStat, check_patch, current_patch, describe, fetch, load, save
 from coach.heroes import HeroIndex
 from coach.state import Snapshot
 
@@ -114,7 +114,8 @@ def test_refresh_command_saves_this_patch(tmp_path, monkeypatch):
     from coach.heroes import load_heroes
 
     rows = [row(h.id, 1000, 500) for h in load_heroes().values()]
-    answers = {"/constants/patch": PATCHES, "/heroStats": rows}
+    live = PATCHES + [{"name": current_patch(), "date": "2026-11-18T21:28:07Z"}]
+    answers = {"/constants/patch": live, "/heroStats": rows}
     monkeypatch.setattr("coach.config.user_dir", lambda: tmp_path)
     monkeypatch.setattr("coach.opendota.OpenDota.get", lambda self, path, max_age=None: answers.get(path))
     out = tmp_path / "stats.json"

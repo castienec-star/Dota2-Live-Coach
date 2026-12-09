@@ -1,5 +1,5 @@
 {
- "fetched": "2026-10-30",
+ "fetched": "2026-12-09",
  "heroes": {
   "abaddon": {
    "early": [
@@ -7,48 +7,48 @@
     "item_chainmail",
     "item_phase_boots",
     "item_null_talisman",
-    "item_bracer",
+    "item_wraith_band",
     "item_ogre_axe",
-    "item_arcane_boots",
-    "item_broadsword",
-    "item_void_stone",
-    "item_power_treads"
+    "item_bracer",
+    "item_power_treads",
+    "item_staff_of_wizardry",
+    "item_arcane_boots"
    ],
    "late": [
-    "item_orchid",
-    "item_bloodthorn",
-    "item_basher",
     "item_blink",
-    "item_sange",
-    "item_ultimate_scepter",
-    "item_manta",
-    "item_abyssal_blade",
-    "item_eagle",
-    "item_guardian_greaves"
+    "item_orchid",
+    "item_soul_booster",
+    "item_ultimate_orb",
+    "item_octarine_core",
+    "item_basher",
+    "item_reaver",
+    "item_bloodthorn",
+    "item_overwhelming_blink",
+    "item_ultimate_scepter"
    ],
    "mid": [
-    "item_talisman_of_evasion",
+    "item_blade_of_alacrity",
+    "item_staff_of_wizardry",
+    "item_ogre_axe",
+    "item_point_booster",
+    "item_ultimate_scepter",
     "item_relic",
     "item_radiance",
+    "item_talisman_of_evasion",
     "item_diadem",
-    "item_blade_of_alacrity",
-    "item_yasha",
-    "item_blink",
-    "item_manta",
-    "item_echo_sabre",
-    "item_broadsword"
+    "item_yasha"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_magic_stick",
-    "item_quelling_blade",
     "item_circlet",
-    "item_blood_grenade",
-    "item_magic_wand",
-    "item_ward_sentry",
+    "item_magic_stick",
     "item_faerie_fire",
-    "item_gauntlets"
+    "item_quelling_blade",
+    "item_blood_grenade",
+    "item_ward_sentry",
+    "item_smoke_of_deceit",
+    "item_sobi_mask"
    ]
   },
   "abyssal_underlord": {
@@ -57,35 +57,35 @@
     "item_soul_ring",
     "item_bracer",
     "item_chainmail",
-    "item_phase_boots",
     "item_power_treads",
+    "item_phase_boots",
     "item_ogre_axe",
     "item_staff_of_wizardry",
     "item_arcane_boots",
-    "item_ring_of_health"
+    "item_vitality_booster"
    ],
    "late": [
-    "item_shivas_guard",
     "item_black_king_bar",
+    "item_shivas_guard",
     "item_soul_booster",
+    "item_octarine_core",
     "item_mystic_staff",
     "item_crellas_crozier",
-    "item_octarine_core",
-    "item_lotus_orb",
     "item_ultimate_scepter",
+    "item_lotus_orb",
     "item_sheepstick",
     "item_ultimate_scepter_2"
    ],
    "mid": [
-    "item_staff_of_wizardry",
     "item_ogre_axe",
+    "item_staff_of_wizardry",
     "item_blade_of_alacrity",
+    "item_aghanims_shard",
     "item_point_booster",
     "item_ultimate_scepter",
-    "item_aghanims_shard",
-    "item_vitality_booster",
-    "item_rod_of_atos",
     "item_platemail",
+    "item_rod_of_atos",
+    "item_vitality_booster",
     "item_mithril_hammer"
    ],
    "start": [
@@ -107,36 +107,36 @@
     "item_soul_ring",
     "item_chainmail",
     "item_phase_boots",
-    "item_power_treads",
     "item_relic",
-    "item_ogre_axe",
+    "item_power_treads",
     "item_bracer",
     "item_talisman_of_evasion",
-    "item_point_booster"
+    "item_wraith_band",
+    "item_ogre_axe"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_assault",
-    "item_sange",
     "item_basher",
-    "item_abyssal_blade",
     "item_hyperstone",
+    "item_sange",
+    "item_abyssal_blade",
     "item_reaver",
     "item_overwhelming_blink",
     "item_eagle",
     "item_black_king_bar"
    ],
    "mid": [
-    "item_ogre_axe",
     "item_radiance",
+    "item_ogre_axe",
     "item_talisman_of_evasion",
-    "item_relic",
     "item_blink",
+    "item_relic",
     "item_mithril_hammer",
     "item_black_king_bar",
-    "item_blade_of_alacrity",
     "item_hyperstone",
-    "item_staff_of_wizardry"
+    "item_blade_of_alacrity",
+    "item_platemail"
    ],
    "start": [
     "item_gauntlets",
@@ -145,82 +145,80 @@
     "item_quelling_blade",
     "item_magic_stick",
     "item_faerie_fire",
-    "item_ward_observer",
     "item_circlet",
-    "item_ward_sentry",
-    "item_flask"
+    "item_ward_observer",
+    "item_flask",
+    "item_enchanted_mango"
    ]
   },
   "ancient_apparition": {
    "early": [
     "item_boots",
+    "item_bloodslinger",
     "item_arcane_boots",
     "item_tranquil_boots",
-    "item_urn_of_shadows",
-    "item_null_talisman",
-    "item_chainmail",
-    "item_staff_of_wizardry",
-    "item_bracer"
+    "item_urn_of_shadows"
    ],
    "late": [
     "item_blink",
     "item_glimmer_cape",
     "item_force_staff",
-    "item_mystic_staff",
-    "item_sheepstick",
-    "item_aeon_disk",
-    "item_cyclone",
     "item_gungir",
-    "item_soul_booster",
-    "item_refresher"
+    "item_rod_of_atos",
+    "item_solar_crest",
+    "item_aeon_disk",
+    "item_ultimate_scepter",
+    "item_ultimate_orb",
+    "item_mystic_staff"
    ],
    "mid": [
     "item_arcane_boots",
+    "item_aghanims_shard",
     "item_staff_of_wizardry",
     "item_glimmer_cape",
     "item_vitality_booster",
-    "item_aghanims_shard",
-    "item_rod_of_atos",
-    "item_force_staff",
     "item_pavise",
     "item_blink",
-    "item_ghost"
+    "item_ghost",
+    "item_rod_of_atos",
+    "item_solar_crest"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
     "item_ward_dispenser",
+    "item_smoke_of_deceit",
     "item_faerie_fire",
     "item_ward_sentry",
-    "item_smoke_of_deceit",
+    "item_mantle",
     "item_magic_stick",
-    "item_circlet",
-    "item_enchanted_mango"
+    "item_circlet"
    ]
   },
   "antimage": {
    "early": [
     "item_boots",
-    "item_ring_of_health",
     "item_power_treads",
+    "item_ring_of_health",
     "item_broadsword",
     "item_void_stone",
-    "item_wraith_band",
     "item_pers",
+    "item_wraith_band",
+    "item_orb_of_corrosion",
     "item_bracer"
    ],
    "late": [
     "item_ultimate_orb",
+    "item_skadi",
     "item_eagle",
     "item_black_king_bar",
     "item_butterfly",
-    "item_skadi",
     "item_basher",
-    "item_sange",
     "item_abyssal_blade",
-    "item_ultimate_scepter",
-    "item_ultimate_scepter_2"
+    "item_sange",
+    "item_hyperstone",
+    "item_diffusal_blade"
    ],
    "mid": [
     "item_broadsword",
@@ -242,47 +240,47 @@
     "item_quelling_blade",
     "item_magic_stick",
     "item_slippers",
-    "item_magic_wand",
     "item_ward_observer",
-    "item_ward_sentry"
+    "item_gauntlets",
+    "item_boots_of_elves"
    ]
   },
   "arc_warden": {
    "early": [
-    "item_hand_of_midas",
     "item_boots",
+    "item_hand_of_midas",
     "item_javelin",
     "item_mithril_hammer",
     "item_power_treads",
     "item_bottle",
     "item_wraith_band",
+    "item_urn_of_shadows",
     "item_maelstrom",
-    "item_blade_of_alacrity",
-    "item_null_talisman"
+    "item_blade_of_alacrity"
    ],
    "late": [
     "item_hyperstone",
-    "item_bloodthorn",
     "item_ultimate_orb",
+    "item_bloodthorn",
     "item_force_staff",
     "item_hurricane_pike",
     "item_mystic_staff",
     "item_sheepstick",
     "item_black_king_bar",
-    "item_blink",
-    "item_eagle"
+    "item_dragon_lance",
+    "item_blink"
    ],
    "mid": [
     "item_maelstrom",
-    "item_hyperstone",
     "item_mithril_hammer",
+    "item_hyperstone",
     "item_mjollnir",
     "item_blitz_knuckles",
     "item_blade_of_alacrity",
     "item_oblivion_staff",
     "item_orchid",
-    "item_travel_boots",
-    "item_claymore"
+    "item_claymore",
+    "item_travel_boots"
    ],
    "start": [
     "item_branches",
@@ -293,8 +291,8 @@
     "item_gloves",
     "item_magic_wand",
     "item_magic_stick",
-    "item_slippers",
-    "item_ward_dispenser"
+    "item_blood_grenade",
+    "item_slippers"
    ]
   },
   "axe": {
@@ -305,46 +303,46 @@
     "item_splintmail",
     "item_bracer",
     "item_broadsword",
-    "item_blade_mail",
     "item_ring_of_health",
-    "item_soul_ring",
-    "item_helm_of_iron_will"
+    "item_helm_of_iron_will",
+    "item_vitality_booster",
+    "item_vanguard"
    ],
    "late": [
     "item_black_king_bar",
     "item_reaver",
-    "item_shivas_guard",
     "item_heart",
     "item_lotus_orb",
     "item_soul_booster",
+    "item_manta",
     "item_yasha",
-    "item_kaya",
-    "item_octarine_core",
-    "item_travel_boots"
+    "item_shivas_guard",
+    "item_crellas_crozier",
+    "item_ultimate_orb"
    ],
    "mid": [
     "item_blink",
-    "item_ogre_axe",
     "item_blade_mail",
+    "item_ogre_axe",
+    "item_broadsword",
     "item_mithril_hammer",
     "item_black_king_bar",
-    "item_broadsword",
     "item_aghanims_shard",
+    "item_phase_boots",
     "item_vitality_booster",
-    "item_diadem",
-    "item_platemail"
+    "item_diadem"
    ],
    "start": [
     "item_gauntlets",
     "item_branches",
-    "item_ring_of_protection",
     "item_tango",
-    "item_faerie_fire",
+    "item_ring_of_protection",
     "item_circlet",
-    "item_magic_stick",
     "item_quelling_blade",
-    "item_flask",
-    "item_ward_observer"
+    "item_faerie_fire",
+    "item_magic_stick",
+    "item_ward_observer",
+    "item_wind_lace"
    ]
   },
   "bane": {
@@ -359,13 +357,13 @@
     "item_ultimate_scepter",
     "item_blink",
     "item_aether_lens",
-    "item_force_staff",
-    "item_glimmer_cape",
     "item_travel_boots",
+    "item_glimmer_cape",
+    "item_aeon_disk",
+    "item_force_staff",
     "item_invis_sword",
     "item_refresher",
-    "item_travel_boots_2",
-    "item_lotus_orb"
+    "item_travel_boots_2"
    ],
    "mid": [
     "item_point_booster",
@@ -375,9 +373,9 @@
     "item_staff_of_wizardry",
     "item_ghost",
     "item_blink",
+    "item_pavise",
     "item_blade_of_alacrity",
-    "item_glimmer_cape",
-    "item_pavise"
+    "item_solar_crest"
    ],
    "start": [
     "item_branches",
@@ -396,100 +394,100 @@
    "early": [
     "item_boots",
     "item_tranquil_boots",
-    "item_ancient_janggo",
-    "item_bracer",
     "item_null_talisman",
     "item_bottle",
-    "item_travel_boots",
-    "item_void_stone",
-    "item_blink",
-    "item_ring_of_health"
+    "item_ancient_janggo",
+    "item_power_treads",
+    "item_wraith_band",
+    "item_bracer",
+    "item_blade_of_alacrity",
+    "item_travel_boots"
    ],
    "late": [
-    "item_ultimate_scepter",
-    "item_force_staff",
     "item_black_king_bar",
-    "item_shivas_guard",
-    "item_aether_lens",
-    "item_boots_of_bearing",
+    "item_force_staff",
+    "item_ultimate_scepter",
+    "item_witch_blade",
+    "item_dragon_lance",
+    "item_ultimate_orb",
+    "item_hurricane_pike",
+    "item_blink",
     "item_soul_booster",
-    "item_octarine_core",
-    "item_refresher",
-    "item_ultimate_orb"
+    "item_mystic_staff"
    ],
    "mid": [
     "item_blink",
     "item_ogre_axe",
     "item_mithril_hammer",
-    "item_black_king_bar",
     "item_staff_of_wizardry",
-    "item_ancient_janggo",
     "item_force_staff",
+    "item_black_king_bar",
+    "item_ancient_janggo",
+    "item_hurricane_pike",
     "item_ring_of_tarrasque",
-    "item_boots_of_bearing",
-    "item_platemail"
+    "item_boots_of_bearing"
    ],
    "start": [
     "item_branches",
-    "item_faerie_fire",
-    "item_tango",
     "item_circlet",
+    "item_tango",
+    "item_faerie_fire",
+    "item_ward_observer",
     "item_ward_dispenser",
     "item_blood_grenade",
     "item_magic_stick",
-    "item_ward_observer",
-    "item_ward_sentry",
-    "item_ring_of_regen"
+    "item_ring_of_regen",
+    "item_ward_sentry"
    ]
   },
   "beastmaster": {
    "early": [
-    "item_helm_of_iron_will",
     "item_boots",
-    "item_helm_of_the_dominator",
-    "item_null_talisman",
+    "item_helm_of_iron_will",
     "item_arcane_boots",
     "item_bottle",
-    "item_point_booster",
-    "item_power_treads",
+    "item_helm_of_the_dominator",
+    "item_staff_of_wizardry",
+    "item_null_talisman",
     "item_ogre_axe",
-    "item_bracer"
+    "item_chainmail",
+    "item_point_booster"
    ],
    "late": [
-    "item_black_king_bar",
     "item_assault",
     "item_hyperstone",
+    "item_black_king_bar",
     "item_blink",
+    "item_mystic_staff",
+    "item_refresher",
+    "item_sheepstick",
     "item_relic",
     "item_nullifier",
-    "item_travel_boots",
-    "item_mystic_staff",
-    "item_sheepstick",
-    "item_refresher"
+    "item_travel_boots"
    ],
    "mid": [
     "item_ogre_axe",
+    "item_mithril_hammer",
+    "item_ultimate_scepter",
+    "item_black_king_bar",
+    "item_blade_of_alacrity",
+    "item_blink",
+    "item_point_booster",
     "item_ultimate_orb",
     "item_helm_of_the_overlord",
-    "item_blink",
-    "item_mithril_hammer",
-    "item_black_king_bar",
-    "item_helm_of_the_dominator",
-    "item_blade_of_alacrity",
-    "item_staff_of_wizardry",
-    "item_ultimate_scepter"
+    "item_staff_of_wizardry"
    ],
    "start": [
     "item_branches",
-    "item_sobi_mask",
     "item_tango",
-    "item_magic_stick",
     "item_circlet",
-    "item_quelling_blade",
+    "item_sobi_mask",
+    "item_magic_stick",
     "item_faerie_fire",
-    "item_magic_wand",
     "item_ward_observer",
-    "item_ward_sentry"
+    "item_quelling_blade",
+    "item_magic_wand",
+    "item_enchanted_mango"
    ]
   },
   "bloodseeker": {
@@ -511,9 +509,9 @@
     "item_sange",
     "item_blink",
     "item_ultimate_orb",
-    "item_black_king_bar",
     "item_butterfly",
     "item_ultimate_scepter",
+    "item_black_king_bar",
     "item_abyssal_blade",
     "item_hyperstone"
    ],
@@ -547,35 +545,31 @@
     "item_tranquil_boots",
     "item_boots",
     "item_urn_of_shadows",
-    "item_void_stone",
-    "item_chainmail",
-    "item_bottle",
-    "item_phase_boots",
-    "item_diadem"
+    "item_bloodslinger"
    ],
    "late": [
     "item_force_staff",
-    "item_cyclone",
-    "item_blink",
-    "item_mystic_staff",
     "item_vladmir",
-    "item_wind_waker",
-    "item_lotus_orb",
+    "item_cyclone",
     "item_consecrated_wraps",
+    "item_mystic_staff",
+    "item_blink",
     "item_sheepstick",
-    "item_black_king_bar"
+    "item_black_king_bar",
+    "item_ultimate_orb",
+    "item_wind_waker"
    ],
    "mid": [
     "item_staff_of_wizardry",
     "item_essence_distiller",
     "item_cyclone",
-    "item_force_staff",
     "item_ancient_janggo",
+    "item_vitality_booster",
+    "item_force_staff",
     "item_spirit_vessel",
     "item_diadem",
-    "item_aghanims_shard",
-    "item_platemail",
-    "item_pers"
+    "item_consecrated_wraps",
+    "item_oblivion_staff"
    ],
    "start": [
     "item_ward_dispenser",
@@ -593,51 +587,51 @@
   "brewmaster": {
    "early": [
     "item_boots",
-    "item_bracer",
     "item_chainmail",
     "item_phase_boots",
+    "item_bracer",
+    "item_wraith_band",
     "item_urn_of_shadows",
+    "item_null_talisman",
     "item_diadem",
     "item_blitz_knuckles",
-    "item_power_treads",
-    "item_wraith_band",
-    "item_null_talisman"
+    "item_hand_of_midas"
    ],
    "late": [
     "item_hyperstone",
     "item_assault",
-    "item_black_king_bar",
     "item_blink",
     "item_refresher",
-    "item_ultimate_scepter",
+    "item_black_king_bar",
     "item_aeon_disk",
-    "item_soul_booster",
+    "item_vladmir",
+    "item_ultimate_scepter",
     "item_travel_boots",
-    "item_bloodthorn"
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_ogre_axe",
     "item_staff_of_wizardry",
-    "item_point_booster",
     "item_blade_of_alacrity",
+    "item_point_booster",
     "item_ultimate_scepter",
     "item_blink",
     "item_hand_of_midas",
+    "item_spirit_vessel",
     "item_claymore",
-    "item_orchid",
     "item_oblivion_staff"
    ],
    "start": [
     "item_branches",
     "item_circlet",
     "item_tango",
-    "item_gauntlets",
     "item_faerie_fire",
+    "item_gauntlets",
     "item_magic_stick",
     "item_quelling_blade",
     "item_ring_of_protection",
-    "item_magic_wand",
-    "item_ward_observer"
+    "item_slippers",
+    "item_flask"
    ]
   },
   "bristleback": {
@@ -645,21 +639,21 @@
     "item_boots",
     "item_bracer",
     "item_power_treads",
-    "item_ring_of_health",
     "item_soul_ring",
-    "item_vitality_booster",
+    "item_ring_of_health",
     "item_null_talisman",
     "item_void_stone",
-    "item_vanguard",
-    "item_pers"
+    "item_vitality_booster",
+    "item_pers",
+    "item_vanguard"
    ],
    "late": [
-    "item_reaver",
     "item_heart",
+    "item_black_king_bar",
+    "item_reaver",
+    "item_sange",
     "item_sange_and_yasha",
     "item_yasha",
-    "item_black_king_bar",
-    "item_sange",
     "item_hyperstone",
     "item_assault",
     "item_ultimate_orb",
@@ -668,14 +662,14 @@
    "mid": [
     "item_aghanims_shard",
     "item_ogre_axe",
-    "item_platemail",
     "item_blade_of_alacrity",
     "item_sange",
-    "item_lotus_orb",
+    "item_platemail",
     "item_yasha",
+    "item_lotus_orb",
     "item_consecrated_wraps",
     "item_sange_and_yasha",
-    "item_pers"
+    "item_vitality_booster"
    ],
    "start": [
     "item_branches",
@@ -687,7 +681,7 @@
     "item_quelling_blade",
     "item_faerie_fire",
     "item_ring_of_protection",
-    "item_magic_wand"
+    "item_ward_observer"
    ]
   },
   "broodmother": {
@@ -711,9 +705,9 @@
     "item_skadi",
     "item_bloodthorn",
     "item_blink",
-    "item_demon_edge",
+    "item_relic",
     "item_diffusal_blade",
-    "item_relic"
+    "item_nullifier"
    ],
    "mid": [
     "item_claymore",
@@ -736,8 +730,8 @@
     "item_slippers",
     "item_ward_observer",
     "item_magic_stick",
-    "item_magic_wand",
-    "item_gauntlets"
+    "item_gauntlets",
+    "item_magic_wand"
    ]
   },
   "centaur": {
@@ -746,21 +740,21 @@
     "item_helm_of_the_dominator",
     "item_bracer",
     "item_ring_of_health",
+    "item_vanguard",
+    "item_vitality_booster",
+    "item_broadsword",
     "item_soul_ring",
     "item_ring_of_tarrasque",
-    "item_vanguard",
-    "item_blink",
-    "item_broadsword",
-    "item_platemail"
+    "item_blink"
    ],
    "late": [
     "item_black_king_bar",
     "item_shivas_guard",
     "item_ultimate_scepter",
-    "item_heart",
     "item_reaver",
-    "item_blink",
+    "item_heart",
     "item_lotus_orb",
+    "item_blink",
     "item_overwhelming_blink",
     "item_soul_booster",
     "item_crellas_crozier"
@@ -771,11 +765,11 @@
     "item_reaver",
     "item_heart",
     "item_platemail",
+    "item_aghanims_shard",
     "item_pers",
     "item_lotus_orb",
-    "item_aghanims_shard",
-    "item_helm_of_the_dominator",
-    "item_ogre_axe"
+    "item_ogre_axe",
+    "item_helm_of_the_dominator"
    ],
    "start": [
     "item_gauntlets",
@@ -784,36 +778,36 @@
     "item_tango",
     "item_faerie_fire",
     "item_circlet",
-    "item_quelling_blade",
     "item_magic_stick",
+    "item_quelling_blade",
     "item_enchanted_mango",
-    "item_wind_lace"
+    "item_ward_observer"
    ]
   },
   "chaos_knight": {
    "early": [
     "item_boots",
     "item_power_treads",
-    "item_bracer",
     "item_helm_of_iron_will",
+    "item_bracer",
+    "item_wraith_band",
     "item_armlet",
-    "item_broadsword",
     "item_soul_ring",
-    "item_ogre_axe",
-    "item_void_stone",
-    "item_urn_of_shadows"
+    "item_broadsword",
+    "item_chainmail",
+    "item_ogre_axe"
    ],
    "late": [
+    "item_ultimate_orb",
     "item_reaver",
     "item_heart",
     "item_bloodthorn",
-    "item_blink",
-    "item_ultimate_orb",
     "item_black_king_bar",
+    "item_skadi",
+    "item_blink",
     "item_manta",
-    "item_harpoon",
-    "item_ultimate_scepter",
-    "item_yasha"
+    "item_overwhelming_blink",
+    "item_harpoon"
    ],
    "mid": [
     "item_armlet",
@@ -821,18 +815,18 @@
     "item_oblivion_staff",
     "item_ogre_axe",
     "item_claymore",
-    "item_blink",
     "item_orchid",
+    "item_blink",
+    "item_blade_of_alacrity",
     "item_echo_sabre",
-    "item_broadsword",
-    "item_blade_of_alacrity"
+    "item_broadsword"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
+    "item_magic_stick",
     "item_tango",
     "item_quelling_blade",
-    "item_magic_stick",
     "item_circlet",
     "item_faerie_fire",
     "item_blood_grenade",
@@ -845,20 +839,21 @@
     "item_boots",
     "item_arcane_boots",
     "item_chainmail",
+    "item_bloodslinger",
     "item_ancient_janggo",
     "item_mekansm"
    ],
    "late": [
-    "item_pipe",
     "item_guardian_greaves",
-    "item_ultimate_scepter",
+    "item_pipe",
     "item_vladmir",
+    "item_ultimate_scepter",
     "item_solar_crest",
-    "item_glimmer_cape",
     "item_force_staff",
-    "item_blink",
     "item_holy_locket",
-    "item_hyperstone"
+    "item_glimmer_cape",
+    "item_hyperstone",
+    "item_blink"
    ],
    "mid": [
     "item_arcane_boots",
@@ -866,8 +861,8 @@
     "item_ancient_janggo",
     "item_guardian_greaves",
     "item_pavise",
-    "item_vladmir",
     "item_solar_crest",
+    "item_vladmir",
     "item_ring_of_tarrasque",
     "item_staff_of_wizardry",
     "item_pipe"
@@ -881,16 +876,16 @@
     "item_ward_dispenser",
     "item_faerie_fire",
     "item_orb_of_frost",
-    "item_magic_stick",
-    "item_headdress"
+    "item_mantle",
+    "item_magic_stick"
    ]
   },
   "clinkz": {
    "early": [
     "item_boots",
     "item_power_treads",
-    "item_falcon_blade",
     "item_soul_ring",
+    "item_falcon_blade",
     "item_mithril_hammer",
     "item_wraith_band",
     "item_javelin"
@@ -901,33 +896,33 @@
     "item_greater_crit",
     "item_black_king_bar",
     "item_ultimate_scepter",
-    "item_force_staff",
-    "item_hurricane_pike",
     "item_ultimate_orb",
-    "item_relic",
-    "item_sphere"
+    "item_hurricane_pike",
+    "item_force_staff",
+    "item_sphere",
+    "item_relic"
    ],
    "mid": [
     "item_mithril_hammer",
     "item_blade_of_alacrity",
-    "item_desolator",
     "item_aghanims_shard",
+    "item_desolator",
     "item_dragon_lance",
     "item_staff_of_wizardry",
+    "item_ogre_axe",
     "item_point_booster",
     "item_claymore",
-    "item_ogre_axe",
-    "item_lesser_crit"
+    "item_ultimate_scepter"
    ],
    "start": [
-    "item_faerie_fire",
     "item_branches",
+    "item_faerie_fire",
     "item_magic_wand",
     "item_tango",
     "item_circlet",
     "item_magic_stick",
-    "item_slippers",
     "item_quelling_blade",
+    "item_slippers",
     "item_sobi_mask",
     "item_ward_observer"
    ]
@@ -938,20 +933,20 @@
     "item_tranquil_boots",
     "item_null_talisman",
     "item_soul_ring",
-    "item_ancient_janggo",
-    "item_shadow_amulet"
+    "item_arcane_boots",
+    "item_ancient_janggo"
    ],
    "late": [
     "item_blink",
-    "item_glimmer_cape",
     "item_black_king_bar",
+    "item_glimmer_cape",
     "item_force_staff",
-    "item_ultimate_scepter",
     "item_solar_crest",
     "item_cyclone",
+    "item_ultimate_scepter",
     "item_boots_of_bearing",
     "item_mystic_staff",
-    "item_wind_waker"
+    "item_aeon_disk"
    ],
    "mid": [
     "item_aghanims_shard",
@@ -975,7 +970,7 @@
     "item_faerie_fire",
     "item_smoke_of_deceit",
     "item_magic_stick",
-    "item_gauntlets"
+    "item_circlet"
    ]
   },
   "dark_seer": {
@@ -987,45 +982,45 @@
     "item_boots",
     "item_arcane_boots",
     "item_chasm_stone",
+    "item_blink",
     "item_platemail",
-    "item_power_treads",
-    "item_blink"
+    "item_power_treads"
    ],
    "late": [
     "item_black_king_bar",
     "item_soul_booster",
     "item_blink",
     "item_mystic_staff",
-    "item_crellas_crozier",
     "item_ultimate_scepter",
     "item_sheepstick",
-    "item_octarine_core",
+    "item_crellas_crozier",
     "item_ultimate_orb",
-    "item_sphere"
+    "item_sphere",
+    "item_octarine_core"
    ],
    "mid": [
     "item_platemail",
     "item_shivas_guard",
-    "item_aghanims_shard",
     "item_blink",
+    "item_aghanims_shard",
     "item_ogre_axe",
-    "item_mithril_hammer",
     "item_helm_of_the_dominator",
+    "item_mithril_hammer",
     "item_black_king_bar",
-    "item_pers",
-    "item_arcane_boots"
+    "item_claymore",
+    "item_orchid"
    ],
    "start": [
     "item_branches",
-    "item_tango",
     "item_circlet",
-    "item_sobi_mask",
+    "item_tango",
     "item_mantle",
-    "item_quelling_blade",
-    "item_magic_stick",
     "item_faerie_fire",
+    "item_sobi_mask",
+    "item_magic_stick",
+    "item_quelling_blade",
     "item_enchanted_mango",
-    "item_clarity"
+    "item_gauntlets"
    ]
   },
   "dark_willow": {
@@ -1033,70 +1028,70 @@
     "item_boots",
     "item_tranquil_boots",
     "item_urn_of_shadows",
-    "item_bracer",
-    "item_null_talisman"
+    "item_wraith_band",
+    "item_bloodslinger"
    ],
    "late": [
     "item_blink",
     "item_consecrated_wraps",
     "item_cyclone",
-    "item_mystic_staff",
-    "item_sheepstick",
     "item_aeon_disk",
     "item_force_staff",
+    "item_mystic_staff",
     "item_wind_waker",
-    "item_travel_boots",
-    "item_lotus_orb"
+    "item_glimmer_cape",
+    "item_ultimate_scepter",
+    "item_rod_of_atos"
    ],
    "mid": [
     "item_essence_distiller",
     "item_staff_of_wizardry",
-    "item_cyclone",
     "item_blink",
     "item_vitality_booster",
+    "item_cyclone",
+    "item_spirit_vessel",
+    "item_diadem",
     "item_consecrated_wraps",
-    "item_aghanims_shard",
-    "item_ghost",
-    "item_force_staff",
-    "item_arcane_boots"
+    "item_glimmer_cape",
+    "item_aghanims_shard"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
     "item_faerie_fire",
-    "item_ward_dispenser",
     "item_ward_sentry",
+    "item_ward_dispenser",
     "item_circlet",
     "item_ring_of_regen",
-    "item_smoke_of_deceit",
-    "item_magic_stick"
+    "item_magic_stick",
+    "item_ward_observer"
    ]
   },
   "dawnbreaker": {
    "early": [
     "item_boots",
-    "item_soul_ring",
     "item_chainmail",
+    "item_soul_ring",
     "item_phase_boots",
     "item_bracer",
     "item_void_stone",
     "item_ogre_axe",
     "item_bottle",
-    "item_broadsword",
-    "item_null_talisman"
+    "item_null_talisman",
+    "item_wraith_band"
    ],
    "late": [
-    "item_basher",
-    "item_assault",
-    "item_hyperstone",
     "item_black_king_bar",
+    "item_hyperstone",
+    "item_assault",
+    "item_basher",
+    "item_harpoon",
+    "item_blink",
+    "item_relic",
     "item_sange",
     "item_abyssal_blade",
-    "item_relic",
-    "item_nullifier",
-    "item_blink",
-    "item_harpoon"
+    "item_nullifier"
    ],
    "mid": [
     "item_ogre_axe",
@@ -1108,128 +1103,133 @@
     "item_harpoon",
     "item_black_king_bar",
     "item_phase_boots",
-    "item_claymore"
+    "item_blade_of_alacrity"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
     "item_tango",
     "item_circlet",
-    "item_quelling_blade",
     "item_magic_stick",
+    "item_quelling_blade",
     "item_enchanted_mango",
-    "item_ring_of_protection",
     "item_faerie_fire",
+    "item_ring_of_protection",
     "item_ward_observer"
    ]
   },
   "dazzle": {
    "early": [
-    "item_boots"
+    "item_boots",
+    "item_bloodslinger",
+    "item_arcane_boots",
+    "item_power_treads",
+    "item_wraith_band"
    ],
    "late": [
     "item_blink",
     "item_glimmer_cape",
     "item_aeon_disk",
-    "item_solar_crest",
-    "item_guardian_greaves",
-    "item_cyclone",
-    "item_travel_boots",
+    "item_holy_locket",
     "item_force_staff",
+    "item_solar_crest",
     "item_vladmir",
-    "item_aether_lens"
+    "item_aether_lens",
+    "item_guardian_greaves",
+    "item_soul_booster"
    ],
    "mid": [
     "item_holy_locket",
     "item_arcane_boots",
-    "item_mekansm",
-    "item_pavise",
     "item_blink",
-    "item_solar_crest",
     "item_staff_of_wizardry",
     "item_glimmer_cape",
-    "item_ghost",
-    "item_vladmir"
+    "item_aghanims_shard",
+    "item_mekansm",
+    "item_pavise",
+    "item_ogre_axe",
+    "item_blade_of_alacrity"
    ],
    "start": [
     "item_branches",
     "item_ward_dispenser",
-    "item_tango",
     "item_blood_grenade",
+    "item_tango",
     "item_smoke_of_deceit",
-    "item_faerie_fire",
     "item_ward_sentry",
+    "item_faerie_fire",
     "item_enchanted_mango",
     "item_magic_stick",
-    "item_ward_observer"
+    "item_mantle"
    ]
   },
   "death_prophet": {
    "early": [
     "item_boots",
-    "item_bottle",
     "item_null_talisman",
-    "item_power_treads",
+    "item_bottle",
     "item_chainmail",
     "item_phase_boots",
+    "item_power_treads",
+    "item_soul_ring",
     "item_staff_of_wizardry",
     "item_urn_of_shadows",
-    "item_void_stone",
-    "item_vitality_booster"
+    "item_travel_boots"
    ],
    "late": [
     "item_shivas_guard",
     "item_black_king_bar",
     "item_blink",
     "item_mystic_staff",
-    "item_sheepstick",
-    "item_kaya_and_sange",
     "item_soul_booster",
-    "item_sange",
+    "item_cyclone",
+    "item_reaver",
     "item_wind_waker",
-    "item_reaver"
+    "item_ultimate_scepter",
+    "item_crellas_crozier"
    ],
    "mid": [
     "item_staff_of_wizardry",
     "item_ogre_axe",
-    "item_mithril_hammer",
-    "item_vitality_booster",
     "item_cyclone",
+    "item_vitality_booster",
+    "item_mithril_hammer",
     "item_consecrated_wraps",
     "item_black_king_bar",
+    "item_blink",
     "item_platemail",
-    "item_kaya",
-    "item_blink"
+    "item_kaya"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_faerie_fire",
     "item_circlet",
+    "item_faerie_fire",
     "item_ward_observer",
-    "item_magic_stick",
-    "item_ward_dispenser",
-    "item_mantle",
+    "item_ward_sentry",
     "item_blood_grenade",
-    "item_ward_sentry"
+    "item_smoke_of_deceit",
+    "item_magic_stick",
+    "item_ward_dispenser"
    ]
   },
   "disruptor": {
    "early": [
     "item_boots",
     "item_arcane_boots",
-    "item_tranquil_boots",
+    "item_bloodslinger",
     "item_null_talisman",
-    "item_urn_of_shadows"
+    "item_urn_of_shadows",
+    "item_tranquil_boots"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_blink",
     "item_glimmer_cape",
-    "item_force_staff",
-    "item_aeon_disk",
-    "item_vladmir",
     "item_cyclone",
+    "item_force_staff",
+    "item_vladmir",
+    "item_aeon_disk",
     "item_refresher",
     "item_invis_sword",
     "item_solar_crest"
@@ -1237,22 +1237,22 @@
    "mid": [
     "item_arcane_boots",
     "item_blink",
-    "item_glimmer_cape",
     "item_pavise",
-    "item_ghost",
     "item_staff_of_wizardry",
-    "item_solar_crest",
+    "item_ghost",
+    "item_glimmer_cape",
     "item_point_booster",
-    "item_essence_distiller",
-    "item_ogre_axe"
+    "item_solar_crest",
+    "item_ogre_axe",
+    "item_essence_distiller"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
     "item_ward_dispenser",
-    "item_faerie_fire",
     "item_smoke_of_deceit",
+    "item_faerie_fire",
     "item_ward_sentry",
     "item_enchanted_mango",
     "item_magic_stick",
@@ -1261,32 +1261,32 @@
   },
   "doom_bringer": {
    "early": [
-    "item_chainmail",
     "item_boots",
+    "item_chainmail",
     "item_phase_boots",
     "item_bracer",
     "item_soul_ring",
+    "item_wraith_band",
     "item_ancient_janggo",
-    "item_staff_of_wizardry",
-    "item_void_stone"
+    "item_hand_of_midas"
    ],
    "late": [
     "item_shivas_guard",
     "item_black_king_bar",
-    "item_ultimate_scepter",
     "item_reaver",
+    "item_ultimate_scepter",
     "item_overwhelming_blink",
-    "item_soul_booster",
-    "item_travel_boots",
     "item_heart",
-    "item_octarine_core",
-    "item_cyclone"
+    "item_refresher",
+    "item_travel_boots",
+    "item_blink",
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_blink",
     "item_ogre_axe",
-    "item_aghanims_shard",
     "item_mithril_hammer",
+    "item_aghanims_shard",
     "item_ancient_janggo",
     "item_black_king_bar",
     "item_talisman_of_evasion",
@@ -1297,14 +1297,14 @@
    "start": [
     "item_gauntlets",
     "item_branches",
-    "item_circlet",
     "item_tango",
+    "item_circlet",
     "item_magic_stick",
     "item_quelling_blade",
     "item_faerie_fire",
-    "item_ring_of_protection",
     "item_ring_of_regen",
-    "item_ward_observer"
+    "item_ring_of_protection",
+    "item_ward_sentry"
    ]
   },
   "dragon_knight": {
@@ -1312,25 +1312,23 @@
     "item_boots",
     "item_power_treads",
     "item_soul_ring",
+    "item_wraith_band",
     "item_bracer",
-    "item_blink",
     "item_chainmail",
-    "item_bottle",
     "item_phase_boots",
-    "item_oblivion_staff",
-    "item_blitz_knuckles"
+    "item_blink"
    ],
    "late": [
-    "item_soul_booster",
-    "item_octarine_core",
     "item_ultimate_scepter",
-    "item_shivas_guard",
+    "item_octarine_core",
+    "item_soul_booster",
+    "item_black_king_bar",
     "item_reaver",
     "item_overwhelming_blink",
-    "item_black_king_bar",
-    "item_hyperstone",
     "item_orchid",
-    "item_bloodthorn"
+    "item_hyperstone",
+    "item_shivas_guard",
+    "item_assault"
    ],
    "mid": [
     "item_blink",
@@ -1342,19 +1340,19 @@
     "item_relic",
     "item_radiance",
     "item_point_booster",
-    "item_tiara_of_selemene"
+    "item_blade_of_alacrity"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
+    "item_magic_stick",
     "item_circlet",
     "item_ward_observer",
     "item_tango",
-    "item_quelling_blade",
-    "item_magic_stick",
     "item_faerie_fire",
+    "item_quelling_blade",
     "item_ward_sentry",
-    "item_wind_lace"
+    "item_ring_of_protection"
    ]
   },
   "drow_ranger": {
@@ -1366,6 +1364,7 @@
     "item_wraith_band",
     "item_dragon_lance",
     "item_null_talisman",
+    "item_broadsword",
     "item_ogre_axe",
     "item_bracer"
    ],
@@ -1378,8 +1377,8 @@
     "item_invis_sword",
     "item_silver_edge",
     "item_hurricane_pike",
-    "item_reaver",
-    "item_greater_crit"
+    "item_greater_crit",
+    "item_reaver"
    ],
    "mid": [
     "item_blade_of_alacrity",
@@ -1400,8 +1399,8 @@
     "item_tango",
     "item_magic_wand",
     "item_magic_stick",
-    "item_quelling_blade",
     "item_slippers",
+    "item_quelling_blade",
     "item_ward_observer",
     "item_wraith_band"
    ]
@@ -1413,35 +1412,35 @@
     "item_urn_of_shadows",
     "item_power_treads",
     "item_diadem",
-    "item_soul_ring",
     "item_bracer",
+    "item_soul_ring",
     "item_chainmail",
     "item_phase_boots",
-    "item_spirit_vessel"
+    "item_null_talisman"
    ],
    "late": [
-    "item_shivas_guard",
     "item_soul_booster",
+    "item_shivas_guard",
     "item_sange",
     "item_kaya_and_sange",
-    "item_kaya",
     "item_black_king_bar",
-    "item_octarine_core",
+    "item_kaya",
     "item_bloodstone",
-    "item_refresher",
+    "item_octarine_core",
+    "item_ultimate_scepter",
     "item_crellas_crozier"
    ],
    "mid": [
-    "item_ogre_axe",
     "item_spirit_vessel",
+    "item_ogre_axe",
     "item_mithril_hammer",
-    "item_black_king_bar",
     "item_diadem",
+    "item_black_king_bar",
     "item_staff_of_wizardry",
     "item_kaya",
     "item_power_treads",
     "item_platemail",
-    "item_sange"
+    "item_point_booster"
    ],
    "start": [
     "item_branches",
@@ -1451,9 +1450,9 @@
     "item_gauntlets",
     "item_circlet",
     "item_magic_stick",
-    "item_ward_sentry",
     "item_quelling_blade",
-    "item_ward_dispenser"
+    "item_ward_sentry",
+    "item_ring_of_protection"
    ]
   },
   "earthshaker": {
@@ -1461,48 +1460,48 @@
     "item_boots",
     "item_bottle",
     "item_soul_ring",
-    "item_power_treads",
     "item_blink",
+    "item_power_treads",
     "item_chainmail",
     "item_phase_boots",
-    "item_arcane_boots",
-    "item_bracer"
+    "item_point_booster",
+    "item_arcane_boots"
    ],
    "late": [
     "item_black_king_bar",
+    "item_ultimate_scepter",
     "item_refresher",
     "item_soul_booster",
-    "item_yasha",
     "item_octarine_core",
-    "item_yasha_and_kaya",
+    "item_ultimate_orb",
+    "item_sphere",
+    "item_reaver",
     "item_aeon_disk",
-    "item_travel_boots",
-    "item_kaya",
-    "item_cyclone"
+    "item_ultimate_scepter_2"
    ],
    "mid": [
-    "item_aghanims_shard",
+    "item_ogre_axe",
     "item_blink",
     "item_staff_of_wizardry",
-    "item_kaya",
+    "item_power_treads",
     "item_blade_of_alacrity",
-    "item_ogre_axe",
-    "item_travel_boots",
-    "item_yasha",
-    "item_yasha_and_kaya",
-    "item_point_booster"
+    "item_point_booster",
+    "item_aghanims_shard",
+    "item_ultimate_scepter",
+    "item_mithril_hammer",
+    "item_black_king_bar"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_ward_observer",
+    "item_enchanted_mango",
+    "item_ward_sentry",
     "item_faerie_fire",
     "item_ward_dispenser",
-    "item_enchanted_mango",
-    "item_clarity",
-    "item_blood_grenade",
-    "item_ward_sentry",
-    "item_sobi_mask"
+    "item_gauntlets",
+    "item_magic_stick",
+    "item_clarity"
    ]
   },
   "elder_titan": {
@@ -1516,7 +1515,7 @@
     "item_ogre_axe",
     "item_broadsword",
     "item_bottle",
-    "item_blade_of_alacrity"
+    "item_quarterstaff"
    ],
    "late": [
     "item_force_staff",
@@ -1525,9 +1524,9 @@
     "item_demon_edge",
     "item_lesser_crit",
     "item_cyclone",
-    "item_glimmer_cape",
     "item_boots_of_bearing",
     "item_lotus_orb",
+    "item_glimmer_cape",
     "item_vladmir"
    ],
    "mid": [
@@ -1548,8 +1547,8 @@
     "item_blood_grenade",
     "item_ward_dispenser",
     "item_ward_sentry",
-    "item_smoke_of_deceit",
     "item_wind_lace",
+    "item_smoke_of_deceit",
     "item_faerie_fire",
     "item_boots",
     "item_gauntlets"
@@ -1559,30 +1558,30 @@
    "early": [
     "item_boots",
     "item_bottle",
-    "item_urn_of_shadows",
     "item_chainmail",
     "item_phase_boots",
+    "item_urn_of_shadows",
     "item_diadem",
+    "item_void_stone",
     "item_ring_of_health",
     "item_spirit_vessel",
-    "item_void_stone",
     "item_power_treads"
    ],
    "late": [
     "item_ultimate_scepter",
-    "item_black_king_bar",
     "item_ultimate_orb",
-    "item_shivas_guard",
-    "item_sange",
+    "item_black_king_bar",
     "item_kaya",
+    "item_sange",
+    "item_shivas_guard",
     "item_kaya_and_sange",
     "item_refresher",
-    "item_skadi",
+    "item_ultimate_scepter_2",
     "item_sphere"
    ],
    "mid": [
-    "item_spirit_vessel",
     "item_ogre_axe",
+    "item_spirit_vessel",
     "item_diadem",
     "item_mithril_hammer",
     "item_aghanims_shard",
@@ -1590,7 +1589,7 @@
     "item_black_king_bar",
     "item_kaya",
     "item_phase_boots",
-    "item_point_booster"
+    "item_pers"
    ],
    "start": [
     "item_branches",
@@ -1600,57 +1599,59 @@
     "item_quelling_blade",
     "item_ward_sentry",
     "item_magic_stick",
-    "item_ring_of_protection",
-    "item_blood_grenade"
+    "item_ward_dispenser",
+    "item_blood_grenade",
+    "item_slippers"
    ]
   },
   "enchantress": {
    "early": [
     "item_boots",
-    "item_urn_of_shadows",
+    "item_bloodslinger",
+    "item_bracer",
     "item_point_booster",
-    "item_power_treads",
     "item_ogre_axe",
     "item_staff_of_wizardry",
-    "item_bracer",
+    "item_power_treads",
     "item_null_talisman",
-    "item_tranquil_boots"
+    "item_ancient_janggo",
+    "item_wraith_band"
    ],
    "late": [
-    "item_hurricane_pike",
+    "item_dragon_lance",
     "item_force_staff",
+    "item_hurricane_pike",
     "item_ultimate_scepter",
-    "item_blink",
     "item_hyperstone",
     "item_black_king_bar",
-    "item_pipe",
+    "item_blink",
     "item_assault",
-    "item_crimson_guard",
+    "item_consecrated_wraps",
     "item_glimmer_cape"
    ],
    "mid": [
     "item_staff_of_wizardry",
-    "item_ancient_janggo",
-    "item_blade_of_alacrity",
     "item_ogre_axe",
+    "item_point_booster",
+    "item_blade_of_alacrity",
+    "item_ancient_janggo",
     "item_power_treads",
     "item_force_staff",
-    "item_point_booster",
     "item_ultimate_scepter",
-    "item_essence_distiller",
-    "item_pavise"
+    "item_pavise",
+    "item_solar_crest"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_faerie_fire",
-    "item_ward_dispenser",
     "item_blood_grenade",
+    "item_ward_dispenser",
+    "item_faerie_fire",
     "item_smoke_of_deceit",
     "item_ward_sentry",
     "item_circlet",
     "item_magic_stick",
-    "item_quelling_blade"
+    "item_mantle"
    ]
   },
   "enigma": {
@@ -1658,25 +1659,25 @@
     "item_boots",
     "item_ancient_janggo",
     "item_tranquil_boots",
-    "item_null_talisman",
     "item_helm_of_iron_will",
+    "item_null_talisman",
+    "item_helm_of_the_dominator",
     "item_urn_of_shadows",
     "item_soul_ring",
-    "item_helm_of_the_dominator",
     "item_bracer",
-    "item_staff_of_wizardry"
+    "item_diadem"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_black_king_bar",
     "item_shivas_guard",
-    "item_octarine_core",
     "item_soul_booster",
-    "item_refresher",
+    "item_octarine_core",
     "item_travel_boots",
+    "item_refresher",
+    "item_boots_of_bearing",
     "item_ultimate_scepter_2",
-    "item_invis_sword",
-    "item_ultimate_orb"
+    "item_invis_sword"
    ],
    "mid": [
     "item_blink",
@@ -1684,23 +1685,23 @@
     "item_ogre_axe",
     "item_mithril_hammer",
     "item_black_king_bar",
+    "item_spirit_vessel",
+    "item_tiara_of_selemene",
     "item_point_booster",
-    "item_ring_of_tarrasque",
-    "item_boots_of_bearing",
-    "item_vitality_booster",
-    "item_spirit_vessel"
+    "item_diadem",
+    "item_vitality_booster"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_ring_of_regen",
     "item_faerie_fire",
-    "item_magic_stick",
     "item_circlet",
-    "item_magic_wand",
+    "item_magic_stick",
     "item_wind_lace",
-    "item_ward_observer",
-    "item_blight_stone"
+    "item_quelling_blade",
+    "item_magic_wand",
+    "item_gauntlets"
    ]
   },
   "faceless_void": {
@@ -1710,23 +1711,23 @@
     "item_ring_of_health",
     "item_broadsword",
     "item_wraith_band",
-    "item_lifesteal",
     "item_void_stone",
     "item_pers",
-    "item_mask_of_madness",
-    "item_javelin"
+    "item_lifesteal",
+    "item_javelin",
+    "item_mask_of_madness"
    ],
    "late": [
     "item_ultimate_orb",
     "item_ultimate_scepter",
     "item_black_king_bar",
-    "item_eagle",
     "item_skadi",
-    "item_demon_edge",
+    "item_eagle",
     "item_butterfly",
+    "item_demon_edge",
     "item_manta",
     "item_hyperstone",
-    "item_monkey_king_bar"
+    "item_sphere"
    ],
    "mid": [
     "item_broadsword",
@@ -1734,8 +1735,8 @@
     "item_bfury",
     "item_yasha",
     "item_diadem",
-    "item_ogre_axe",
     "item_pers",
+    "item_ogre_axe",
     "item_mithril_hammer",
     "item_manta",
     "item_point_booster"
@@ -1750,7 +1751,7 @@
     "item_slippers",
     "item_magic_wand",
     "item_ward_sentry",
-    "item_ward_observer"
+    "item_flask"
    ]
   },
   "furion": {
@@ -1758,134 +1759,134 @@
     "item_boots",
     "item_power_treads",
     "item_javelin",
-    "item_mithril_hammer",
     "item_urn_of_shadows",
+    "item_mithril_hammer",
     "item_diadem",
+    "item_null_talisman",
     "item_wraith_band",
-    "item_maelstrom",
-    "item_blitz_knuckles",
-    "item_null_talisman"
+    "item_spirit_vessel",
+    "item_ancient_janggo"
    ],
    "late": [
     "item_demon_edge",
     "item_hyperstone",
     "item_reaver",
     "item_greater_crit",
-    "item_eagle",
     "item_satanic",
-    "item_butterfly",
     "item_lesser_crit",
-    "item_hydras_breath",
-    "item_specialists_array"
+    "item_eagle",
+    "item_black_king_bar",
+    "item_butterfly",
+    "item_hydras_breath"
    ],
    "mid": [
     "item_mithril_hammer",
     "item_blade_of_alacrity",
-    "item_dragon_lance",
     "item_hyperstone",
-    "item_mjollnir",
     "item_maelstrom",
+    "item_mjollnir",
+    "item_dragon_lance",
     "item_ogre_axe",
     "item_black_king_bar",
     "item_staff_of_wizardry",
-    "item_force_staff"
+    "item_claymore"
    ],
    "start": [
     "item_branches",
     "item_circlet",
     "item_faerie_fire",
     "item_tango",
-    "item_magic_wand",
     "item_ward_observer",
     "item_magic_stick",
-    "item_ward_dispenser",
+    "item_magic_wand",
     "item_blood_grenade",
-    "item_ward_sentry"
+    "item_mantle",
+    "item_ward_dispenser"
    ]
   },
   "grimstroke": {
    "early": [
     "item_boots",
     "item_arcane_boots",
-    "item_null_talisman",
-    "item_urn_of_shadows",
+    "item_bloodslinger",
     "item_blink",
     "item_bottle",
-    "item_bracer"
+    "item_null_talisman",
+    "item_urn_of_shadows"
    ],
    "late": [
     "item_blink",
     "item_ultimate_scepter",
+    "item_aeon_disk",
     "item_mystic_staff",
     "item_sheepstick",
-    "item_aeon_disk",
     "item_glimmer_cape",
     "item_aether_lens",
     "item_travel_boots",
-    "item_force_staff",
-    "item_invis_sword"
+    "item_soul_booster",
+    "item_travel_boots_2"
    ],
    "mid": [
     "item_arcane_boots",
-    "item_staff_of_wizardry",
     "item_blink",
-    "item_point_booster",
-    "item_glimmer_cape",
-    "item_ogre_axe",
+    "item_staff_of_wizardry",
     "item_aghanims_shard",
-    "item_force_staff",
+    "item_ogre_axe",
+    "item_point_booster",
+    "item_ghost",
     "item_blade_of_alacrity",
-    "item_ghost"
+    "item_force_staff",
+    "item_ultimate_scepter"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
+    "item_ward_dispenser",
     "item_faerie_fire",
     "item_ward_sentry",
-    "item_ward_dispenser",
-    "item_magic_stick",
     "item_smoke_of_deceit",
-    "item_circlet",
-    "item_enchanted_mango"
+    "item_magic_stick",
+    "item_enchanted_mango",
+    "item_circlet"
    ]
   },
   "gyrocopter": {
    "early": [
     "item_boots",
-    "item_falcon_blade",
     "item_power_treads",
+    "item_falcon_blade",
     "item_blade_of_alacrity",
     "item_wraith_band",
     "item_urn_of_shadows",
+    "item_bracer",
+    "item_chainmail",
     "item_claymore",
-    "item_lesser_crit",
-    "item_dragon_lance",
-    "item_bottle"
+    "item_phase_boots"
    ],
    "late": [
     "item_demon_edge",
     "item_greater_crit",
     "item_reaver",
+    "item_blink",
+    "item_lesser_crit",
     "item_satanic",
     "item_black_king_bar",
-    "item_blink",
-    "item_eagle",
-    "item_lesser_crit",
     "item_force_staff",
-    "item_butterfly"
+    "item_eagle",
+    "item_consecrated_wraps"
    ],
    "mid": [
     "item_blade_of_alacrity",
+    "item_aghanims_shard",
     "item_ogre_axe",
     "item_staff_of_wizardry",
-    "item_aghanims_shard",
-    "item_dragon_lance",
     "item_diadem",
     "item_yasha",
     "item_manta",
-    "item_claymore",
-    "item_lesser_crit"
+    "item_dragon_lance",
+    "item_essence_distiller",
+    "item_mithril_hammer"
    ],
    "start": [
     "item_branches",
@@ -1896,41 +1897,41 @@
     "item_blood_grenade",
     "item_quelling_blade",
     "item_ward_sentry",
-    "item_slippers",
-    "item_magic_stick"
+    "item_magic_stick",
+    "item_slippers"
    ]
   },
   "hoodwink": {
    "early": [
     "item_boots",
     "item_urn_of_shadows",
-    "item_arcane_boots",
     "item_wraith_band",
-    "item_tranquil_boots"
+    "item_chainmail",
+    "item_arcane_boots"
    ],
    "late": [
     "item_blink",
-    "item_mystic_staff",
     "item_force_staff",
+    "item_mystic_staff",
+    "item_consecrated_wraps",
     "item_sheepstick",
     "item_glimmer_cape",
     "item_cyclone",
-    "item_lotus_orb",
     "item_aeon_disk",
-    "item_wind_waker",
-    "item_consecrated_wraps"
+    "item_vladmir",
+    "item_travel_boots"
    ],
    "mid": [
     "item_essence_distiller",
     "item_arcane_boots",
-    "item_staff_of_wizardry",
     "item_aghanims_shard",
     "item_blink",
-    "item_force_staff",
-    "item_pavise",
-    "item_solar_crest",
+    "item_staff_of_wizardry",
     "item_vitality_booster",
-    "item_glimmer_cape"
+    "item_force_staff",
+    "item_glimmer_cape",
+    "item_consecrated_wraps",
+    "item_ogre_axe"
    ],
    "start": [
     "item_branches",
@@ -1940,9 +1941,9 @@
     "item_faerie_fire",
     "item_circlet",
     "item_ward_sentry",
-    "item_smoke_of_deceit",
     "item_magic_stick",
-    "item_enchanted_mango"
+    "item_smoke_of_deceit",
+    "item_ward_observer"
    ]
   },
   "huskar": {
@@ -1954,8 +1955,8 @@
     "item_chainmail",
     "item_bracer",
     "item_phase_boots",
+    "item_wraith_band",
     "item_ogre_axe",
-    "item_staff_of_wizardry",
     "item_blink"
    ],
    "late": [
@@ -1963,24 +1964,24 @@
     "item_reaver",
     "item_satanic",
     "item_black_king_bar",
-    "item_blink",
-    "item_yasha",
-    "item_travel_boots",
-    "item_force_staff",
     "item_heart",
-    "item_sange_and_yasha"
+    "item_force_staff",
+    "item_travel_boots",
+    "item_hurricane_pike",
+    "item_blink",
+    "item_yasha"
    ],
    "mid": [
     "item_ogre_axe",
-    "item_mithril_hammer",
     "item_blade_of_alacrity",
+    "item_mithril_hammer",
     "item_black_king_bar",
-    "item_blink",
     "item_dragon_lance",
     "item_armlet",
     "item_staff_of_wizardry",
+    "item_blink",
     "item_force_staff",
-    "item_aghanims_shard"
+    "item_hurricane_pike"
    ],
    "start": [
     "item_gauntlets",
@@ -1990,9 +1991,9 @@
     "item_magic_stick",
     "item_tango",
     "item_ward_dispenser",
+    "item_circlet",
     "item_quelling_blade",
-    "item_blood_grenade",
-    "item_boots"
+    "item_blood_grenade"
    ]
   },
   "invoker": {
@@ -2002,35 +2003,35 @@
     "item_boots",
     "item_kaya",
     "item_meteor_hammer",
+    "item_bloodslinger",
     "item_urn_of_shadows",
-    "item_diadem",
-    "item_vitality_booster",
-    "item_rod_of_atos",
-    "item_wraith_band"
+    "item_wraith_band",
+    "item_blitz_knuckles",
+    "item_claymore"
    ],
    "late": [
     "item_octarine_core",
-    "item_shivas_guard",
     "item_soul_booster",
+    "item_shivas_guard",
     "item_mystic_staff",
     "item_sheepstick",
-    "item_ultimate_scepter",
     "item_black_king_bar",
-    "item_blink",
-    "item_ultimate_scepter_2",
-    "item_refresher"
+    "item_ultimate_scepter",
+    "item_ultimate_orb",
+    "item_refresher",
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_travel_boots",
     "item_ogre_axe",
+    "item_meteor_hammer",
     "item_mithril_hammer",
     "item_black_king_bar",
-    "item_meteor_hammer",
     "item_kaya",
-    "item_vitality_booster",
     "item_point_booster",
-    "item_staff_of_wizardry",
-    "item_soul_booster"
+    "item_tiara_of_selemene",
+    "item_vitality_booster",
+    "item_staff_of_wizardry"
    ],
    "start": [
     "item_branches",
@@ -2040,9 +2041,9 @@
     "item_tango",
     "item_mantle",
     "item_magic_stick",
-    "item_sobi_mask",
+    "item_ward_sentry",
     "item_magic_wand",
-    "item_ward_sentry"
+    "item_quelling_blade"
    ]
   },
   "jakiro": {
@@ -2050,6 +2051,9 @@
     "item_boots",
     "item_arcane_boots",
     "item_null_talisman",
+    "item_bloodslinger",
+    "item_javelin",
+    "item_power_treads",
     "item_urn_of_shadows",
     "item_tranquil_boots"
    ],
@@ -2057,34 +2061,34 @@
     "item_ultimate_scepter",
     "item_force_staff",
     "item_aether_lens",
+    "item_cyclone",
     "item_blink",
     "item_glimmer_cape",
-    "item_cyclone",
-    "item_travel_boots",
     "item_vladmir",
-    "item_guardian_greaves",
-    "item_aeon_disk"
+    "item_aeon_disk",
+    "item_travel_boots",
+    "item_guardian_greaves"
    ],
    "mid": [
-    "item_arcane_boots",
     "item_staff_of_wizardry",
+    "item_arcane_boots",
     "item_force_staff",
     "item_cyclone",
     "item_glimmer_cape",
+    "item_aghanims_shard",
     "item_pavise",
+    "item_vitality_booster",
     "item_solar_crest",
-    "item_ancient_janggo",
-    "item_ghost",
-    "item_point_booster"
+    "item_mekansm"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
     "item_faerie_fire",
-    "item_ward_dispenser",
     "item_ward_sentry",
     "item_smoke_of_deceit",
+    "item_ward_dispenser",
     "item_magic_stick",
     "item_enchanted_mango",
     "item_circlet"
@@ -2098,21 +2102,21 @@
     "item_void_stone",
     "item_broadsword",
     "item_pers",
-    "item_wraith_band",
     "item_chainmail",
     "item_phase_boots",
+    "item_wraith_band",
     "item_javelin"
    ],
    "late": [
     "item_eagle",
-    "item_blink",
     "item_ultimate_orb",
-    "item_butterfly",
+    "item_blink",
     "item_ultimate_scepter",
-    "item_demon_edge",
+    "item_butterfly",
     "item_swift_blink",
-    "item_monkey_king_bar",
+    "item_demon_edge",
     "item_skadi",
+    "item_monkey_king_bar",
     "item_basher"
    ],
    "mid": [
@@ -2129,14 +2133,14 @@
    ],
    "start": [
     "item_branches",
-    "item_quelling_blade",
     "item_tango",
+    "item_quelling_blade",
     "item_magic_stick",
     "item_faerie_fire",
     "item_circlet",
     "item_magic_wand",
     "item_slippers",
-    "item_enchanted_mango",
+    "item_ward_observer",
     "item_gauntlets"
    ]
   },
@@ -2149,41 +2153,42 @@
     "item_tranquil_boots",
     "item_blitz_knuckles",
     "item_oblivion_staff",
+    "item_travel_boots",
     "item_point_booster",
     "item_bracer"
    ],
    "late": [
     "item_mystic_staff",
     "item_sheepstick",
-    "item_ultimate_scepter",
-    "item_soul_booster",
     "item_octarine_core",
-    "item_force_staff",
+    "item_soul_booster",
+    "item_ultimate_scepter",
     "item_black_king_bar",
-    "item_travel_boots",
+    "item_force_staff",
+    "item_ultimate_orb",
     "item_cyclone",
     "item_travel_boots_2"
    ],
    "mid": [
-    "item_staff_of_wizardry",
-    "item_force_staff",
     "item_travel_boots",
-    "item_holy_locket",
     "item_point_booster",
+    "item_staff_of_wizardry",
     "item_vitality_booster",
-    "item_tiara_of_selemene",
     "item_soul_booster",
+    "item_force_staff",
+    "item_tiara_of_selemene",
     "item_octarine_core",
-    "item_claymore"
+    "item_spirit_vessel",
+    "item_holy_locket"
    ],
    "start": [
     "item_branches",
-    "item_tango",
     "item_circlet",
+    "item_tango",
     "item_faerie_fire",
-    "item_ward_dispenser",
-    "item_blood_grenade",
     "item_ward_observer",
+    "item_blood_grenade",
+    "item_ward_dispenser",
     "item_ward_sentry",
     "item_magic_stick",
     "item_boots"
@@ -2193,49 +2198,50 @@
    "early": [
     "item_boots",
     "item_power_treads",
+    "item_falcon_blade",
+    "item_wraith_band",
     "item_ring_of_health",
+    "item_orb_of_corrosion",
     "item_void_stone",
     "item_pers",
-    "item_cloak",
-    "item_wraith_band",
-    "item_mage_slayer",
-    "item_bracer"
+    "item_mithril_hammer",
+    "item_lifesteal"
    ],
    "late": [
-    "item_ultimate_scepter",
     "item_demon_edge",
+    "item_ultimate_orb",
     "item_lesser_crit",
     "item_greater_crit",
+    "item_ultimate_scepter",
     "item_blink",
-    "item_black_king_bar",
     "item_eagle",
-    "item_ultimate_orb",
-    "item_ultimate_scepter_2",
-    "item_swift_blink"
+    "item_black_king_bar",
+    "item_swift_blink",
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_mithril_hammer",
-    "item_mage_slayer",
     "item_ogre_axe",
     "item_desolator",
     "item_blade_of_alacrity",
-    "item_pers",
     "item_point_booster",
-    "item_black_king_bar",
     "item_staff_of_wizardry",
-    "item_ultimate_scepter"
+    "item_black_king_bar",
+    "item_ultimate_scepter",
+    "item_yasha",
+    "item_diadem"
    ],
    "start": [
     "item_branches",
     "item_circlet",
     "item_faerie_fire",
     "item_tango",
-    "item_quelling_blade",
     "item_magic_stick",
-    "item_magic_wand",
     "item_slippers",
+    "item_quelling_blade",
+    "item_magic_wand",
     "item_ward_observer",
-    "item_ward_sentry"
+    "item_sobi_mask"
    ]
   },
   "kunkka": {
@@ -2245,8 +2251,8 @@
     "item_chainmail",
     "item_phase_boots",
     "item_ogre_axe",
-    "item_broadsword",
     "item_bottle",
+    "item_broadsword",
     "item_urn_of_shadows",
     "item_claymore",
     "item_ring_of_health"
@@ -2255,23 +2261,23 @@
     "item_demon_edge",
     "item_shivas_guard",
     "item_black_king_bar",
+    "item_reaver",
     "item_ultimate_scepter",
     "item_greater_crit",
-    "item_mystic_staff",
     "item_lesser_crit",
-    "item_sheepstick",
-    "item_reaver",
-    "item_silver_edge"
+    "item_mystic_staff",
+    "item_heart",
+    "item_sheepstick"
    ],
    "mid": [
     "item_ogre_axe",
     "item_mithril_hammer",
     "item_blade_of_alacrity",
-    "item_point_booster",
     "item_staff_of_wizardry",
+    "item_point_booster",
     "item_black_king_bar",
-    "item_claymore",
     "item_ultimate_scepter",
+    "item_claymore",
     "item_aghanims_shard",
     "item_blitz_knuckles"
    ],
@@ -2296,46 +2302,46 @@
     "item_soul_ring",
     "item_bracer",
     "item_staff_of_wizardry",
-    "item_bottle",
+    "item_wraith_band",
     "item_urn_of_shadows",
-    "item_diadem",
+    "item_void_stone",
     "item_ring_of_health"
    ],
    "late": [
-    "item_ultimate_scepter",
     "item_black_king_bar",
+    "item_ultimate_scepter",
     "item_ultimate_orb",
     "item_sphere",
     "item_soul_booster",
-    "item_shivas_guard",
     "item_crellas_crozier",
-    "item_kaya_and_sange",
-    "item_sange",
-    "item_octarine_core"
+    "item_lotus_orb",
+    "item_mystic_staff",
+    "item_kaya",
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_ogre_axe",
     "item_staff_of_wizardry",
     "item_kaya",
     "item_aghanims_shard",
+    "item_pers",
     "item_sange",
     "item_kaya_and_sange",
-    "item_pers",
     "item_platemail",
-    "item_point_booster",
+    "item_meteor_hammer",
     "item_lotus_orb"
    ],
    "start": [
-    "item_branches",
     "item_gauntlets",
+    "item_branches",
     "item_tango",
     "item_magic_stick",
     "item_faerie_fire",
     "item_circlet",
+    "item_sobi_mask",
     "item_quelling_blade",
-    "item_blood_grenade",
-    "item_ward_observer",
-    "item_ward_dispenser"
+    "item_enchanted_mango",
+    "item_blood_grenade"
    ]
   },
   "legion_commander": {
@@ -2356,8 +2362,8 @@
     "item_invis_sword",
     "item_demon_edge",
     "item_hyperstone",
-    "item_assault",
     "item_ultimate_scepter",
+    "item_assault",
     "item_relic",
     "item_nullifier",
     "item_silver_edge",
@@ -2397,33 +2403,33 @@
     "item_null_talisman",
     "item_kaya",
     "item_blink",
-    "item_power_treads",
     "item_travel_boots",
-    "item_bracer"
+    "item_power_treads",
+    "item_ogre_axe"
    ],
    "late": [
     "item_soul_booster",
-    "item_shivas_guard",
     "item_black_king_bar",
+    "item_shivas_guard",
     "item_bloodstone",
     "item_mystic_staff",
     "item_sange",
     "item_kaya_and_sange",
-    "item_yasha",
+    "item_sheepstick",
     "item_reaver",
-    "item_yasha_and_kaya"
+    "item_yasha"
    ],
    "mid": [
-    "item_kaya",
     "item_staff_of_wizardry",
     "item_ogre_axe",
+    "item_kaya",
     "item_blink",
     "item_sange",
     "item_kaya_and_sange",
-    "item_veil_of_discord",
-    "item_vitality_booster",
     "item_mithril_hammer",
-    "item_point_booster"
+    "item_veil_of_discord",
+    "item_black_king_bar",
+    "item_vitality_booster"
    ],
    "start": [
     "item_branches",
@@ -2432,8 +2438,8 @@
     "item_ward_observer",
     "item_circlet",
     "item_ward_sentry",
-    "item_ward_dispenser",
     "item_blood_grenade",
+    "item_ward_dispenser",
     "item_mantle",
     "item_magic_stick"
    ]
@@ -2442,44 +2448,46 @@
    "early": [
     "item_boots",
     "item_tranquil_boots",
+    "item_urn_of_shadows",
     "item_shadow_amulet",
+    "item_bloodslinger",
     "item_arcane_boots"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_blink",
-    "item_aeon_disk",
     "item_glimmer_cape",
+    "item_aeon_disk",
     "item_force_staff",
     "item_solar_crest",
-    "item_black_king_bar",
-    "item_invis_sword",
-    "item_travel_boots",
-    "item_cyclone"
+    "item_mystic_staff",
+    "item_sheepstick",
+    "item_refresher",
+    "item_black_king_bar"
    ],
    "mid": [
     "item_aghanims_shard",
     "item_blink",
     "item_glimmer_cape",
     "item_staff_of_wizardry",
-    "item_force_staff",
-    "item_pavise",
     "item_ghost",
     "item_point_booster",
+    "item_force_staff",
+    "item_pavise",
     "item_solar_crest",
-    "item_arcane_boots"
+    "item_essence_distiller"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
+    "item_enchanted_mango",
+    "item_ward_sentry",
+    "item_smoke_of_deceit",
     "item_ward_dispenser",
     "item_faerie_fire",
-    "item_enchanted_mango",
-    "item_smoke_of_deceit",
-    "item_ward_sentry",
     "item_magic_stick",
-    "item_wind_lace"
+    "item_circlet"
    ]
   },
   "life_stealer": {
@@ -2489,31 +2497,32 @@
     "item_phase_boots",
     "item_talisman_of_evasion",
     "item_relic",
-    "item_bracer"
+    "item_bracer",
+    "item_wraith_band"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_basher",
-    "item_hyperstone",
     "item_sange",
-    "item_abyssal_blade",
-    "item_manta",
-    "item_assault",
-    "item_ultimate_scepter_2",
+    "item_hyperstone",
     "item_demon_edge",
-    "item_ultimate_orb"
+    "item_abyssal_blade",
+    "item_ultimate_scepter_2",
+    "item_ultimate_orb",
+    "item_manta",
+    "item_sange_and_yasha"
    ],
    "mid": [
-    "item_relic",
     "item_talisman_of_evasion",
+    "item_relic",
     "item_radiance",
     "item_blade_of_alacrity",
     "item_yasha",
     "item_armlet",
-    "item_diadem",
     "item_ogre_axe",
-    "item_manta",
-    "item_sange"
+    "item_diadem",
+    "item_sange",
+    "item_manta"
    ],
    "start": [
     "item_gauntlets",
@@ -2522,8 +2531,8 @@
     "item_faerie_fire",
     "item_magic_stick",
     "item_tango",
-    "item_circlet",
     "item_ward_observer",
+    "item_circlet",
     "item_ward_sentry",
     "item_ward_dispenser"
    ]
@@ -2537,21 +2546,21 @@
     "item_staff_of_wizardry",
     "item_falcon_blade",
     "item_javelin",
-    "item_power_treads",
     "item_mithril_hammer",
+    "item_power_treads",
     "item_maelstrom"
    ],
    "late": [
     "item_black_king_bar",
     "item_demon_edge",
     "item_yasha",
-    "item_yasha_and_kaya",
     "item_blink",
-    "item_lesser_crit",
-    "item_travel_boots_2",
+    "item_yasha_and_kaya",
     "item_mystic_staff",
-    "item_dagon",
-    "item_reaver"
+    "item_travel_boots_2",
+    "item_lesser_crit",
+    "item_shivas_guard",
+    "item_dragon_lance"
    ],
    "mid": [
     "item_staff_of_wizardry",
@@ -2567,15 +2576,15 @@
    ],
    "start": [
     "item_branches",
-    "item_faerie_fire",
     "item_tango",
+    "item_faerie_fire",
     "item_ward_observer",
     "item_circlet",
-    "item_magic_stick",
+    "item_ward_sentry",
     "item_quelling_blade",
     "item_mantle",
-    "item_magic_wand",
-    "item_ward_sentry"
+    "item_magic_stick",
+    "item_magic_wand"
    ]
   },
   "lion": {
@@ -2585,16 +2594,15 @@
     "item_power_treads",
     "item_bracer",
     "item_null_talisman",
-    "item_chainmail",
-    "item_hand_of_midas"
+    "item_wraith_band"
    ],
    "late": [
     "item_force_staff",
     "item_glimmer_cape",
-    "item_blink",
-    "item_aether_lens",
-    "item_aeon_disk",
     "item_invis_sword",
+    "item_aeon_disk",
+    "item_aether_lens",
+    "item_blink",
     "item_cyclone",
     "item_ultimate_scepter",
     "item_black_king_bar",
@@ -2603,14 +2611,14 @@
    "mid": [
     "item_blink",
     "item_staff_of_wizardry",
-    "item_ghost",
-    "item_force_staff",
-    "item_blitz_knuckles",
-    "item_claymore",
     "item_ogre_axe",
+    "item_ghost",
+    "item_glimmer_cape",
     "item_power_treads",
-    "item_invis_sword",
-    "item_broadsword"
+    "item_blitz_knuckles",
+    "item_broadsword",
+    "item_cyclone",
+    "item_aether_lens"
    ],
    "start": [
     "item_branches",
@@ -2619,8 +2627,8 @@
     "item_ward_dispenser",
     "item_faerie_fire",
     "item_ward_sentry",
-    "item_magic_stick",
     "item_circlet",
+    "item_magic_stick",
     "item_smoke_of_deceit",
     "item_wind_lace"
    ]
@@ -2631,188 +2639,196 @@
     "item_power_treads",
     "item_javelin",
     "item_mithril_hammer",
-    "item_maelstrom",
     "item_orb_of_corrosion",
+    "item_maelstrom",
+    "item_wraith_band",
     "item_chainmail",
     "item_phase_boots"
    ],
    "late": [
-    "item_demon_edge",
     "item_black_king_bar",
+    "item_demon_edge",
     "item_eagle",
     "item_silver_edge",
-    "item_butterfly",
     "item_invis_sword",
     "item_blink",
-    "item_ultimate_scepter_2",
+    "item_butterfly",
+    "item_ultimate_orb",
     "item_swift_blink",
-    "item_monkey_king_bar"
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_ogre_axe",
     "item_blade_of_alacrity",
-    "item_staff_of_wizardry",
     "item_hyperstone",
     "item_mjollnir",
+    "item_staff_of_wizardry",
+    "item_maelstrom",
     "item_point_booster",
     "item_ultimate_scepter",
-    "item_maelstrom",
-    "item_blitz_knuckles",
-    "item_mithril_hammer"
+    "item_mithril_hammer",
+    "item_blitz_knuckles"
    ],
    "start": [
     "item_branches",
     "item_faerie_fire",
     "item_blight_stone",
-    "item_tango",
     "item_quelling_blade",
+    "item_slippers",
+    "item_tango",
+    "item_circlet",
     "item_orb_of_frost",
     "item_magic_stick",
-    "item_circlet",
-    "item_ward_dispenser"
+    "item_magic_wand"
    ]
   },
   "luna": {
    "early": [
     "item_boots",
-    "item_power_treads",
     "item_lifesteal",
-    "item_broadsword",
+    "item_power_treads",
     "item_mask_of_madness",
-    "item_blade_of_alacrity",
+    "item_broadsword",
     "item_wraith_band",
-    "item_dragon_lance",
-    "item_bracer",
-    "item_yasha"
+    "item_quarterstaff",
+    "item_blade_of_alacrity",
+    "item_bracer"
    ],
    "late": [
     "item_eagle",
-    "item_black_king_bar",
+    "item_swift_blink",
     "item_reaver",
     "item_butterfly",
     "item_satanic",
-    "item_blink",
+    "item_black_king_bar",
+    "item_ultimate_orb",
     "item_demon_edge",
-    "item_swift_blink",
-    "item_lesser_crit",
-    "item_greater_crit"
+    "item_blink",
+    "item_lesser_crit"
    ],
    "mid": [
     "item_blade_of_alacrity",
-    "item_diadem",
     "item_yasha",
+    "item_diadem",
     "item_manta",
-    "item_ogre_axe",
     "item_mithril_hammer",
+    "item_ogre_axe",
     "item_mask_of_madness",
     "item_black_king_bar",
-    "item_dragon_lance",
-    "item_claymore"
+    "item_blink",
+    "item_broadsword"
    ],
    "start": [
     "item_branches",
-    "item_faerie_fire",
     "item_circlet",
+    "item_faerie_fire",
     "item_tango",
     "item_magic_stick",
-    "item_magic_wand",
     "item_quelling_blade",
+    "item_magic_wand",
     "item_slippers",
-    "item_ward_observer",
-    "item_flask"
+    "item_ward_sentry",
+    "item_ward_observer"
    ]
   },
   "lycan": {
    "early": [
     "item_helm_of_iron_will",
     "item_helm_of_the_dominator",
-    "item_boots"
+    "item_wraith_band",
+    "item_boots",
+    "item_power_treads",
+    "item_quarterstaff",
+    "item_ogre_axe",
+    "item_lifesteal",
+    "item_void_stone",
+    "item_chainmail"
    ],
    "late": [
     "item_black_king_bar",
-    "item_relic",
-    "item_nullifier",
-    "item_blink",
     "item_ultimate_scepter",
+    "item_relic",
+    "item_blink",
     "item_assault",
-    "item_mystic_staff",
-    "item_sheepstick",
+    "item_nullifier",
     "item_hyperstone",
-    "item_reaver"
+    "item_basher",
+    "item_mystic_staff",
+    "item_sheepstick"
    ],
    "mid": [
+    "item_aghanims_shard",
     "item_ultimate_orb",
     "item_helm_of_the_overlord",
-    "item_aghanims_shard",
     "item_hyperstone",
     "item_platemail",
-    "item_assault",
     "item_ogre_axe",
-    "item_helm_of_the_dominator",
-    "item_mithril_hammer",
-    "item_relic"
+    "item_assault",
+    "item_broadsword",
+    "item_echo_sabre",
+    "item_blade_of_alacrity"
    ],
    "start": [
     "item_branches",
     "item_sobi_mask",
     "item_tango",
     "item_quelling_blade",
+    "item_circlet",
     "item_faerie_fire",
     "item_magic_stick",
     "item_gauntlets",
-    "item_magic_wand",
-    "item_blight_stone",
-    "item_ward_observer"
+    "item_ward_observer",
+    "item_slippers"
    ]
   },
   "magnataur": {
    "early": [
+    "item_wraith_band",
     "item_boots",
     "item_power_treads",
-    "item_bracer",
-    "item_wraith_band",
-    "item_broadsword",
-    "item_bottle",
     "item_lifesteal",
-    "item_ogre_axe",
+    "item_quarterstaff",
+    "item_bracer",
+    "item_bottle",
     "item_mask_of_madness",
-    "item_blink"
+    "item_chainmail",
+    "item_phase_boots"
    ],
    "late": [
     "item_black_king_bar",
-    "item_harpoon",
     "item_refresher",
-    "item_invis_sword",
-    "item_ultimate_scepter",
     "item_ultimate_orb",
-    "item_demon_edge",
-    "item_eagle",
-    "item_reaver",
-    "item_shivas_guard"
+    "item_ultimate_scepter",
+    "item_sphere",
+    "item_harpoon",
+    "item_invis_sword",
+    "item_dragon_lance",
+    "item_echo_sabre",
+    "item_demon_edge"
    ],
    "mid": [
     "item_ogre_axe",
     "item_blink",
-    "item_broadsword",
-    "item_echo_sabre",
     "item_mithril_hammer",
-    "item_diadem",
-    "item_staff_of_wizardry",
     "item_black_king_bar",
     "item_blade_of_alacrity",
-    "item_harpoon"
+    "item_staff_of_wizardry",
+    "item_point_booster",
+    "item_broadsword",
+    "item_mask_of_madness",
+    "item_echo_sabre"
    ],
    "start": [
     "item_branches",
     "item_circlet",
     "item_tango",
-    "item_gauntlets",
-    "item_quelling_blade",
-    "item_ward_observer",
-    "item_faerie_fire",
     "item_magic_stick",
-    "item_boots",
-    "item_magic_wand"
+    "item_faerie_fire",
+    "item_ward_observer",
+    "item_slippers",
+    "item_quelling_blade",
+    "item_ward_sentry",
+    "item_blood_grenade"
    ]
   },
   "marci": {
@@ -2825,20 +2841,20 @@
     "item_bottle",
     "item_helm_of_the_dominator",
     "item_ogre_axe",
-    "item_wraith_band",
-    "item_power_treads"
+    "item_null_talisman",
+    "item_wraith_band"
    ],
    "late": [
     "item_blink",
-    "item_basher",
     "item_black_king_bar",
+    "item_basher",
     "item_sange",
     "item_abyssal_blade",
     "item_relic",
     "item_nullifier",
     "item_solar_crest",
-    "item_glimmer_cape",
-    "item_vladmir"
+    "item_demon_edge",
+    "item_lesser_crit"
    ],
    "mid": [
     "item_ogre_axe",
@@ -2846,20 +2862,20 @@
     "item_phase_boots",
     "item_black_king_bar",
     "item_pavise",
-    "item_solar_crest",
     "item_staff_of_wizardry",
     "item_point_booster",
     "item_blade_of_alacrity",
+    "item_solar_crest",
     "item_blink"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
-    "item_ward_sentry",
     "item_circlet",
-    "item_ward_dispenser",
+    "item_ward_sentry",
     "item_faerie_fire",
+    "item_ward_dispenser",
     "item_magic_stick",
     "item_ward_observer",
     "item_quelling_blade"
@@ -2867,38 +2883,37 @@
   },
   "mars": {
    "early": [
-    "item_bracer",
     "item_boots",
     "item_chainmail",
-    "item_soul_ring",
+    "item_bracer",
     "item_phase_boots",
-    "item_lifesteal",
+    "item_soul_ring",
+    "item_wraith_band",
     "item_bottle",
-    "item_blink",
-    "item_helm_of_iron_will",
-    "item_arcane_boots"
+    "item_ring_of_health",
+    "item_void_stone"
    ],
    "late": [
     "item_black_king_bar",
     "item_mystic_staff",
     "item_sheepstick",
-    "item_reaver",
     "item_refresher",
-    "item_ultimate_scepter",
     "item_shivas_guard",
-    "item_overwhelming_blink",
-    "item_cyclone",
-    "item_soul_booster"
+    "item_reaver",
+    "item_ultimate_scepter",
+    "item_relic",
+    "item_soul_booster",
+    "item_nullifier"
    ],
    "mid": [
     "item_blink",
-    "item_aghanims_shard",
     "item_mithril_hammer",
     "item_ogre_axe",
+    "item_aghanims_shard",
+    "item_black_king_bar",
     "item_phase_boots",
     "item_staff_of_wizardry",
     "item_cyclone",
-    "item_black_king_bar",
     "item_desolator",
     "item_platemail"
    ],
@@ -2911,8 +2926,8 @@
     "item_magic_stick",
     "item_faerie_fire",
     "item_ward_observer",
-    "item_ring_of_protection",
-    "item_flask"
+    "item_enchanted_mango",
+    "item_blood_grenade"
    ]
   },
   "medusa": {
@@ -2923,8 +2938,8 @@
     "item_blade_of_alacrity",
     "item_yasha",
     "item_falcon_blade",
-    "item_diadem",
     "item_wraith_band",
+    "item_diadem",
     "item_javelin"
    ],
    "late": [
@@ -2937,7 +2952,7 @@
     "item_blink",
     "item_black_king_bar",
     "item_disperser",
-    "item_butterfly"
+    "item_ultimate_scepter"
    ],
    "mid": [
     "item_manta",
@@ -2980,12 +2995,12 @@
    "late": [
     "item_ultimate_orb",
     "item_eagle",
-    "item_skadi",
     "item_blink",
+    "item_skadi",
     "item_ultimate_scepter",
     "item_butterfly",
-    "item_disperser",
     "item_swift_blink",
+    "item_disperser",
     "item_ultimate_scepter_2",
     "item_mystic_staff"
    ],
@@ -3018,22 +3033,25 @@
    "early": [
     "item_boots",
     "item_urn_of_shadows",
+    "item_arcane_boots",
+    "item_bloodslinger",
+    "item_wraith_band",
     "item_tranquil_boots",
     "item_chainmail",
-    "item_arcane_boots",
-    "item_void_stone",
-    "item_null_talisman"
+    "item_power_treads",
+    "item_null_talisman",
+    "item_falcon_blade"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_cyclone",
-    "item_consecrated_wraps",
-    "item_mystic_staff",
     "item_force_staff",
     "item_blink",
-    "item_solar_crest",
-    "item_wind_waker",
+    "item_consecrated_wraps",
     "item_ultimate_orb",
+    "item_solar_crest",
+    "item_guardian_greaves",
+    "item_mystic_staff",
     "item_soul_booster"
    ],
    "mid": [
@@ -3041,24 +3059,24 @@
     "item_essence_distiller",
     "item_arcane_boots",
     "item_cyclone",
-    "item_point_booster",
-    "item_ogre_axe",
-    "item_pavise",
     "item_vitality_booster",
-    "item_solar_crest",
-    "item_blade_of_alacrity"
+    "item_point_booster",
+    "item_pavise",
+    "item_ogre_axe",
+    "item_consecrated_wraps",
+    "item_mekansm"
    ],
    "start": [
     "item_branches",
     "item_tango",
+    "item_ward_dispenser",
     "item_blood_grenade",
     "item_faerie_fire",
-    "item_ward_dispenser",
-    "item_ward_sentry",
     "item_smoke_of_deceit",
+    "item_ward_sentry",
     "item_circlet",
     "item_magic_stick",
-    "item_ward_observer"
+    "item_flask"
    ]
   },
   "monkey_king": {
@@ -3066,49 +3084,49 @@
     "item_boots",
     "item_power_treads",
     "item_wraith_band",
+    "item_orb_of_corrosion",
     "item_blade_of_alacrity",
+    "item_chainmail",
+    "item_phase_boots",
     "item_void_stone",
-    "item_ring_of_health",
     "item_broadsword",
-    "item_pers",
-    "item_ogre_axe",
-    "item_mithril_hammer"
+    "item_ogre_axe"
    ],
    "late": [
     "item_ultimate_orb",
     "item_black_king_bar",
-    "item_demon_edge",
     "item_skadi",
+    "item_witch_blade",
+    "item_mystic_staff",
+    "item_devastator",
+    "item_ultimate_scepter",
     "item_basher",
-    "item_harpoon",
-    "item_relic",
     "item_eagle",
-    "item_nullifier",
-    "item_monkey_king_bar"
+    "item_dragon_lance"
    ],
    "mid": [
-    "item_mithril_hammer",
     "item_ogre_axe",
-    "item_broadsword",
-    "item_desolator",
-    "item_black_king_bar",
+    "item_mithril_hammer",
     "item_blade_of_alacrity",
-    "item_diffusal_blade",
-    "item_echo_sabre",
-    "item_diadem",
-    "item_aghanims_shard"
+    "item_talisman_of_evasion",
+    "item_relic",
+    "item_radiance",
+    "item_staff_of_wizardry",
+    "item_point_booster",
+    "item_ultimate_scepter",
+    "item_black_king_bar"
    ],
    "start": [
     "item_branches",
     "item_circlet",
     "item_tango",
-    "item_faerie_fire",
-    "item_quelling_blade",
     "item_slippers",
-    "item_ward_observer",
+    "item_faerie_fire",
     "item_magic_stick",
-    "item_magic_wand",
-    "item_orb_of_frost"
+    "item_quelling_blade",
+    "item_ward_observer",
+    "item_ward_sentry",
+    "item_blood_grenade"
    ]
   },
   "morphling": {
@@ -3118,23 +3136,23 @@
     "item_lifesteal",
     "item_vladmir",
     "item_wraith_band",
-    "item_blade_of_alacrity",
     "item_falcon_blade",
+    "item_blade_of_alacrity",
+    "item_broadsword",
     "item_ring_of_health",
-    "item_void_stone",
-    "item_pers"
+    "item_void_stone"
    ],
    "late": [
     "item_ultimate_orb",
-    "item_butterfly",
     "item_black_king_bar",
+    "item_butterfly",
     "item_eagle",
-    "item_demon_edge",
     "item_hydras_breath",
     "item_skadi",
+    "item_demon_edge",
+    "item_specialists_array",
     "item_reaver",
-    "item_satanic",
-    "item_specialists_array"
+    "item_satanic"
    ],
    "mid": [
     "item_blade_of_alacrity",
@@ -3145,8 +3163,8 @@
     "item_dragon_lance",
     "item_claymore",
     "item_eagle",
-    "item_talisman_of_evasion",
-    "item_broadsword"
+    "item_ultimate_orb",
+    "item_talisman_of_evasion"
    ],
    "start": [
     "item_branches",
@@ -3158,7 +3176,7 @@
     "item_slippers",
     "item_quelling_blade",
     "item_ward_observer",
-    "item_boots_of_elves"
+    "item_sobi_mask"
    ]
   },
   "muerta": {
@@ -3166,47 +3184,47 @@
     "item_boots",
     "item_power_treads",
     "item_falcon_blade",
-    "item_null_talisman",
     "item_javelin",
+    "item_null_talisman",
     "item_lifesteal",
     "item_broadsword",
     "item_bottle",
     "item_mithril_hammer",
-    "item_wraith_band"
+    "item_chainmail"
    ],
    "late": [
     "item_demon_edge",
     "item_black_king_bar",
     "item_lesser_crit",
     "item_blink",
-    "item_hyperstone",
-    "item_greater_crit",
     "item_hurricane_pike",
+    "item_greater_crit",
+    "item_hyperstone",
     "item_force_staff",
-    "item_eagle",
-    "item_mjollnir"
+    "item_silver_edge",
+    "item_eagle"
    ],
    "mid": [
     "item_mithril_hammer",
-    "item_maelstrom",
     "item_blade_of_alacrity",
+    "item_maelstrom",
     "item_dragon_lance",
     "item_staff_of_wizardry",
     "item_hyperstone",
     "item_mjollnir",
     "item_mask_of_madness",
     "item_broadsword",
-    "item_force_staff"
+    "item_ogre_axe"
    ],
    "start": [
-    "item_branches",
     "item_faerie_fire",
+    "item_branches",
     "item_magic_wand",
     "item_tango",
     "item_circlet",
     "item_magic_stick",
-    "item_quelling_blade",
     "item_blood_grenade",
+    "item_quelling_blade",
     "item_ward_sentry",
     "item_ward_dispenser"
    ]
@@ -3214,12 +3232,10 @@
   "naga_siren": {
    "early": [
     "item_boots",
-    "item_wraith_band",
     "item_power_treads",
+    "item_wraith_band",
     "item_blade_of_alacrity",
     "item_yasha",
-    "item_broadsword",
-    "item_ogre_axe",
     "item_null_talisman",
     "item_diadem"
    ],
@@ -3230,15 +3246,15 @@
     "item_butterfly",
     "item_heart",
     "item_skadi",
-    "item_reaver",
     "item_hyperstone",
-    "item_blink",
+    "item_reaver",
+    "item_black_king_bar",
     "item_mystic_staff"
    ],
    "mid": [
     "item_claymore",
-    "item_diadem",
     "item_manta",
+    "item_diadem",
     "item_blitz_knuckles",
     "item_oblivion_staff",
     "item_yasha",
@@ -3257,55 +3273,53 @@
     "item_faerie_fire",
     "item_magic_wand",
     "item_ward_sentry",
-    "item_ward_observer"
+    "item_boots"
    ]
   },
   "necrolyte": {
    "early": [
     "item_boots",
     "item_travel_boots",
-    "item_bracer",
     "item_null_talisman",
-    "item_talisman_of_evasion",
+    "item_bracer",
     "item_relic",
-    "item_urn_of_shadows",
-    "item_diadem"
+    "item_talisman_of_evasion"
    ],
    "late": [
-    "item_heart",
     "item_reaver",
+    "item_heart",
     "item_black_king_bar",
-    "item_shivas_guard",
     "item_travel_boots_2",
+    "item_shivas_guard",
     "item_ultimate_scepter",
-    "item_ultimate_scepter_2",
+    "item_hyperstone",
     "item_manta",
-    "item_ultimate_orb",
-    "item_cyclone"
+    "item_ultimate_scepter_2",
+    "item_blink"
    ],
    "mid": [
     "item_radiance",
-    "item_relic",
     "item_talisman_of_evasion",
     "item_aghanims_shard",
+    "item_relic",
     "item_travel_boots",
-    "item_ogre_axe",
-    "item_mithril_hammer",
     "item_blade_of_alacrity",
     "item_yasha",
-    "item_vitality_booster"
+    "item_ogre_axe",
+    "item_diadem",
+    "item_manta"
    ],
    "start": [
     "item_branches",
-    "item_circlet",
     "item_faerie_fire",
+    "item_circlet",
     "item_tango",
     "item_magic_stick",
+    "item_magic_wand",
     "item_ward_observer",
     "item_quelling_blade",
-    "item_magic_wand",
     "item_mantle",
-    "item_gauntlets"
+    "item_blood_grenade"
    ]
   },
   "nevermore": {
@@ -3317,8 +3331,8 @@
     "item_broadsword",
     "item_blade_of_alacrity",
     "item_mask_of_madness",
-    "item_wraith_band",
     "item_bottle",
+    "item_wraith_band",
     "item_staff_of_wizardry"
    ],
    "late": [
@@ -3337,13 +3351,13 @@
     "item_blade_of_alacrity",
     "item_dragon_lance",
     "item_yasha",
+    "item_staff_of_wizardry",
     "item_manta",
     "item_diadem",
-    "item_staff_of_wizardry",
     "item_mask_of_madness",
+    "item_mithril_hammer",
     "item_ogre_axe",
-    "item_force_staff",
-    "item_hurricane_pike"
+    "item_force_staff"
    ],
    "start": [
     "item_faerie_fire",
@@ -3353,8 +3367,8 @@
     "item_circlet",
     "item_magic_stick",
     "item_quelling_blade",
-    "item_ward_observer",
     "item_enchanted_mango",
+    "item_ward_observer",
     "item_slippers"
    ]
   },
@@ -3366,46 +3380,46 @@
     "item_bracer",
     "item_power_treads",
     "item_soul_ring",
-    "item_ancient_janggo",
     "item_ogre_axe",
-    "item_broadsword",
-    "item_void_stone"
+    "item_ancient_janggo",
+    "item_wraith_band",
+    "item_broadsword"
    ],
    "late": [
     "item_black_king_bar",
-    "item_nullifier",
     "item_relic",
+    "item_nullifier",
+    "item_basher",
     "item_hyperstone",
     "item_sange",
-    "item_basher",
-    "item_assault",
+    "item_reaver",
     "item_abyssal_blade",
-    "item_yasha",
-    "item_reaver"
+    "item_harpoon",
+    "item_echo_sabre"
    ],
    "mid": [
     "item_blink",
     "item_ogre_axe",
     "item_mithril_hammer",
     "item_aghanims_shard",
-    "item_ancient_janggo",
-    "item_black_king_bar",
     "item_broadsword",
     "item_echo_sabre",
+    "item_black_king_bar",
+    "item_ancient_janggo",
     "item_talisman_of_evasion",
-    "item_relic"
+    "item_phase_boots"
    ],
    "start": [
     "item_gauntlets",
     "item_branches",
     "item_tango",
-    "item_circlet",
     "item_magic_stick",
+    "item_circlet",
     "item_quelling_blade",
-    "item_ward_observer",
     "item_faerie_fire",
+    "item_ward_observer",
     "item_ring_of_regen",
-    "item_ring_of_protection"
+    "item_enchanted_mango"
    ]
   },
   "nyx_assassin": {
@@ -3414,48 +3428,48 @@
     "item_tranquil_boots",
     "item_urn_of_shadows",
     "item_arcane_boots",
-    "item_bottle",
-    "item_point_booster",
     "item_null_talisman",
+    "item_bottle",
+    "item_vitality_booster",
+    "item_ring_of_health",
     "item_power_treads",
-    "item_bracer",
-    "item_soul_ring"
+    "item_bracer"
    ],
    "late": [
     "item_blink",
     "item_cyclone",
-    "item_aeon_disk",
     "item_ultimate_scepter",
-    "item_force_staff",
+    "item_aeon_disk",
     "item_consecrated_wraps",
-    "item_mystic_staff",
     "item_soul_booster",
-    "item_wind_waker",
-    "item_solar_crest"
+    "item_force_staff",
+    "item_lotus_orb",
+    "item_octarine_core",
+    "item_mystic_staff"
    ],
    "mid": [
-    "item_blink",
+    "item_vitality_booster",
     "item_essence_distiller",
+    "item_consecrated_wraps",
     "item_staff_of_wizardry",
-    "item_arcane_boots",
-    "item_cyclone",
+    "item_blink",
     "item_aghanims_shard",
     "item_point_booster",
-    "item_vitality_booster",
-    "item_consecrated_wraps",
-    "item_dagon"
+    "item_arcane_boots",
+    "item_cyclone",
+    "item_meteor_hammer"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_ward_dispenser",
     "item_blood_grenade",
     "item_ward_sentry",
-    "item_boots",
+    "item_ward_dispenser",
     "item_faerie_fire",
+    "item_boots",
     "item_ward_observer",
     "item_circlet",
-    "item_enchanted_mango"
+    "item_wind_lace"
    ]
   },
   "obsidian_destroyer": {
@@ -3463,58 +3477,58 @@
     "item_null_talisman",
     "item_boots",
     "item_power_treads",
-    "item_staff_of_wizardry",
-    "item_kaya",
-    "item_meteor_hammer",
     "item_blitz_knuckles",
-    "item_blade_of_alacrity",
+    "item_staff_of_wizardry",
     "item_oblivion_staff",
-    "item_bracer"
+    "item_kaya",
+    "item_blade_of_alacrity",
+    "item_meteor_hammer",
+    "item_wraith_band"
    ],
    "late": [
     "item_mystic_staff",
-    "item_hurricane_pike",
     "item_sheepstick",
     "item_black_king_bar",
-    "item_ultimate_scepter",
+    "item_hurricane_pike",
     "item_devastator",
-    "item_witch_blade",
+    "item_dragon_lance",
+    "item_ultimate_scepter",
+    "item_hyperstone",
     "item_force_staff",
-    "item_blink",
-    "item_ultimate_orb"
+    "item_blink"
    ],
    "mid": [
     "item_staff_of_wizardry",
     "item_blink",
     "item_blade_of_alacrity",
     "item_force_staff",
-    "item_dragon_lance",
-    "item_kaya",
     "item_witch_blade",
+    "item_dragon_lance",
     "item_oblivion_staff",
-    "item_power_treads",
-    "item_hurricane_pike"
+    "item_kaya",
+    "item_hurricane_pike",
+    "item_yasha"
    ],
    "start": [
     "item_branches",
     "item_circlet",
-    "item_ward_observer",
     "item_tango",
     "item_faerie_fire",
+    "item_ward_observer",
     "item_mantle",
     "item_magic_stick",
     "item_quelling_blade",
-    "item_magic_wand",
-    "item_ward_sentry"
+    "item_ward_sentry",
+    "item_crown"
    ]
   },
   "ogre_magi": {
    "early": [
     "item_boots",
     "item_soul_ring",
+    "item_bracer",
     "item_arcane_boots",
     "item_hand_of_midas",
-    "item_bracer",
     "item_chainmail",
     "item_bottle",
     "item_phase_boots",
@@ -3530,8 +3544,8 @@
     "item_force_staff",
     "item_reaver",
     "item_hand_of_midas",
-    "item_solar_crest",
-    "item_heart"
+    "item_lotus_orb",
+    "item_solar_crest"
    ],
    "mid": [
     "item_arcane_boots",
@@ -3566,9 +3580,9 @@
     "item_bracer",
     "item_soul_ring",
     "item_ogre_axe",
+    "item_wraith_band",
     "item_bottle",
     "item_broadsword",
-    "item_arcane_boots",
     "item_ancient_janggo"
    ],
    "late": [
@@ -3577,23 +3591,23 @@
     "item_ultimate_scepter",
     "item_soul_booster",
     "item_octarine_core",
+    "item_harpoon",
+    "item_dragon_lance",
+    "item_echo_sabre",
     "item_ultimate_orb",
-    "item_pipe",
-    "item_force_staff",
-    "item_yasha",
-    "item_echo_sabre"
+    "item_armlet"
    ],
    "mid": [
     "item_ogre_axe",
     "item_echo_sabre",
     "item_broadsword",
-    "item_diadem",
     "item_harpoon",
     "item_blink",
+    "item_diadem",
     "item_arcane_boots",
-    "item_relic",
-    "item_talisman_of_evasion",
-    "item_radiance"
+    "item_mithril_hammer",
+    "item_blade_of_alacrity",
+    "item_talisman_of_evasion"
    ],
    "start": [
     "item_branches",
@@ -3602,9 +3616,9 @@
     "item_ward_dispenser",
     "item_faerie_fire",
     "item_magic_stick",
+    "item_circlet",
     "item_blood_grenade",
     "item_quelling_blade",
-    "item_circlet",
     "item_smoke_of_deceit"
    ]
   },
@@ -3635,20 +3649,20 @@
     "item_ghost",
     "item_glimmer_cape",
     "item_mekansm",
-    "item_staff_of_wizardry",
     "item_aether_lens",
-    "item_holy_locket",
+    "item_staff_of_wizardry",
     "item_essence_distiller",
-    "item_point_booster"
+    "item_point_booster",
+    "item_force_staff"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_blood_grenade",
     "item_ward_dispenser",
+    "item_blood_grenade",
     "item_magic_stick",
-    "item_smoke_of_deceit",
     "item_faerie_fire",
+    "item_smoke_of_deceit",
     "item_ward_sentry",
     "item_enchanted_mango",
     "item_circlet"
@@ -3662,70 +3676,70 @@
     "item_blade_of_alacrity",
     "item_falcon_blade",
     "item_bracer",
-    "item_null_talisman",
-    "item_diffusal_blade",
     "item_wraith_band",
-    "item_ring_of_health"
+    "item_null_talisman",
+    "item_chainmail",
+    "item_phase_boots"
    ],
    "late": [
     "item_ultimate_scepter",
     "item_basher",
-    "item_soul_booster",
-    "item_octarine_core",
     "item_eagle",
     "item_disperser",
     "item_shivas_guard",
+    "item_soul_booster",
+    "item_octarine_core",
     "item_ultimate_orb",
-    "item_refresher",
-    "item_sphere"
+    "item_sphere",
+    "item_blink"
    ],
    "mid": [
     "item_blade_of_alacrity",
     "item_diffusal_blade",
     "item_blink",
-    "item_aghanims_shard",
-    "item_point_booster",
     "item_ogre_axe",
+    "item_point_booster",
+    "item_aghanims_shard",
     "item_staff_of_wizardry",
     "item_ultimate_scepter",
     "item_power_treads",
-    "item_platemail"
+    "item_phase_boots"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_ward_observer",
-    "item_faerie_fire",
     "item_circlet",
-    "item_quelling_blade",
     "item_magic_stick",
+    "item_faerie_fire",
+    "item_quelling_blade",
+    "item_gauntlets",
     "item_ward_sentry",
-    "item_slippers",
-    "item_sobi_mask"
+    "item_slippers"
    ]
   },
   "phantom_assassin": {
    "early": [
     "item_boots",
-    "item_ring_of_health",
     "item_power_treads",
+    "item_ring_of_health",
     "item_broadsword",
     "item_void_stone",
     "item_pers",
     "item_wraith_band",
-    "item_bracer",
+    "item_orb_of_corrosion",
     "item_lifesteal",
-    "item_bfury"
+    "item_bracer"
    ],
    "late": [
     "item_basher",
+    "item_black_king_bar",
     "item_reaver",
     "item_satanic",
-    "item_black_king_bar",
-    "item_sange",
     "item_relic",
-    "item_abyssal_blade",
     "item_demon_edge",
+    "item_abyssal_blade",
+    "item_sange",
     "item_desolator",
     "item_rapier"
    ],
@@ -3733,9 +3747,9 @@
     "item_mithril_hammer",
     "item_broadsword",
     "item_bfury",
+    "item_ogre_axe",
     "item_desolator",
     "item_pers",
-    "item_ogre_axe",
     "item_black_king_bar",
     "item_blade_of_alacrity",
     "item_power_treads",
@@ -3762,8 +3776,10 @@
     "item_wraith_band",
     "item_yasha",
     "item_diadem",
+    "item_ogre_axe",
+    "item_lifesteal",
     "item_bracer",
-    "item_urn_of_shadows"
+    "item_null_talisman"
    ],
    "late": [
     "item_ultimate_orb",
@@ -3779,11 +3795,11 @@
    ],
    "mid": [
     "item_blade_of_alacrity",
-    "item_ogre_axe",
+    "item_diadem",
     "item_manta",
+    "item_ogre_axe",
     "item_staff_of_wizardry",
     "item_point_booster",
-    "item_diadem",
     "item_ultimate_scepter",
     "item_yasha",
     "item_ultimate_orb",
@@ -3791,15 +3807,15 @@
    ],
    "start": [
     "item_branches",
-    "item_quelling_blade",
+    "item_circlet",
     "item_tango",
     "item_faerie_fire",
-    "item_circlet",
+    "item_quelling_blade",
     "item_magic_stick",
-    "item_magic_wand",
     "item_slippers",
-    "item_ward_sentry",
-    "item_clarity"
+    "item_magic_wand",
+    "item_ward_observer",
+    "item_ward_sentry"
    ]
   },
   "phoenix": {
@@ -3814,40 +3830,40 @@
     "item_spirit_vessel"
    ],
    "late": [
-    "item_refresher",
     "item_shivas_guard",
+    "item_refresher",
     "item_mystic_staff",
     "item_aeon_disk",
     "item_sheepstick",
-    "item_force_staff",
     "item_ultimate_scepter",
-    "item_black_king_bar",
-    "item_blink",
-    "item_lotus_orb"
+    "item_force_staff",
+    "item_vladmir",
+    "item_cyclone",
+    "item_black_king_bar"
    ],
    "mid": [
     "item_aghanims_shard",
-    "item_spirit_vessel",
     "item_platemail",
+    "item_spirit_vessel",
     "item_diadem",
     "item_staff_of_wizardry",
+    "item_vitality_booster",
     "item_shivas_guard",
+    "item_consecrated_wraps",
     "item_pavise",
-    "item_solar_crest",
-    "item_cyclone",
-    "item_essence_distiller"
+    "item_solar_crest"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_faerie_fire",
     "item_blood_grenade",
-    "item_ward_sentry",
     "item_smoke_of_deceit",
     "item_ward_dispenser",
+    "item_ward_sentry",
     "item_circlet",
-    "item_magic_stick",
-    "item_gauntlets"
+    "item_gauntlets",
+    "item_magic_stick"
    ]
   },
   "primal_beast": {
@@ -3858,58 +3874,58 @@
     "item_soul_ring",
     "item_bottle",
     "item_bracer",
-    "item_tranquil_boots",
-    "item_vitality_booster",
     "item_ogre_axe",
-    "item_staff_of_wizardry"
+    "item_staff_of_wizardry",
+    "item_null_talisman",
+    "item_broadsword"
    ],
    "late": [
     "item_ultimate_scepter",
-    "item_shivas_guard",
-    "item_black_king_bar",
     "item_reaver",
-    "item_soul_booster",
-    "item_ultimate_orb",
     "item_heart",
-    "item_ultimate_scepter_2",
-    "item_sphere",
-    "item_overwhelming_blink"
+    "item_black_king_bar",
+    "item_shivas_guard",
+    "item_armlet",
+    "item_berserkers_sabatons",
+    "item_blink",
+    "item_ultimate_orb",
+    "item_ultimate_scepter_2"
    ],
    "mid": [
     "item_ogre_axe",
-    "item_blink",
     "item_mithril_hammer",
-    "item_black_king_bar",
     "item_aghanims_shard",
-    "item_staff_of_wizardry",
+    "item_blink",
+    "item_black_king_bar",
     "item_point_booster",
+    "item_staff_of_wizardry",
+    "item_reaver",
     "item_blade_of_alacrity",
-    "item_ultimate_scepter",
-    "item_platemail"
+    "item_ring_of_tarrasque"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
     "item_tango",
     "item_ward_observer",
+    "item_faerie_fire",
     "item_magic_stick",
     "item_quelling_blade",
-    "item_faerie_fire",
     "item_circlet",
-    "item_ring_of_protection",
-    "item_boots"
+    "item_boots",
+    "item_ring_of_protection"
    ]
   },
   "puck": {
    "early": [
-    "item_bottle",
     "item_boots",
+    "item_bottle",
     "item_power_treads",
     "item_null_talisman",
     "item_blitz_knuckles",
     "item_wraith_band",
-    "item_oblivion_staff",
     "item_chainmail",
+    "item_oblivion_staff",
     "item_falcon_blade"
    ],
    "late": [
@@ -3925,16 +3941,16 @@
     "item_ultimate_scepter"
    ],
    "mid": [
+    "item_oblivion_staff",
     "item_witch_blade",
     "item_blink",
-    "item_oblivion_staff",
     "item_blitz_knuckles",
     "item_aghanims_shard",
     "item_staff_of_wizardry",
     "item_vitality_booster",
     "item_mystic_staff",
     "item_devastator",
-    "item_cyclone"
+    "item_point_booster"
    ],
    "start": [
     "item_branches",
@@ -3944,7 +3960,7 @@
     "item_circlet",
     "item_magic_stick",
     "item_ward_sentry",
-    "item_mantle"
+    "item_slippers"
    ]
   },
   "pudge": {
@@ -3953,48 +3969,48 @@
     "item_bracer",
     "item_chainmail",
     "item_phase_boots",
+    "item_bottle",
+    "item_power_treads",
     "item_tranquil_boots",
     "item_ogre_axe",
-    "item_power_treads",
-    "item_soul_ring",
-    "item_bottle",
-    "item_ring_of_health"
+    "item_urn_of_shadows",
+    "item_soul_ring"
    ],
    "late": [
     "item_black_king_bar",
-    "item_shivas_guard",
     "item_blink",
+    "item_shivas_guard",
     "item_ultimate_scepter",
-    "item_travel_boots",
     "item_reaver",
-    "item_soul_booster",
-    "item_aether_lens",
     "item_heart",
-    "item_crellas_crozier"
+    "item_soul_booster",
+    "item_crellas_crozier",
+    "item_travel_boots",
+    "item_ultimate_scepter_2"
    ],
    "mid": [
-    "item_blink",
     "item_ogre_axe",
+    "item_blink",
     "item_staff_of_wizardry",
     "item_point_booster",
-    "item_ultimate_scepter",
     "item_blade_of_alacrity",
+    "item_ultimate_scepter",
     "item_vitality_booster",
-    "item_mithril_hammer",
     "item_consecrated_wraps",
+    "item_mithril_hammer",
     "item_black_king_bar"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
     "item_tango",
-    "item_ward_dispenser",
     "item_circlet",
+    "item_ward_dispenser",
     "item_blood_grenade",
-    "item_magic_stick",
     "item_enchanted_mango",
+    "item_ward_observer",
     "item_clarity",
-    "item_ward_observer"
+    "item_ward_sentry"
    ]
   },
   "pugna": {
@@ -4004,35 +4020,35 @@
     "item_null_talisman",
     "item_staff_of_wizardry",
     "item_bottle",
-    "item_tranquil_boots",
     "item_kaya",
     "item_void_stone",
+    "item_tranquil_boots",
     "item_energy_booster",
     "item_soul_ring"
    ],
    "late": [
     "item_aether_lens",
-    "item_glimmer_cape",
     "item_blink",
+    "item_glimmer_cape",
     "item_force_staff",
     "item_ultimate_scepter",
     "item_aeon_disk",
-    "item_cyclone",
-    "item_guardian_greaves",
     "item_ultimate_orb",
-    "item_mystic_staff"
+    "item_mystic_staff",
+    "item_cyclone",
+    "item_black_king_bar"
    ],
    "mid": [
     "item_arcane_boots",
     "item_glimmer_cape",
     "item_aether_lens",
     "item_staff_of_wizardry",
+    "item_vitality_booster",
     "item_kaya",
     "item_ogre_axe",
-    "item_force_staff",
     "item_aghanims_shard",
-    "item_blink",
-    "item_point_booster"
+    "item_point_booster",
+    "item_force_staff"
    ],
    "start": [
     "item_branches",
@@ -4040,8 +4056,8 @@
     "item_ward_dispenser",
     "item_blood_grenade",
     "item_faerie_fire",
-    "item_magic_stick",
     "item_ward_sentry",
+    "item_magic_stick",
     "item_circlet",
     "item_ward_observer",
     "item_smoke_of_deceit"
@@ -4055,22 +4071,22 @@
     "item_null_talisman",
     "item_soul_ring",
     "item_staff_of_wizardry",
-    "item_kaya",
-    "item_bracer",
+    "item_bloodslinger",
     "item_urn_of_shadows",
-    "item_arcane_boots"
+    "item_falcon_blade",
+    "item_point_booster"
    ],
    "late": [
     "item_soul_booster",
-    "item_shivas_guard",
     "item_black_king_bar",
-    "item_octarine_core",
+    "item_shivas_guard",
     "item_ultimate_scepter",
+    "item_octarine_core",
     "item_bloodstone",
     "item_kaya_and_sange",
     "item_sange",
     "item_hyperstone",
-    "item_ultimate_orb"
+    "item_mystic_staff"
    ],
    "mid": [
     "item_ogre_axe",
@@ -4078,8 +4094,8 @@
     "item_kaya",
     "item_point_booster",
     "item_blade_of_alacrity",
-    "item_sange",
     "item_ultimate_scepter",
+    "item_sange",
     "item_kaya_and_sange",
     "item_mithril_hammer",
     "item_aghanims_shard"
@@ -4089,12 +4105,12 @@
     "item_tango",
     "item_ward_observer",
     "item_faerie_fire",
-    "item_circlet",
+    "item_magic_stick",
     "item_ward_sentry",
     "item_mantle",
-    "item_magic_stick",
-    "item_enchanted_mango",
-    "item_ward_dispenser"
+    "item_circlet",
+    "item_ward_dispenser",
+    "item_enchanted_mango"
    ]
   },
   "rattletrap": {
@@ -4102,44 +4118,43 @@
     "item_boots",
     "item_tranquil_boots",
     "item_urn_of_shadows",
-    "item_staff_of_wizardry",
-    "item_bracer"
+    "item_staff_of_wizardry"
    ],
    "late": [
-    "item_blink",
     "item_force_staff",
+    "item_blink",
     "item_cyclone",
-    "item_glimmer_cape",
-    "item_solar_crest",
-    "item_aeon_disk",
-    "item_mystic_staff",
     "item_consecrated_wraps",
-    "item_ultimate_orb",
-    "item_wind_waker"
+    "item_glimmer_cape",
+    "item_aeon_disk",
+    "item_black_king_bar",
+    "item_solar_crest",
+    "item_vladmir",
+    "item_soul_booster"
    ],
    "mid": [
     "item_essence_distiller",
     "item_staff_of_wizardry",
+    "item_vitality_booster",
+    "item_consecrated_wraps",
+    "item_aghanims_shard",
     "item_blink",
     "item_force_staff",
     "item_pavise",
     "item_solar_crest",
-    "item_cyclone",
-    "item_glimmer_cape",
-    "item_ghost",
-    "item_vitality_booster"
+    "item_ghost"
    ],
    "start": [
-    "item_ward_dispenser",
-    "item_tango",
     "item_branches",
+    "item_tango",
+    "item_ward_dispenser",
     "item_blood_grenade",
-    "item_boots",
-    "item_smoke_of_deceit",
     "item_ward_sentry",
     "item_faerie_fire",
+    "item_smoke_of_deceit",
+    "item_boots",
     "item_wind_lace",
-    "item_ward_observer"
+    "item_magic_stick"
    ]
   },
   "razor": {
@@ -4148,12 +4163,12 @@
     "item_power_treads",
     "item_wraith_band",
     "item_falcon_blade",
-    "item_blade_of_alacrity",
     "item_void_stone",
+    "item_blade_of_alacrity",
     "item_ring_of_health",
     "item_bottle",
     "item_pers",
-    "item_bracer"
+    "item_null_talisman"
    ],
    "late": [
     "item_reaver",
@@ -4162,18 +4177,18 @@
     "item_eagle",
     "item_blink",
     "item_butterfly",
-    "item_relic",
     "item_sphere",
-    "item_nullifier",
-    "item_ultimate_orb"
+    "item_relic",
+    "item_ultimate_orb",
+    "item_nullifier"
    ],
    "mid": [
     "item_ogre_axe",
     "item_yasha",
     "item_blade_of_alacrity",
     "item_mithril_hammer",
-    "item_diadem",
     "item_black_king_bar",
+    "item_diadem",
     "item_manta",
     "item_sange_and_yasha",
     "item_sange",
@@ -4183,8 +4198,8 @@
     "item_branches",
     "item_tango",
     "item_circlet",
-    "item_magic_stick",
     "item_faerie_fire",
+    "item_magic_stick",
     "item_slippers",
     "item_magic_wand",
     "item_ward_observer",
@@ -4197,46 +4212,46 @@
     "item_boots",
     "item_power_treads",
     "item_wraith_band",
-    "item_blade_of_alacrity",
     "item_orb_of_corrosion",
+    "item_blade_of_alacrity",
     "item_ring_of_health",
+    "item_bottle",
     "item_void_stone",
     "item_pers",
-    "item_diadem",
-    "item_bottle"
+    "item_urn_of_shadows"
    ],
    "late": [
     "item_eagle",
-    "item_manta",
     "item_disperser",
+    "item_manta",
     "item_basher",
-    "item_black_king_bar",
     "item_ultimate_orb",
-    "item_lesser_crit",
+    "item_black_king_bar",
     "item_yasha",
-    "item_butterfly",
-    "item_demon_edge"
+    "item_lesser_crit",
+    "item_demon_edge",
+    "item_butterfly"
    ],
    "mid": [
     "item_blade_of_alacrity",
     "item_diffusal_blade",
     "item_yasha",
     "item_diadem",
+    "item_power_treads",
+    "item_aghanims_shard",
     "item_manta",
     "item_ogre_axe",
-    "item_power_treads",
     "item_point_booster",
-    "item_aghanims_shard",
-    "item_staff_of_wizardry"
+    "item_pers"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_quelling_blade",
     "item_circlet",
+    "item_slippers",
+    "item_quelling_blade",
     "item_ward_observer",
     "item_magic_stick",
-    "item_slippers",
     "item_faerie_fire",
     "item_magic_wand",
     "item_ward_dispenser"
@@ -4245,183 +4260,39 @@
   "ringmaster": {
    "early": [
     "item_boots",
-    "item_urn_of_shadows",
-    "item_arcane_boots",
-    "item_staff_of_wizardry"
-   ],
-   "late": [
-    "item_blink",
-    "item_aether_lens",
-    "item_ultimate_scepter",
-    "item_force_staff",
-    "item_aeon_disk",
-    "item_glimmer_cape",
-    "item_cyclone",
-    "item_lotus_orb",
-    "item_solar_crest",
-    "item_guardian_greaves"
-   ],
-   "mid": [
-    "item_arcane_boots",
-    "item_staff_of_wizardry",
-    "item_blink",
-    "item_essence_distiller",
-    "item_cyclone",
-    "item_vitality_booster",
-    "item_glimmer_cape",
-    "item_rod_of_atos",
-    "item_pavise",
-    "item_force_staff"
-   ],
-   "start": [
-    "item_branches",
-    "item_faerie_fire",
-    "item_ward_dispenser",
-    "item_tango",
-    "item_blood_grenade",
-    "item_ward_sentry",
-    "item_smoke_of_deceit",
-    "item_circlet",
-    "item_magic_stick",
-    "item_ward_observer"
-   ]
-  },
-  "rubick": {
-   "early": [
-    "item_boots",
-    "item_urn_of_shadows",
-    "item_bottle",
-    "item_chainmail",
-    "item_ring_of_health",
-    "item_void_stone",
-    "item_tranquil_boots",
-    "item_pers",
-    "item_arcane_boots",
-    "item_diadem"
-   ],
-   "late": [
-    "item_blink",
-    "item_aether_lens",
-    "item_ultimate_scepter",
-    "item_aeon_disk",
-    "item_cyclone",
-    "item_consecrated_wraps",
-    "item_force_staff",
-    "item_mystic_staff",
-    "item_travel_boots",
-    "item_soul_booster"
-   ],
-   "mid": [
-    "item_essence_distiller",
-    "item_blink",
-    "item_aghanims_shard",
-    "item_arcane_boots",
-    "item_staff_of_wizardry",
-    "item_vitality_booster",
-    "item_consecrated_wraps",
-    "item_ghost",
-    "item_cyclone",
-    "item_diadem"
-   ],
-   "start": [
-    "item_branches",
-    "item_tango",
-    "item_ward_dispenser",
-    "item_faerie_fire",
-    "item_blood_grenade",
-    "item_circlet",
-    "item_ward_sentry",
-    "item_magic_stick",
-    "item_ward_observer",
-    "item_boots"
-   ]
-  },
-  "sand_king": {
-   "early": [
-    "item_boots",
-    "item_bottle",
-    "item_chainmail",
-    "item_phase_boots",
-    "item_blink",
-    "item_urn_of_shadows",
-    "item_power_treads",
-    "item_bracer",
-    "item_soul_ring",
-    "item_diadem"
-   ],
-   "late": [
-    "item_black_king_bar",
-    "item_shivas_guard",
-    "item_basher",
-    "item_ultimate_scepter",
-    "item_sange",
-    "item_abyssal_blade",
-    "item_reaver",
-    "item_refresher",
-    "item_soul_booster",
-    "item_ultimate_scepter_2"
-   ],
-   "mid": [
-    "item_ogre_axe",
-    "item_blink",
-    "item_staff_of_wizardry",
-    "item_point_booster",
-    "item_blade_of_alacrity",
-    "item_ultimate_scepter",
-    "item_mithril_hammer",
-    "item_black_king_bar",
-    "item_spirit_vessel",
-    "item_aghanims_shard"
-   ],
-   "start": [
-    "item_branches",
-    "item_tango",
-    "item_ward_observer",
-    "item_faerie_fire",
-    "item_ward_sentry",
-    "item_magic_stick",
-    "item_quelling_blade",
-    "item_gauntlets",
-    "item_ward_dispenser",
-    "item_circlet"
-   ]
-  },
-  "shadow_demon": {
-   "early": [
-    "item_boots",
-    "item_tranquil_boots",
+    "item_bloodslinger",
     "item_urn_of_shadows",
     "item_arcane_boots"
    ],
    "late": [
     "item_blink",
     "item_ultimate_scepter",
-    "item_aether_lens",
     "item_aeon_disk",
-    "item_glimmer_cape",
+    "item_aether_lens",
+    "item_consecrated_wraps",
     "item_force_staff",
+    "item_glimmer_cape",
     "item_solar_crest",
-    "item_guardian_greaves",
-    "item_travel_boots",
-    "item_consecrated_wraps"
+    "item_cyclone",
+    "item_travel_boots"
    ],
    "mid": [
     "item_arcane_boots",
     "item_blink",
-    "item_aghanims_shard",
-    "item_glimmer_cape",
-    "item_essence_distiller",
-    "item_aether_lens",
     "item_staff_of_wizardry",
+    "item_essence_distiller",
+    "item_vitality_booster",
     "item_pavise",
-    "item_ogre_axe",
-    "item_point_booster"
+    "item_cyclone",
+    "item_solar_crest",
+    "item_force_staff",
+    "item_consecrated_wraps"
    ],
    "start": [
     "item_branches",
+    "item_faerie_fire",
     "item_tango",
     "item_blood_grenade",
-    "item_faerie_fire",
     "item_ward_dispenser",
     "item_ward_sentry",
     "item_smoke_of_deceit",
@@ -4430,24 +4301,170 @@
     "item_enchanted_mango"
    ]
   },
+  "rubick": {
+   "early": [
+    "item_boots",
+    "item_urn_of_shadows",
+    "item_arcane_boots",
+    "item_tranquil_boots",
+    "item_bottle",
+    "item_null_talisman",
+    "item_bloodslinger",
+    "item_chainmail",
+    "item_void_stone",
+    "item_power_treads"
+   ],
+   "late": [
+    "item_blink",
+    "item_aether_lens",
+    "item_aeon_disk",
+    "item_ultimate_scepter",
+    "item_consecrated_wraps",
+    "item_force_staff",
+    "item_travel_boots",
+    "item_cyclone",
+    "item_glimmer_cape",
+    "item_lotus_orb"
+   ],
+   "mid": [
+    "item_essence_distiller",
+    "item_aghanims_shard",
+    "item_blink",
+    "item_arcane_boots",
+    "item_vitality_booster",
+    "item_staff_of_wizardry",
+    "item_aether_lens",
+    "item_consecrated_wraps",
+    "item_ghost",
+    "item_point_booster"
+   ],
+   "start": [
+    "item_branches",
+    "item_tango",
+    "item_ward_dispenser",
+    "item_blood_grenade",
+    "item_faerie_fire",
+    "item_circlet",
+    "item_ward_sentry",
+    "item_magic_stick",
+    "item_ring_of_regen",
+    "item_ward_observer"
+   ]
+  },
+  "sand_king": {
+   "early": [
+    "item_boots",
+    "item_chainmail",
+    "item_phase_boots",
+    "item_bottle",
+    "item_ogre_axe",
+    "item_bracer",
+    "item_null_talisman",
+    "item_soul_ring",
+    "item_point_booster",
+    "item_staff_of_wizardry"
+   ],
+   "late": [
+    "item_soul_booster",
+    "item_blink",
+    "item_black_king_bar",
+    "item_shivas_guard",
+    "item_octarine_core",
+    "item_reaver",
+    "item_heart",
+    "item_cyclone",
+    "item_ultimate_orb",
+    "item_armlet"
+   ],
+   "mid": [
+    "item_ogre_axe",
+    "item_staff_of_wizardry",
+    "item_blade_of_alacrity",
+    "item_ultimate_scepter",
+    "item_point_booster",
+    "item_mithril_hammer",
+    "item_black_king_bar",
+    "item_cyclone",
+    "item_blink",
+    "item_vitality_booster"
+   ],
+   "start": [
+    "item_branches",
+    "item_tango",
+    "item_ward_observer",
+    "item_ward_sentry",
+    "item_circlet",
+    "item_faerie_fire",
+    "item_gauntlets",
+    "item_magic_stick",
+    "item_quelling_blade",
+    "item_mantle"
+   ]
+  },
+  "shadow_demon": {
+   "early": [
+    "item_boots",
+    "item_arcane_boots",
+    "item_bloodslinger",
+    "item_urn_of_shadows",
+    "item_tranquil_boots"
+   ],
+   "late": [
+    "item_blink",
+    "item_aether_lens",
+    "item_ultimate_scepter",
+    "item_aeon_disk",
+    "item_glimmer_cape",
+    "item_force_staff",
+    "item_travel_boots",
+    "item_solar_crest",
+    "item_consecrated_wraps",
+    "item_vladmir"
+   ],
+   "mid": [
+    "item_blink",
+    "item_arcane_boots",
+    "item_essence_distiller",
+    "item_aghanims_shard",
+    "item_pavise",
+    "item_solar_crest",
+    "item_vitality_booster",
+    "item_consecrated_wraps",
+    "item_ghost",
+    "item_staff_of_wizardry"
+   ],
+   "start": [
+    "item_branches",
+    "item_ward_dispenser",
+    "item_tango",
+    "item_blood_grenade",
+    "item_faerie_fire",
+    "item_ward_sentry",
+    "item_circlet",
+    "item_magic_stick",
+    "item_smoke_of_deceit",
+    "item_enchanted_mango"
+   ]
+  },
   "shadow_shaman": {
    "early": [
     "item_boots",
     "item_tranquil_boots",
     "item_arcane_boots",
-    "item_void_stone"
+    "item_void_stone",
+    "item_bracer"
    ],
    "late": [
     "item_aether_lens",
-    "item_blink",
-    "item_force_staff",
     "item_glimmer_cape",
+    "item_force_staff",
     "item_black_king_bar",
+    "item_blink",
     "item_cyclone",
     "item_refresher",
+    "item_aeon_disk",
     "item_travel_boots",
-    "item_ultimate_scepter",
-    "item_guardian_greaves"
+    "item_ultimate_scepter"
    ],
    "mid": [
     "item_blink",
@@ -4466,8 +4483,8 @@
     "item_tango",
     "item_blood_grenade",
     "item_ward_dispenser",
-    "item_faerie_fire",
     "item_ward_sentry",
+    "item_faerie_fire",
     "item_magic_stick",
     "item_smoke_of_deceit",
     "item_enchanted_mango",
@@ -4478,26 +4495,25 @@
    "early": [
     "item_boots",
     "item_soul_ring",
-    "item_bracer",
     "item_chainmail",
     "item_phase_boots",
+    "item_bracer",
     "item_staff_of_wizardry",
+    "item_wraith_band",
     "item_bottle",
-    "item_power_treads",
-    "item_ring_of_health",
-    "item_kaya"
+    "item_power_treads"
    ],
    "late": [
     "item_reaver",
-    "item_shivas_guard",
     "item_heart",
-    "item_black_king_bar",
-    "item_mystic_staff",
+    "item_shivas_guard",
     "item_blink",
-    "item_soul_booster",
-    "item_overwhelming_blink",
+    "item_mystic_staff",
+    "item_black_king_bar",
     "item_sheepstick",
-    "item_octarine_core"
+    "item_overwhelming_blink",
+    "item_soul_booster",
+    "item_cyclone"
    ],
    "mid": [
     "item_ogre_axe",
@@ -4506,10 +4522,10 @@
     "item_kaya_and_sange",
     "item_staff_of_wizardry",
     "item_mithril_hammer",
-    "item_platemail",
-    "item_blink",
     "item_black_king_bar",
-    "item_pers"
+    "item_blink",
+    "item_platemail",
+    "item_aghanims_shard"
    ],
    "start": [
     "item_branches",
@@ -4528,24 +4544,26 @@
    "early": [
     "item_boots",
     "item_null_talisman",
-    "item_arcane_boots",
     "item_power_treads",
     "item_urn_of_shadows",
+    "item_arcane_boots",
+    "item_bloodslinger",
+    "item_tranquil_boots",
     "item_bottle",
     "item_hand_of_midas",
-    "item_tranquil_boots"
+    "item_bracer"
    ],
    "late": [
     "item_refresher",
-    "item_glimmer_cape",
     "item_force_staff",
+    "item_glimmer_cape",
     "item_ultimate_scepter",
     "item_solar_crest",
     "item_mystic_staff",
-    "item_hyperstone",
-    "item_cyclone",
     "item_soul_booster",
-    "item_octarine_core"
+    "item_octarine_core",
+    "item_dragon_lance",
+    "item_hurricane_pike"
    ],
    "mid": [
     "item_arcane_boots",
@@ -4553,18 +4571,18 @@
     "item_force_staff",
     "item_glimmer_cape",
     "item_pavise",
-    "item_solar_crest",
     "item_ancient_janggo",
+    "item_solar_crest",
     "item_blade_of_alacrity",
-    "item_ghost",
-    "item_point_booster"
+    "item_point_booster",
+    "item_hand_of_midas"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_blood_grenade",
-    "item_faerie_fire",
     "item_ward_dispenser",
+    "item_faerie_fire",
     "item_ward_sentry",
     "item_smoke_of_deceit",
     "item_magic_stick",
@@ -4579,8 +4597,8 @@
     "item_phase_boots",
     "item_bracer",
     "item_helm_of_iron_will",
-    "item_power_treads",
     "item_soul_ring",
+    "item_power_treads",
     "item_armlet",
     "item_ogre_axe",
     "item_null_talisman"
@@ -4590,12 +4608,12 @@
     "item_black_king_bar",
     "item_blink",
     "item_assault",
-    "item_demon_edge",
     "item_orchid",
+    "item_demon_edge",
     "item_ultimate_scepter",
-    "item_basher",
-    "item_sange",
-    "item_desolator"
+    "item_desolator",
+    "item_relic",
+    "item_basher"
    ],
    "mid": [
     "item_relic",
@@ -4617,9 +4635,9 @@
     "item_magic_stick",
     "item_circlet",
     "item_faerie_fire",
+    "item_enchanted_mango",
     "item_blood_grenade",
-    "item_blades_of_attack",
-    "item_magic_wand"
+    "item_blades_of_attack"
    ]
   },
   "skywrath_mage": {
@@ -4629,19 +4647,20 @@
     "item_staff_of_wizardry",
     "item_urn_of_shadows",
     "item_arcane_boots",
+    "item_bloodslinger",
     "item_bottle",
     "item_vitality_booster"
    ],
    "late": [
     "item_blink",
-    "item_mystic_staff",
     "item_force_staff",
+    "item_mystic_staff",
     "item_sheepstick",
-    "item_kaya",
     "item_ultimate_scepter",
+    "item_invis_sword",
+    "item_kaya",
     "item_glimmer_cape",
     "item_travel_boots",
-    "item_invis_sword",
     "item_cyclone"
    ],
    "mid": [
@@ -4649,8 +4668,8 @@
     "item_arcane_boots",
     "item_vitality_booster",
     "item_rod_of_atos",
-    "item_kaya",
     "item_aghanims_shard",
+    "item_kaya",
     "item_ghost",
     "item_essence_distiller",
     "item_blink",
@@ -4676,10 +4695,9 @@
     "item_bracer",
     "item_soul_ring",
     "item_bottle",
+    "item_wraith_band",
     "item_chainmail",
-    "item_phase_boots",
-    "item_blink",
-    "item_lifesteal"
+    "item_phase_boots"
    ],
    "late": [
     "item_black_king_bar",
@@ -4688,34 +4706,34 @@
     "item_ultimate_scepter",
     "item_hyperstone",
     "item_assault",
-    "item_reaver",
     "item_echo_sabre",
-    "item_harpoon",
-    "item_heart"
+    "item_reaver",
+    "item_cyclone",
+    "item_harpoon"
    ],
    "mid": [
     "item_blink",
-    "item_ogre_axe",
     "item_aghanims_shard",
+    "item_ogre_axe",
     "item_mithril_hammer",
     "item_black_king_bar",
-    "item_broadsword",
-    "item_echo_sabre",
     "item_power_treads",
-    "item_point_booster",
-    "item_staff_of_wizardry"
+    "item_broadsword",
+    "item_staff_of_wizardry",
+    "item_claymore",
+    "item_point_booster"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
     "item_tango",
     "item_circlet",
-    "item_ward_observer",
     "item_faerie_fire",
+    "item_ward_observer",
     "item_quelling_blade",
     "item_magic_stick",
     "item_flask",
-    "item_ward_sentry"
+    "item_slippers"
    ]
   },
   "slark": {
@@ -4724,48 +4742,48 @@
     "item_power_treads",
     "item_blade_of_alacrity",
     "item_soul_ring",
-    "item_bracer",
     "item_wraith_band",
-    "item_void_stone",
+    "item_bracer",
     "item_ring_of_health",
-    "item_pers",
-    "item_falcon_blade"
+    "item_void_stone",
+    "item_diffusal_blade",
+    "item_staff_of_wizardry"
    ],
    "late": [
     "item_ultimate_orb",
-    "item_black_king_bar",
     "item_eagle",
+    "item_black_king_bar",
     "item_disperser",
     "item_ultimate_scepter",
     "item_skadi",
-    "item_demon_edge",
     "item_orchid",
-    "item_basher",
+    "item_bloodthorn",
+    "item_demon_edge",
     "item_blink"
    ],
    "mid": [
     "item_blade_of_alacrity",
     "item_ogre_axe",
     "item_diffusal_blade",
-    "item_point_booster",
     "item_staff_of_wizardry",
+    "item_point_booster",
     "item_ultimate_scepter",
     "item_vitality_booster",
     "item_consecrated_wraps",
     "item_mithril_hammer",
-    "item_pers"
+    "item_blitz_knuckles"
    ],
    "start": [
     "item_branches",
     "item_circlet",
-    "item_tango",
     "item_faerie_fire",
+    "item_tango",
     "item_magic_stick",
     "item_quelling_blade",
     "item_ward_observer",
-    "item_gauntlets",
     "item_slippers",
-    "item_ward_dispenser"
+    "item_ward_sentry",
+    "item_gauntlets"
    ]
   },
   "snapfire": {
@@ -4775,23 +4793,23 @@
     "item_soul_ring",
     "item_travel_boots",
     "item_bracer",
-    "item_staff_of_wizardry",
     "item_arcane_boots",
+    "item_staff_of_wizardry",
     "item_blink",
-    "item_tranquil_boots",
-    "item_vitality_booster"
+    "item_power_treads",
+    "item_null_talisman"
    ],
    "late": [
-    "item_black_king_bar",
     "item_yasha",
     "item_yasha_and_kaya",
+    "item_black_king_bar",
     "item_shivas_guard",
     "item_refresher",
-    "item_mystic_staff",
-    "item_sheepstick",
-    "item_travel_boots_2",
     "item_blink",
-    "item_demon_edge"
+    "item_travel_boots_2",
+    "item_kaya",
+    "item_mystic_staff",
+    "item_sheepstick"
    ],
    "mid": [
     "item_aghanims_shard",
@@ -4802,19 +4820,19 @@
     "item_ogre_axe",
     "item_mithril_hammer",
     "item_arcane_boots",
-    "item_blade_of_alacrity",
-    "item_yasha"
+    "item_black_king_bar",
+    "item_blade_of_alacrity"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_ward_observer",
     "item_faerie_fire",
-    "item_ward_dispenser",
     "item_blood_grenade",
-    "item_gauntlets",
-    "item_ward_sentry",
+    "item_ward_dispenser",
     "item_magic_stick",
+    "item_ward_sentry",
+    "item_gauntlets",
     "item_circlet"
    ]
   },
@@ -4827,21 +4845,21 @@
     "item_javelin",
     "item_lifesteal",
     "item_broadsword",
-    "item_mask_of_madness",
     "item_dragon_lance",
+    "item_orb_of_corrosion",
     "item_mithril_hammer"
    ],
    "late": [
     "item_demon_edge",
     "item_black_king_bar",
     "item_lesser_crit",
+    "item_invis_sword",
+    "item_ultimate_orb",
     "item_greater_crit",
     "item_hyperstone",
-    "item_hydras_breath",
-    "item_ultimate_orb",
+    "item_silver_edge",
     "item_hurricane_pike",
-    "item_invis_sword",
-    "item_force_staff"
+    "item_hydras_breath"
    ],
    "mid": [
     "item_blade_of_alacrity",
@@ -4849,22 +4867,22 @@
     "item_mithril_hammer",
     "item_staff_of_wizardry",
     "item_maelstrom",
+    "item_claymore",
+    "item_aghanims_shard",
     "item_broadsword",
     "item_force_staff",
-    "item_claymore",
-    "item_hurricane_pike",
-    "item_hyperstone"
+    "item_ogre_axe"
    ],
    "start": [
     "item_branches",
-    "item_circlet",
     "item_slippers",
+    "item_circlet",
     "item_ward_observer",
     "item_tango",
     "item_faerie_fire",
-    "item_wraith_band",
     "item_magic_stick",
     "item_quelling_blade",
+    "item_wraith_band",
     "item_magic_wand"
    ]
   },
@@ -4879,15 +4897,15 @@
     "item_hand_of_midas",
     "item_blade_of_alacrity",
     "item_diffusal_blade",
-    "item_blitz_knuckles"
+    "item_soul_ring"
    ],
    "late": [
     "item_ultimate_orb",
     "item_skadi",
     "item_manta",
     "item_basher",
-    "item_sange",
     "item_black_king_bar",
+    "item_sange",
     "item_abyssal_blade",
     "item_orchid",
     "item_eagle",
@@ -4910,8 +4928,8 @@
     "item_quelling_blade",
     "item_magic_stick",
     "item_tango",
-    "item_faerie_fire",
     "item_circlet",
+    "item_faerie_fire",
     "item_slippers",
     "item_ward_sentry",
     "item_ring_of_regen",
@@ -4923,41 +4941,40 @@
     "item_chainmail",
     "item_phase_boots",
     "item_boots",
-    "item_urn_of_shadows",
     "item_bracer",
+    "item_urn_of_shadows",
     "item_bottle",
-    "item_blitz_knuckles",
-    "item_diadem"
+    "item_blitz_knuckles"
    ],
    "late": [
     "item_invis_sword",
     "item_black_king_bar",
     "item_cyclone",
+    "item_consecrated_wraps",
     "item_kaya",
     "item_yasha",
     "item_soul_booster",
-    "item_octarine_core",
-    "item_yasha_and_kaya",
-    "item_mystic_staff",
-    "item_ultimate_scepter"
+    "item_ultimate_scepter",
+    "item_demon_edge",
+    "item_vladmir"
    ],
    "mid": [
     "item_phase_boots",
-    "item_blitz_knuckles",
     "item_ancient_janggo",
+    "item_blitz_knuckles",
     "item_claymore",
     "item_invis_sword",
     "item_ogre_axe",
     "item_staff_of_wizardry",
-    "item_mithril_hammer",
     "item_aghanims_shard",
+    "item_vitality_booster",
     "item_cyclone"
    ],
    "start": [
-    "item_tango",
     "item_boots",
-    "item_blood_grenade",
     "item_ward_dispenser",
+    "item_tango",
+    "item_blood_grenade",
     "item_ward_sentry",
     "item_branches",
     "item_ward_observer",
@@ -4973,71 +4990,73 @@
     "item_power_treads",
     "item_soul_ring",
     "item_null_talisman",
-    "item_arcane_boots",
     "item_blitz_knuckles",
     "item_staff_of_wizardry",
-    "item_oblivion_staff",
-    "item_chainmail"
+    "item_bloodslinger",
+    "item_arcane_boots",
+    "item_javelin"
    ],
    "late": [
     "item_mystic_staff",
     "item_devastator",
-    "item_witch_blade",
     "item_ultimate_orb",
-    "item_black_king_bar",
-    "item_ultimate_scepter",
     "item_sange",
     "item_kaya_and_sange",
+    "item_black_king_bar",
     "item_sphere",
-    "item_shivas_guard"
+    "item_ultimate_scepter",
+    "item_kaya",
+    "item_witch_blade"
    ],
    "mid": [
     "item_ogre_axe",
+    "item_oblivion_staff",
+    "item_blitz_knuckles",
     "item_staff_of_wizardry",
     "item_kaya",
-    "item_blitz_knuckles",
-    "item_oblivion_staff",
-    "item_sange",
-    "item_kaya_and_sange",
-    "item_mithril_hammer",
     "item_witch_blade",
-    "item_black_king_bar"
+    "item_mithril_hammer",
+    "item_black_king_bar",
+    "item_sange",
+    "item_kaya_and_sange"
    ],
    "start": [
     "item_branches",
-    "item_faerie_fire",
     "item_tango",
+    "item_faerie_fire",
     "item_ward_observer",
-    "item_circlet",
-    "item_magic_wand",
+    "item_magic_stick",
     "item_ward_sentry",
+    "item_circlet",
     "item_mantle",
-    "item_magic_stick"
+    "item_slippers",
+    "item_magic_wand"
    ]
   },
   "sven": {
    "early": [
     "item_boots",
-    "item_power_treads",
     "item_lifesteal",
-    "item_broadsword",
+    "item_power_treads",
     "item_mask_of_madness",
-    "item_ogre_axe",
-    "item_bracer",
-    "item_void_stone",
-    "item_echo_sabre"
+    "item_broadsword",
+    "item_quarterstaff",
+    "item_chainmail",
+    "item_phase_boots",
+    "item_wraith_band",
+    "item_bracer"
    ],
    "late": [
     "item_demon_edge",
     "item_greater_crit",
     "item_harpoon",
     "item_eagle",
-    "item_reaver",
-    "item_satanic",
     "item_swift_blink",
     "item_lesser_crit",
+    "item_reaver",
+    "item_satanic",
     "item_monkey_king_bar",
-    "item_hyperstone"
+    "item_dragon_lance"
    ],
    "mid": [
     "item_ogre_axe",
@@ -5046,10 +5065,10 @@
     "item_blink",
     "item_mithril_hammer",
     "item_black_king_bar",
+    "item_mask_of_madness",
     "item_claymore",
     "item_lesser_crit",
-    "item_mask_of_madness",
-    "item_diadem"
+    "item_harpoon"
    ],
    "start": [
     "item_gauntlets",
@@ -5059,55 +5078,57 @@
     "item_magic_stick",
     "item_faerie_fire",
     "item_circlet",
-    "item_ward_sentry",
+    "item_slippers",
     "item_ward_observer",
-    "item_magic_wand"
+    "item_flask"
    ]
   },
   "techies": {
    "early": [
     "item_boots",
-    "item_tranquil_boots",
     "item_arcane_boots",
+    "item_bloodslinger",
+    "item_null_talisman",
     "item_urn_of_shadows",
-    "item_bracer",
-    "item_null_talisman"
+    "item_chainmail",
+    "item_wraith_band",
+    "item_tranquil_boots"
    ],
    "late": [
     "item_force_staff",
-    "item_consecrated_wraps",
-    "item_mystic_staff",
     "item_soul_booster",
-    "item_sheepstick",
-    "item_solar_crest",
     "item_octarine_core",
-    "item_cyclone",
+    "item_solar_crest",
+    "item_consecrated_wraps",
     "item_glimmer_cape",
-    "item_ultimate_scepter"
+    "item_mystic_staff",
+    "item_vladmir",
+    "item_sheepstick",
+    "item_blink"
    ],
    "mid": [
     "item_arcane_boots",
-    "item_vitality_booster",
-    "item_consecrated_wraps",
     "item_pavise",
+    "item_vitality_booster",
     "item_solar_crest",
+    "item_consecrated_wraps",
     "item_staff_of_wizardry",
-    "item_glimmer_cape",
+    "item_essence_distiller",
     "item_force_staff",
-    "item_mekansm",
-    "item_essence_distiller"
+    "item_point_booster",
+    "item_mekansm"
    ],
    "start": [
     "item_branches",
-    "item_ward_dispenser",
     "item_tango",
     "item_blood_grenade",
+    "item_ward_dispenser",
     "item_faerie_fire",
     "item_smoke_of_deceit",
     "item_ward_sentry",
     "item_circlet",
     "item_magic_stick",
-    "item_quelling_blade"
+    "item_mantle"
    ]
   },
   "templar_assassin": {
@@ -5136,22 +5157,22 @@
    ],
    "mid": [
     "item_mithril_hammer",
-    "item_blink",
     "item_desolator",
+    "item_blink",
     "item_dragon_lance",
     "item_blade_of_alacrity",
     "item_staff_of_wizardry",
     "item_force_staff",
     "item_hurricane_pike",
     "item_claymore",
-    "item_lesser_crit"
+    "item_ogre_axe"
    ],
    "start": [
     "item_branches",
     "item_faerie_fire",
-    "item_magic_wand",
     "item_tango",
     "item_circlet",
+    "item_magic_wand",
     "item_magic_stick",
     "item_quelling_blade",
     "item_blades_of_attack",
@@ -5168,27 +5189,27 @@
     "item_wraith_band",
     "item_yasha",
     "item_dragon_lance",
-    "item_null_talisman"
+    "item_urn_of_shadows"
    ],
    "late": [
     "item_ultimate_orb",
     "item_demon_edge",
-    "item_black_king_bar",
     "item_skadi",
+    "item_black_king_bar",
     "item_eagle",
     "item_lesser_crit",
     "item_butterfly",
     "item_greater_crit",
-    "item_hurricane_pike",
-    "item_force_staff"
+    "item_hyperstone",
+    "item_hurricane_pike"
    ],
    "mid": [
     "item_blade_of_alacrity",
     "item_diadem",
     "item_manta",
     "item_yasha",
-    "item_ultimate_orb",
     "item_dragon_lance",
+    "item_ultimate_orb",
     "item_aghanims_shard",
     "item_skadi",
     "item_staff_of_wizardry",
@@ -5212,22 +5233,22 @@
     "item_boots",
     "item_chainmail",
     "item_phase_boots",
-    "item_bracer",
     "item_soul_ring",
-    "item_lifesteal",
+    "item_bracer",
     "item_ring_of_health",
     "item_void_stone",
     "item_pers",
-    "item_tranquil_boots"
+    "item_lifesteal",
+    "item_vitality_booster"
    ],
    "late": [
+    "item_shivas_guard",
     "item_ultimate_scepter",
     "item_mystic_staff",
-    "item_shivas_guard",
-    "item_black_king_bar",
     "item_sheepstick",
-    "item_soul_booster",
+    "item_black_king_bar",
     "item_reaver",
+    "item_soul_booster",
     "item_refresher",
     "item_crellas_crozier",
     "item_blink"
@@ -5237,8 +5258,8 @@
     "item_staff_of_wizardry",
     "item_ogre_axe",
     "item_point_booster",
-    "item_aghanims_shard",
     "item_blade_of_alacrity",
+    "item_aghanims_shard",
     "item_ultimate_scepter",
     "item_consecrated_wraps",
     "item_vitality_booster",
@@ -5248,13 +5269,13 @@
     "item_gauntlets",
     "item_branches",
     "item_tango",
-    "item_quelling_blade",
     "item_magic_stick",
     "item_circlet",
+    "item_quelling_blade",
     "item_faerie_fire",
     "item_ring_of_protection",
-    "item_flask",
-    "item_enchanted_mango"
+    "item_enchanted_mango",
+    "item_wind_lace"
    ]
   },
   "tinker": {
@@ -5272,13 +5293,13 @@
     "item_mystic_staff",
     "item_shivas_guard",
     "item_aether_lens",
-    "item_sange",
     "item_black_king_bar",
-    "item_kaya_and_sange",
+    "item_sange",
     "item_sheepstick",
-    "item_cyclone",
     "item_dagon",
-    "item_ultimate_orb"
+    "item_kaya_and_sange",
+    "item_ultimate_orb",
+    "item_cyclone"
    ],
    "mid": [
     "item_ogre_axe",
@@ -5311,48 +5332,48 @@
     "item_power_treads",
     "item_ogre_axe",
     "item_broadsword",
+    "item_wraith_band",
     "item_void_stone",
     "item_bottle",
-    "item_wraith_band",
-    "item_echo_sabre",
     "item_soul_ring",
-    "item_chainmail"
+    "item_chainmail",
+    "item_phase_boots"
    ],
    "late": [
     "item_demon_edge",
-    "item_black_king_bar",
     "item_lesser_crit",
-    "item_harpoon",
     "item_greater_crit",
-    "item_hyperstone",
-    "item_eagle",
+    "item_black_king_bar",
+    "item_harpoon",
     "item_silver_edge",
+    "item_invis_sword",
+    "item_eagle",
     "item_swift_blink",
-    "item_assault"
+    "item_hyperstone"
    ],
    "mid": [
     "item_blink",
-    "item_echo_sabre",
     "item_ogre_axe",
-    "item_broadsword",
+    "item_echo_sabre",
     "item_mithril_hammer",
-    "item_blitz_knuckles",
-    "item_diadem",
+    "item_broadsword",
     "item_claymore",
-    "item_invis_sword",
-    "item_black_king_bar"
+    "item_black_king_bar",
+    "item_blade_of_alacrity",
+    "item_blitz_knuckles",
+    "item_invis_sword"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
-    "item_magic_stick",
     "item_tango",
+    "item_magic_stick",
     "item_circlet",
-    "item_quelling_blade",
     "item_faerie_fire",
+    "item_quelling_blade",
     "item_ward_observer",
     "item_slippers",
-    "item_ward_sentry"
+    "item_boots"
    ]
   },
   "treant": {
@@ -5406,24 +5427,24 @@
     "item_power_treads",
     "item_ring_of_health",
     "item_void_stone",
-    "item_broadsword",
     "item_pers",
+    "item_broadsword",
     "item_wraith_band",
-    "item_javelin",
     "item_chainmail",
-    "item_phase_boots"
+    "item_phase_boots",
+    "item_javelin"
    ],
    "late": [
     "item_black_king_bar",
     "item_demon_edge",
     "item_basher",
     "item_sange",
-    "item_blink",
     "item_eagle",
+    "item_blink",
     "item_monkey_king_bar",
     "item_reaver",
     "item_ultimate_scepter",
-    "item_sange_and_yasha"
+    "item_satanic"
    ],
    "mid": [
     "item_ogre_axe",
@@ -5434,8 +5455,8 @@
     "item_mithril_hammer",
     "item_sange",
     "item_sange_and_yasha",
-    "item_diadem",
-    "item_black_king_bar"
+    "item_black_king_bar",
+    "item_pers"
    ],
    "start": [
     "item_branches",
@@ -5456,39 +5477,42 @@
     "item_tranquil_boots",
     "item_chainmail",
     "item_urn_of_shadows",
-    "item_bracer"
+    "item_bottle",
+    "item_phase_boots",
+    "item_bracer",
+    "item_bloodslinger"
    ],
    "late": [
     "item_cyclone",
     "item_black_king_bar",
-    "item_force_staff",
     "item_ultimate_scepter",
     "item_blink",
+    "item_consecrated_wraps",
+    "item_force_staff",
     "item_aeon_disk",
-    "item_solar_crest",
-    "item_glimmer_cape",
     "item_vladmir",
-    "item_lotus_orb"
+    "item_lotus_orb",
+    "item_solar_crest"
    ],
    "mid": [
     "item_blink",
     "item_phase_boots",
-    "item_staff_of_wizardry",
     "item_ogre_axe",
+    "item_staff_of_wizardry",
     "item_aghanims_shard",
-    "item_arcane_boots",
-    "item_point_booster",
-    "item_cyclone",
     "item_mithril_hammer",
-    "item_ghost"
+    "item_point_booster",
+    "item_arcane_boots",
+    "item_cyclone",
+    "item_vitality_booster"
    ],
    "start": [
     "item_branches",
     "item_tango",
-    "item_ward_dispenser",
     "item_blood_grenade",
-    "item_ward_sentry",
+    "item_ward_dispenser",
     "item_faerie_fire",
+    "item_ward_sentry",
     "item_smoke_of_deceit",
     "item_boots",
     "item_wind_lace",
@@ -5498,8 +5522,8 @@
   "undying": {
    "early": [
     "item_boots",
-    "item_chainmail",
     "item_soul_ring",
+    "item_chainmail",
     "item_phase_boots",
     "item_bracer",
     "item_arcane_boots",
@@ -5513,8 +5537,8 @@
     "item_black_king_bar",
     "item_ultimate_scepter",
     "item_soul_booster",
-    "item_force_staff",
     "item_reaver",
+    "item_force_staff",
     "item_glimmer_cape",
     "item_lotus_orb",
     "item_crellas_crozier",
@@ -5530,15 +5554,15 @@
     "item_tiara_of_selemene",
     "item_octarine_core",
     "item_ogre_axe",
-    "item_mithril_hammer"
+    "item_staff_of_wizardry"
    ],
    "start": [
     "item_branches",
     "item_enchanted_mango",
-    "item_ward_dispenser",
-    "item_blood_grenade",
     "item_tango",
     "item_gauntlets",
+    "item_ward_dispenser",
+    "item_blood_grenade",
     "item_smoke_of_deceit",
     "item_magic_stick",
     "item_ward_sentry",
@@ -5560,11 +5584,11 @@
    ],
    "late": [
     "item_abyssal_blade",
-    "item_sange",
-    "item_basher",
     "item_eagle",
-    "item_black_king_bar",
+    "item_sange",
     "item_demon_edge",
+    "item_black_king_bar",
+    "item_basher",
     "item_monkey_king_bar",
     "item_swift_blink",
     "item_ultimate_scepter",
@@ -5576,11 +5600,11 @@
     "item_blink",
     "item_bfury",
     "item_ogre_axe",
-    "item_pers",
     "item_black_king_bar",
     "item_basher",
+    "item_pers",
     "item_blade_of_alacrity",
-    "item_point_booster"
+    "item_staff_of_wizardry"
    ],
    "start": [
     "item_branches",
@@ -5590,9 +5614,9 @@
     "item_magic_stick",
     "item_circlet",
     "item_ward_observer",
-    "item_gauntlets",
     "item_slippers",
-    "item_tpscroll"
+    "item_gauntlets",
+    "item_ward_sentry"
    ]
   },
   "vengefulspirit": {
@@ -5610,27 +5634,27 @@
    ],
    "late": [
     "item_eagle",
+    "item_dragon_lance",
     "item_manta",
     "item_hydras_breath",
     "item_butterfly",
-    "item_ultimate_scepter",
     "item_yasha",
-    "item_demon_edge",
+    "item_ultimate_scepter",
     "item_black_king_bar",
-    "item_lesser_crit",
-    "item_greater_crit"
+    "item_demon_edge",
+    "item_lesser_crit"
    ],
    "mid": [
     "item_blade_of_alacrity",
-    "item_specialists_array",
     "item_staff_of_wizardry",
-    "item_broadsword",
+    "item_specialists_array",
     "item_ogre_axe",
+    "item_broadsword",
     "item_point_booster",
     "item_ultimate_scepter",
     "item_yasha",
     "item_diadem",
-    "item_pavise"
+    "item_manta"
    ],
    "start": [
     "item_branches",
@@ -5642,7 +5666,7 @@
     "item_blood_grenade",
     "item_quelling_blade",
     "item_slippers",
-    "item_smoke_of_deceit"
+    "item_magic_wand"
    ]
   },
   "venomancer": {
@@ -5654,31 +5678,31 @@
     "item_power_treads",
     "item_chainmail",
     "item_bracer",
+    "item_bloodslinger",
     "item_null_talisman",
-    "item_javelin",
-    "item_staff_of_wizardry"
+    "item_javelin"
    ],
    "late": [
-    "item_force_staff",
     "item_ultimate_scepter",
+    "item_force_staff",
     "item_glimmer_cape",
     "item_blink",
-    "item_mystic_staff",
-    "item_pipe",
     "item_lotus_orb",
-    "item_guardian_greaves",
+    "item_mystic_staff",
     "item_solar_crest",
-    "item_sheepstick"
+    "item_guardian_greaves",
+    "item_pipe",
+    "item_cyclone"
    ],
    "mid": [
     "item_arcane_boots",
     "item_staff_of_wizardry",
     "item_diadem",
     "item_spirit_vessel",
-    "item_glimmer_cape",
-    "item_force_staff",
     "item_pavise",
+    "item_force_staff",
     "item_solar_crest",
+    "item_glimmer_cape",
     "item_mekansm",
     "item_guardian_greaves"
    ],
@@ -5700,24 +5724,24 @@
     "item_boots",
     "item_wraith_band",
     "item_power_treads",
-    "item_null_talisman",
     "item_bracer",
+    "item_null_talisman",
     "item_blade_of_alacrity",
-    "item_ring_of_health",
     "item_travel_boots",
-    "item_cloak",
-    "item_void_stone"
+    "item_ring_of_health",
+    "item_void_stone",
+    "item_pers"
    ],
    "late": [
     "item_ultimate_orb",
     "item_black_king_bar",
     "item_skadi",
-    "item_hurricane_pike",
-    "item_force_staff",
     "item_manta",
-    "item_eagle",
     "item_sphere",
-    "item_mystic_staff",
+    "item_hurricane_pike",
+    "item_blink",
+    "item_eagle",
+    "item_force_staff",
     "item_butterfly"
    ],
    "mid": [
@@ -5730,7 +5754,7 @@
     "item_diadem",
     "item_manta",
     "item_ogre_axe",
-    "item_mage_slayer"
+    "item_mithril_hammer"
    ],
    "start": [
     "item_branches",
@@ -5740,8 +5764,8 @@
     "item_ward_observer",
     "item_enchanted_mango",
     "item_slippers",
-    "item_quelling_blade",
     "item_magic_stick",
+    "item_quelling_blade",
     "item_magic_wand"
    ]
   },
@@ -5791,149 +5815,149 @@
     "item_magic_stick",
     "item_ward_observer",
     "item_mantle",
-    "item_magic_wand",
-    "item_ward_sentry"
+    "item_blood_grenade",
+    "item_magic_wand"
    ]
   },
   "void_spirit": {
    "early": [
     "item_boots",
     "item_bottle",
-    "item_urn_of_shadows",
-    "item_diadem",
+    "item_wraith_band",
     "item_power_treads",
+    "item_urn_of_shadows",
+    "item_void_stone",
+    "item_ring_of_health",
+    "item_diadem",
     "item_chainmail",
-    "item_phase_boots",
-    "item_bracer",
-    "item_null_talisman",
-    "item_void_stone"
+    "item_phase_boots"
    ],
    "late": [
+    "item_ultimate_orb",
+    "item_skadi",
+    "item_manta",
     "item_ultimate_scepter",
     "item_black_king_bar",
-    "item_yasha",
-    "item_soul_booster",
-    "item_yasha_and_kaya",
-    "item_ultimate_orb",
-    "item_octarine_core",
     "item_witch_blade",
+    "item_yasha",
     "item_mystic_staff",
-    "item_shivas_guard"
+    "item_lesser_crit",
+    "item_devastator"
    ],
    "mid": [
-    "item_staff_of_wizardry",
-    "item_spirit_vessel",
-    "item_aghanims_shard",
-    "item_kaya",
-    "item_ogre_axe",
     "item_blade_of_alacrity",
+    "item_aghanims_shard",
     "item_diadem",
-    "item_point_booster",
-    "item_power_treads",
-    "item_cyclone"
+    "item_yasha",
+    "item_staff_of_wizardry",
+    "item_mage_slayer",
+    "item_pers",
+    "item_spirit_vessel",
+    "item_ogre_axe",
+    "item_manta"
    ],
    "start": [
     "item_branches",
     "item_tango",
     "item_ward_observer",
-    "item_faerie_fire",
     "item_circlet",
-    "item_quelling_blade",
+    "item_faerie_fire",
     "item_magic_stick",
-    "item_ward_dispenser",
-    "item_blood_grenade",
-    "item_mantle"
+    "item_slippers",
+    "item_ward_sentry",
+    "item_quelling_blade",
+    "item_ward_dispenser"
    ]
   },
   "warlock": {
    "early": [
     "item_boots",
-    "item_arcane_boots",
-    "item_null_talisman"
+    "item_bloodslinger",
+    "item_arcane_boots"
    ],
    "late": [
-    "item_ultimate_scepter",
     "item_blink",
-    "item_glimmer_cape",
-    "item_force_staff",
-    "item_refresher",
-    "item_solar_crest",
-    "item_travel_boots",
-    "item_aeon_disk",
     "item_vladmir",
-    "item_guardian_greaves"
+    "item_ultimate_scepter",
+    "item_force_staff",
+    "item_solar_crest",
+    "item_glimmer_cape",
+    "item_refresher",
+    "item_ristuls_devotion",
+    "item_aether_lens",
+    "item_travel_boots"
    ],
    "mid": [
     "item_arcane_boots",
-    "item_glimmer_cape",
     "item_pavise",
-    "item_aghanims_shard",
     "item_solar_crest",
     "item_staff_of_wizardry",
+    "item_ancient_janggo",
     "item_point_booster",
-    "item_hand_of_midas",
-    "item_ghost",
-    "item_force_staff"
+    "item_glimmer_cape",
+    "item_force_staff",
+    "item_mekansm",
+    "item_ghost"
    ],
    "start": [
     "item_branches",
-    "item_blood_grenade",
-    "item_tango",
     "item_ward_dispenser",
+    "item_blood_grenade",
     "item_smoke_of_deceit",
+    "item_tango",
     "item_ward_sentry",
-    "item_magic_stick",
-    "item_faerie_fire",
+    "item_mantle",
     "item_enchanted_mango",
-    "item_sobi_mask"
+    "item_faerie_fire",
+    "item_magic_stick"
    ]
   },
   "weaver": {
    "early": [
-    "item_boots",
     "item_falcon_blade",
+    "item_boots",
     "item_power_treads",
     "item_urn_of_shadows",
     "item_wraith_band",
     "item_diadem",
     "item_javelin",
     "item_mithril_hammer",
-    "item_void_stone",
+    "item_bloodslinger",
     "item_blade_of_alacrity"
    ],
    "late": [
     "item_demon_edge",
     "item_lesser_crit",
-    "item_greater_crit",
     "item_black_king_bar",
     "item_ultimate_orb",
-    "item_hyperstone",
-    "item_force_staff",
-    "item_reaver",
+    "item_greater_crit",
     "item_relic",
-    "item_satanic"
+    "item_hyperstone",
+    "item_sphere",
+    "item_blink",
+    "item_force_staff"
    ],
    "mid": [
     "item_mithril_hammer",
-    "item_aghanims_shard",
     "item_blade_of_alacrity",
-    "item_dragon_lance",
+    "item_aghanims_shard",
     "item_desolator",
+    "item_dragon_lance",
     "item_spirit_vessel",
+    "item_diadem",
     "item_ogre_axe",
-    "item_staff_of_wizardry",
     "item_maelstrom",
-    "item_diadem"
+    "item_staff_of_wizardry"
    ],
    "start": [
     "item_branches",
-    "item_faerie_fire",
-    "item_tango",
     "item_circlet",
+    "item_tango",
+    "item_faerie_fire",
     "item_magic_stick",
-    "item_magic_wand",
     "item_blood_grenade",
     "item_ward_dispenser",
+    "item_magic_wand",
     "item_ward_sentry",
     "item_quelling_blade"
    ]
@@ -5941,92 +5965,92 @@
   "windrunner": {
    "early": [
     "item_boots",
+    "item_wraith_band",
     "item_power_treads",
-    "item_null_talisman",
-    "item_javelin",
     "item_urn_of_shadows",
-    "item_bracer",
+    "item_null_talisman",
     "item_blade_of_alacrity",
-    "item_bottle",
+    "item_broadsword",
     "item_chainmail",
-    "item_mithril_hammer"
+    "item_mithril_hammer",
+    "item_specialists_array"
    ],
    "late": [
     "item_blink",
+    "item_consecrated_wraps",
+    "item_black_king_bar",
     "item_demon_edge",
+    "item_diffusal_blade",
+    "item_dragon_lance",
     "item_lesser_crit",
     "item_greater_crit",
-    "item_consecrated_wraps",
-    "item_force_staff",
-    "item_reaver",
-    "item_black_king_bar",
-    "item_satanic",
-    "item_ultimate_orb"
+    "item_specialists_array",
+    "item_hydras_breath"
    ],
    "mid": [
     "item_essence_distiller",
-    "item_mithril_hammer",
-    "item_maelstrom",
-    "item_ogre_axe",
-    "item_hyperstone",
-    "item_mjollnir",
-    "item_black_king_bar",
-    "item_blink",
     "item_vitality_booster",
-    "item_blade_of_alacrity"
+    "item_consecrated_wraps",
+    "item_blade_of_alacrity",
+    "item_ogre_axe",
+    "item_dragon_lance",
+    "item_mithril_hammer",
+    "item_staff_of_wizardry",
+    "item_specialists_array",
+    "item_falcon_blade"
    ],
    "start": [
     "item_branches",
-    "item_circlet",
     "item_tango",
+    "item_circlet",
+    "item_ward_dispenser",
     "item_blood_grenade",
     "item_faerie_fire",
-    "item_ward_dispenser",
     "item_ward_sentry",
     "item_magic_stick",
     "item_ward_observer",
-    "item_quelling_blade"
+    "item_smoke_of_deceit"
    ]
   },
   "winter_wyvern": {
    "early": [
     "item_boots",
-    "item_power_treads",
-    "item_null_talisman"
+    "item_bloodslinger"
    ],
    "late": [
     "item_force_staff",
-    "item_glimmer_cape",
-    "item_blink",
     "item_aeon_disk",
+    "item_blink",
+    "item_glimmer_cape",
+    "item_travel_boots",
     "item_invis_sword",
     "item_consecrated_wraps",
-    "item_black_king_bar",
-    "item_aether_lens",
-    "item_cyclone",
-    "item_lotus_orb"
+    "item_ultimate_orb",
+    "item_refresher",
+    "item_sphere"
    ],
    "mid": [
     "item_blink",
     "item_power_treads",
     "item_arcane_boots",
     "item_staff_of_wizardry",
-    "item_vitality_booster",
-    "item_force_staff",
     "item_glimmer_cape",
-    "item_consecrated_wraps"
+    "item_force_staff",
+    "item_ghost",
+    "item_vitality_booster",
+    "item_aghanims_shard"
    ],
    "start": [
     "item_branches",
     "item_tango",
+    "item_ward_dispenser",
     "item_faerie_fire",
     "item_blood_grenade",
-    "item_ward_dispenser",
     "item_smoke_of_deceit",
     "item_ward_sentry",
+    "item_mantle",
     "item_magic_stick",
-    "item_circlet",
-    "item_quelling_blade"
+    "item_enchanted_mango"
    ]
   },
   "wisp": {
@@ -6034,93 +6058,92 @@
     "item_helm_of_iron_will",
     "item_helm_of_the_dominator",
     "item_soul_ring",
+    "item_null_talisman",
     "item_staff_of_wizardry",
     "item_bottle",
-    "item_null_talisman",
     "item_ogre_axe",
     "item_point_booster",
-    "item_chainmail",
-    "item_urn_of_shadows"
+    "item_urn_of_shadows",
+    "item_blade_of_alacrity"
    ],
    "late": [
     "item_hyperstone",
-    "item_reaver",
     "item_shivas_guard",
+    "item_reaver",
     "item_mjollnir",
-    "item_satanic",
-    "item_demon_edge",
     "item_maelstrom",
     "item_mystic_staff",
+    "item_demon_edge",
     "item_black_king_bar",
+    "item_satanic",
     "item_lesser_crit"
    ],
    "mid": [
     "item_ogre_axe",
-    "item_mithril_hammer",
     "item_blade_of_alacrity",
+    "item_mithril_hammer",
     "item_ultimate_scepter",
     "item_point_booster",
     "item_staff_of_wizardry",
     "item_black_king_bar",
     "item_platemail",
-    "item_maelstrom",
-    "item_aghanims_shard"
+    "item_aghanims_shard",
+    "item_mekansm"
    ],
    "start": [
     "item_branches",
     "item_gauntlets",
-    "item_tango",
     "item_sobi_mask",
+    "item_tango",
     "item_magic_stick",
     "item_faerie_fire",
     "item_ward_observer",
     "item_circlet",
-    "item_ring_of_regen",
+    "item_blood_grenade",
     "item_ward_sentry"
    ]
   },
   "witch_doctor": {
    "early": [
     "item_boots",
-    "item_arcane_boots",
-    "item_urn_of_shadows",
-    "item_null_talisman"
+    "item_bloodslinger",
+    "item_arcane_boots"
    ],
    "late": [
     "item_blink",
-    "item_force_staff",
-    "item_glimmer_cape",
-    "item_consecrated_wraps",
     "item_solar_crest",
-    "item_ultimate_scepter",
+    "item_vladmir",
+    "item_glimmer_cape",
     "item_aeon_disk",
-    "item_black_king_bar",
+    "item_force_staff",
+    "item_ultimate_scepter",
     "item_holy_locket",
-    "item_vladmir"
+    "item_consecrated_wraps",
+    "item_cyclone"
    ],
    "mid": [
     "item_arcane_boots",
+    "item_blink",
     "item_pavise",
     "item_glimmer_cape",
     "item_aghanims_shard",
     "item_staff_of_wizardry",
-    "item_solar_crest",
-    "item_blink",
     "item_vitality_booster",
     "item_force_staff",
-    "item_holy_locket"
+    "item_solar_crest",
+    "item_consecrated_wraps"
    ],
    "start": [
     "item_branches",
+    "item_blood_grenade",
     "item_ward_dispenser",
     "item_tango",
-    "item_blood_grenade",
     "item_smoke_of_deceit",
-    "item_faerie_fire",
     "item_ward_sentry",
     "item_enchanted_mango",
-    "item_magic_stick",
-    "item_circlet"
+    "item_mantle",
+    "item_faerie_fire",
+    "item_magic_stick"
    ]
   },
   "zuus": {
@@ -6152,8 +6175,8 @@
     "item_staff_of_wizardry",
     "item_ogre_axe",
     "item_point_booster",
-    "item_blade_of_alacrity",
     "item_aghanims_shard",
+    "item_blade_of_alacrity",
     "item_ultimate_scepter",
     "item_kaya",
     "item_arcane_boots",
@@ -6164,10 +6187,10 @@
     "item_branches",
     "item_tango",
     "item_ward_observer",
-    "item_faerie_fire",
     "item_enchanted_mango",
-    "item_blood_grenade",
+    "item_faerie_fire",
     "item_ward_dispenser",
+    "item_blood_grenade",
     "item_ward_sentry",
     "item_circlet",
     "item_magic_stick"
@@ -6175,6 +6198,6 @@
   }
  },
  "note": "Up to 10 most bought items per hero and game stage, most bought first.",
- "patch": "7.41f",
+ "patch": "7.42",
  "source": "OpenDota /api/heroes/{id}/itemPopularity (public aggregate stats of recent public matches)"
 }

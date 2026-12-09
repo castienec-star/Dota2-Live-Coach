@@ -5,13 +5,13 @@
 `coach/data/items.json`, `coach/data/heroes.json` and `coach/data/knowledge.json`
 are derived from `build/items.json`, `build/heroes.json`,
 `build/hero_abilities.json` and `build/abilities.json` in
-[dotaconstants](https://github.com/odota/dotaconstants) (patch 7.41).
+[dotaconstants](https://github.com/odota/dotaconstants) (patch 7.42).
 MIT License, Copyright (c) 2017 The OpenDota Project. The MIT license text
 below applies to it as well.
 
 ## Neutral camp positions
 
-`coach/data/camps_7_41.json` is derived from `src/gem/data/camp_zones.json` in
+`coach/data/camps_7_42.json` is derived from `src/gem/data/camp_zones.json` in
 [gem-dota](https://github.com/whanyu1212/gem-dota). The camp centres were
 shifted from replay coordinates to GSI world coordinates (minus 16384).
 

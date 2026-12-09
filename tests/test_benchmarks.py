@@ -216,10 +216,10 @@ def test_how_am_i_doing_intent(text):
 
 def test_spoken_verdicts():
     answers = Answers({}, {})
-    assert answers.answer("how am I doing", jugg(900, 300, 350, 40)).startswith(
+    assert answers.answer("how am I doing", jugg(900, 300, 450, 30)).startswith(
         "You're behind for 15 minutes, your last hits are low."
     )
-    assert "Black King Bar" in answers.answer("how am I doing", jugg(900, 300, 350, 40))
+    assert "Black King Bar" in answers.answer("how am I doing", jugg(900, 300, 450, 30))
     assert answers.answer("am I ahead", jugg(900, 450, 500, 75)).startswith("You're about even")
     assert answers.answer("am I ahead", jugg(900, 620, 700, 110)).startswith("You're ahead for 15 minutes.")
     assert answers.answer("how am I doing", jugg(clock=60)).startswith("The game has just started.")
