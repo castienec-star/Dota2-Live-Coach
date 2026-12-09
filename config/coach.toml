@@ -145,6 +145,18 @@ lead = 10
 enabled = true
 nights = 3
 
+[reminders.pull]
+# Supports only (positions 4 and 5, once you've told the coach your position):
+# "Pull the small camp now" at :13 of each minute from 2:13 to "until" (9:13),
+# only when your hero stands within "radius" map units of your own side's small
+# camp, at most "times" a match. GSI doesn't show the lane, so it never knows if
+# a pull is a good idea right now; it only reminds you the habit exists.
+# Off in experienced mode. Docs: docs/strategy/support-play.md
+first = 133
+until = 553
+radius = 1000
+times = 3
+
 [reminders.roshan]
 # One reminder at this minute that a won fight is the time to take Roshan.
 enabled = true
@@ -195,6 +207,15 @@ below = 50
 [reminders.ward]
 # Remind when an observer ward has sat in your inventory this many seconds.
 hold_seconds = 60
+
+[reminders.buy_ward]
+# Supports only (positions 4 and 5): "You have no observer ward. Buy one" when
+# no observer ward has been in your inventory or stash for "empty" seconds,
+# counted from "first" (1:30); again every "every" seconds while you still have
+# none. Off in experienced mode. Docs: docs/strategy/support-play.md
+first = 90
+empty = 180
+every = 300
 
 [reminders.aegis]
 # When you pick up the Aegis: take high ground with your whole team, don't farm.

@@ -8,7 +8,7 @@ from coach.app_api import Api
 from coach.config import load
 from coach.game_questions import ASKS, ITEMS_CHECK, parse_result, parse_yes_no
 from coach.lineup import parse_position
-from coach.rules import objectives, timers, windows
+from coach.rules import objectives, support, timers, windows
 from coach.rules.death_tip import STAGE_TIPS, now_worded
 from coach.rules.hero import AegisPush
 from coach.speaker import Speaker
@@ -56,7 +56,7 @@ def test_time_critical_lines_have_built_in_spanish():
 
 def test_fixed_lines_have_built_in_spanish():
     lines = [objectives.NIGHT, objectives.ROSHAN, windows.OURS.format(end=25), windows.THEIRS.format(end=30),
-             ITEMS_CHECK, *(ask.text for ask in ASKS)]
+             ITEMS_CHECK, *(ask.text for ask in ASKS), support.PULL, support.PULL_EXPLAIN, support.BUY_WARD]
     for tips in STAGE_TIPS.values():
         lines += tips + [now_worded(t) for t in tips]
     for line in lines:

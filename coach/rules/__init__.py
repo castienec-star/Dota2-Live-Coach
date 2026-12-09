@@ -32,6 +32,7 @@ PRIORITY = {
     "water_rune": HIGH,
     "stack": HIGH,
     "aegis": HIGH,
+    "pull": HIGH,
 }
 
 
