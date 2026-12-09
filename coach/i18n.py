@@ -265,6 +265,15 @@ SPEECH_ES: list[tuple[str, str]] = [
     ("Buy {item} now, you'll get your {target} later.", "Compra {item} ahora, tu {target} lo sacas después."),
     ("Use your wand, {charges} charges.", "Usa tu varita, tiene {charges} cargas."),
     ("Place your observer ward.", "Pon tu observer ward."),
+    # Support nudges (coach/rules/support.py)
+    ("Pull the small camp now, then walk back to lane.",
+     "Haz pull al campamento pequeño ahora y vuelve a tu línea."),
+    ("Pull the small camp now: hit a creep there at :15 and walk back to your lane, "
+     "so your creeps follow it and your core gets a safer lane.",
+     "Haz pull al campamento pequeño ahora: golpea un creep allí en el segundo 15 y vuelve a tu línea, "
+     "para que tus creeps lo sigan y tu core tenga una línea más segura."),
+    ("You have no observer ward. Buy one and keep one up near the river.",
+     "No tienes observer ward. Compra uno y mantén uno puesto cerca del río."),
     ("You have the Aegis: take high ground with your whole team now, don't go farm.",
      "Tienes el Aegis: sube a la base enemiga con todo tu equipo ahora, no vayas a farmear."),
     ("Your Aegis runs out in a minute: push with your team now.",

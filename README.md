@@ -253,6 +253,7 @@ built-in voice. Defaults follow patch 7.41:
 | Wisdom shrines | 20 s before 7:00, then every 7 minutes |
 | Water rune | 10 s before 2:00 and 4:00 (mid only, once your position is known) |
 | Stack the camp | at :53 each minute until 11:53, only when your hero is near a neutral camp |
+| Pull the small camp now (supports) | at :13 each minute from 2:13 to 9:13, only for positions 4 and 5 standing by their own side's small camp; at most 3 a match, the first one says how. Beginner mode only; `[reminders.pull]` |
 | Night has started | when night falls, for the first 3 nights (not Night Stalker's ultimate); `[reminders.night]` |
 | Think Roshan after a won fight | once, at 20:00; `[reminders.roshan]` |
 | Neutral items | when each tier opens: 5:00, 15:00, 25:00, 35:00 and 60:00 (the first time, how to craft one from Madstone) |
@@ -292,6 +293,7 @@ over. `explain_times = 0` in a reminder's table turns that off, `2` says it twic
 | Skill point unused | 10 s after a level-up you haven't spent (up to level 16) |
 | Use your wand | Hurt under 50% with a Magic Wand/Stick of 10+ charges |
 | Place your observer ward | An observer ward has sat in your inventory for 60 s |
+| You have no observer ward. Buy one (supports) | Positions 4 and 5 only: no observer ward in your inventory or stash for 3 minutes (counted from 1:30), then every 5 minutes while you still have none. Beginner mode only; `[reminders.buy_ward]` |
 | You have the Aegis: take high ground with your whole team now | The Aegis appears in your inventory; 4 minutes later, if you still hold it, "Your Aegis runs out in a minute". Beginner mode only; `[reminders.aegis]` |
 
 Item builds are per hero in the `[builds]` section of `coach.toml`, for

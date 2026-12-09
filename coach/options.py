@@ -87,6 +87,9 @@ REMINDER_GROUPS = (
         Reminder("night", "Night is starting", "When night falls and vision gets shorter.", _r(
             "night", ("nights", "For the first", "count", "Number of nights.", 1, 20),
         )),
+        Reminder("pull", "Pull the small camp (supports)", "Positions 4 and 5: at :13 in the first minutes, only when you stand by your own small camp.", _r(
+            "pull", ("until", "Stop reminding after", "clock", "Game time of the last pull reminder."),
+        )),
         Reminder("roshan", "Think Roshan", "Once, a reminder that Roshan is worth taking after a won fight.", _r(
             "roshan", ("minute", "At minute", "minute", "", 5, 90),
         )),
@@ -119,6 +122,9 @@ REMINDER_GROUPS = (
         )),
         Reminder("ward", "Place your ward", "When an observer ward stays in your inventory.", _r(
             "ward", ("hold_seconds", "After carrying it", "seconds", "", 10, 600),
+        )),
+        Reminder("buy_ward", "Buy a ward (supports)", "Positions 4 and 5: when you've had no observer ward for a few minutes.", _r(
+            "buy_ward", ("empty", "After going without one", "seconds", "", 30, 900),
         )),
         Reminder("aegis", "You have the Aegis: push", "When you pick up the Aegis, and a minute before it runs out.", _r(
             "aegis", ("warn_after", "Runs-out warning after", "seconds", "0 turns it off.", 0, 300),

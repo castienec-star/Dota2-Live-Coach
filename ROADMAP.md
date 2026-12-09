@@ -194,7 +194,7 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
     note the stronger creep waves. *Why:* a free Aghanim's Shard for the
     poorest teammate is the easiest objective in the game and Herald teams
     leave both on the map for 20 minutes.
-27. [ ] **Support nudges: pull and wards.** For positions 4 and 5 only: "pull
+27. [x] **Support nudges: pull and wards.** For positions 4 and 5 only: "pull
     the small camp now" at about :13 when the hero stands near its own easy
     camp in the laning phase (beginner mode, a few times a match), and "you
     have no ward, buy one" when no observer ward has been in the inventory
@@ -208,6 +208,13 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
 
 ## Ideas to look at later
 
+- Support nudges, next (after item 27, `coach/rules/support.py`): "carry a
+  smoke for your team" for positions 4 and 5 from 10:00 when no
+  `item_smoke_of_deceit` is in their slots at a 7-minute restock, and a
+  sentry/dust line when the player told the coach about an invisible enemy
+  hero (`docs/strategy/support-play.md`). The pull line could also skip a
+  minute when the player stood by the camp at :13 of the last minute and
+  never left, as they are likely just blocking or afk.
 - Done: "How did I do today?" (voice, or typed `today`): today's record
   from the saved reviews, the point that came up most with one thing to try
   next game, and a good-game-to-stop-on or short-break line
