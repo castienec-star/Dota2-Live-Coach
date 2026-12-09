@@ -189,6 +189,8 @@ STAGE_TIPS = {
         "Next life, last hit when a creep's health drops under one hit, and don't chase kills.",
         "Early deaths usually come from walking past the river without vision. Stay on your side of the lane.",
         "Go back or use your regen when your health is low, instead of staying for one more creep.",
+        "Next life, trade close to your tower, so chasing you costs the enemy.",
+        "Pull creep aggro to deny the ranged creep and keep the lane near your tower.",
     ],
     ("laning phase", "support"): [
         "Early deaths usually come from walking past the river without vision. Ward before you walk forward.",
@@ -199,16 +201,20 @@ STAGE_TIPS = {
         "Next life, farm the jungle camp between waves instead of walking around the map.",
         "Farm on your side of the map. The far lanes are where you get caught alone.",
         "After a won fight, take a tower or Roshan instead of going back to farm.",
+        "Next life, walk back to your team after you clear a wave, so they never fight four against five.",
+        "Turn every gank into a kill or a tower.",
     ],
     ("mid game", "support"): [
         "As a support, stay with your team, and buy wards and a Glimmer Cape or Force Staff.",
         "Keep wards up on your side of the map and walk with your cores, not alone.",
         "After a won fight, take a tower or Roshan with your team.",
+        "Before a fight over an objective, back off, regroup, then fight together.",
     ],
     ("late game", "core"): [
         "Never farm a side lane alone now. One death this late can lose the game.",
         "Go to the enemy high ground only with your whole team, best with Aegis.",
         "Defend your base together. Don't trade a Barracks for farm in a far lane.",
+        "Use your Black King Bar to get out of a gank, not only to start a fight.",
     ],
     ("late game", "support"): [
         "Stay with your team now. One pick-off this late can lose the game.",

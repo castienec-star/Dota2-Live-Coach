@@ -155,7 +155,7 @@ def test_builtin_tips_fit_role_and_stage(payload, clock, position, stage):
 
     snap = calm(Snapshot.from_payload(payload), clock, "npc_dota_hero_axe")
     tips = BuiltinTips(position=lambda s: position)
-    said = [tips(snap) for _ in range(4)]
+    said = [tips(snap) for _ in range(len(STAGE_TIPS[stage]) + 1)]
     assert set(said) == set(STAGE_TIPS[stage])
     assert all(a != b for a, b in zip(said, said[1:]))
 
@@ -348,7 +348,7 @@ def test_focus_uses_the_stage_lines_worded_for_now(payload):
     snap = calm(Snapshot.from_payload(payload), 300, "npc_dota_hero_axe")
     snap.health = snap.max_health = 1000
     tips = BuiltinTips(position=lambda s: 1)
-    said = [tips.focus(snap) for _ in range(3)]
+    said = [tips.focus(snap) for _ in range(len(STAGE_TIPS[("laning phase", "core")]))]
     assert set(said) == {now_worded(line) for line in STAGE_TIPS[("laning phase", "core")]}
     assert not any("Next life" in line for line in said)
     assert said[0] == "Last hit when a creep's health drops under one hit, and don't chase kills."
