@@ -21,7 +21,7 @@ import time
 from collections.abc import Callable, Iterable, Iterator
 from pathlib import Path
 
-from . import i18n
+from . import hero_stats, i18n, learn
 from . import rank as rank_mod
 from . import review as review_mod
 from . import situational
@@ -45,12 +45,22 @@ FRAME = 1280  # samples per microphone read (80 ms)
 
 UNKNOWN = (
     "I can't help with that yet. Ask me how you're doing, what to focus on, "
-    "what to buy, how you did today, or about your next item, buyback or runes."
+    "what to buy, how you did today, what hero to learn, or about your next item, buyback or runes."
 )
 
 # First match wins, so the narrower questions come first.
 INTENTS: list[tuple[str, re.Pattern[str]]] = [
     ("buyback", re.compile(r"\bbuy ?backs?\b")),
+    # "What hero should I learn?", "which heroes are easy?", "who should I play as support?"
+    (
+        "learn_hero",
+        re.compile(
+            r"\b((what|which) heroe?s? (should|do|can|to|would) i (learn|play|pick|main|start)"
+            r"|(what|which) heroe?s? (are|is) (easy|simple|good for beginners)"
+            r"|heroe?s? to (learn|main|start with)|who should i (play|pick|learn|main)"
+            r"|(easy|simple|beginner|beginner friendly) heroe?s?)\b"
+        ),
+    ),
     # "My rank is Archon", "my MMR is 2500", "I'm a Herald", "what's my rank?"
     (
         "rank",
@@ -104,6 +114,13 @@ INTENTS: list[tuple[str, re.Pattern[str]]] = [
 # "¿Cómo voy?", "¿qué compro?", "¿cuál es mi siguiente objeto?".
 INTENTS_ES: list[tuple[str, re.Pattern[str]]] = [
     ("buyback", re.compile(r"\b(buy ?backs?|recompra|comprar de vuelta)\b")),
+    (
+        "learn_hero",
+        re.compile(
+            r"\b(que heroes? (deberia |debo |puedo )?(aprender|jugar|elegir|usar)"
+            r"|heroes? (facil(es)?|sencillos?|para aprender|para principiantes))\b"
+        ),
+    ),
     ("rank", re.compile(r"\b(mi (rango|medalla|m ?m ?r)|m ?m ?r|cual es mi rango)\b")),
     (
         "trend",
@@ -199,6 +216,7 @@ class Answers:
         self.tips = BuiltinTips(self.notes, position)
         self.reviews = reviews  # the saved post-game reviews, for "how did I do today?"
         self.clock = clock
+        self._hero_stats: dict | None = None  # loaded on the first "what hero should I learn?"
 
     def answer(self, text: str, snap: Snapshot) -> str:
         """The spoken answer; "" when there is nothing to say any more."""
@@ -216,11 +234,22 @@ class Answers:
             return rank_mod.tell(self.benchmarks.rank, text)
         if kind == "today":
             return review_mod.day_summary(self.reviews, self.clock())
+        if kind == "learn_hero":
+            return self.learn_hero(text, snap)
         if kind == "trend":
             return review_mod.trend_summary(self.reviews, self.clock())
         if snap.hero_name is None:
             return "I can't see your hero yet. Ask me again once the game has started."
         return getattr(self, kind)(snap)
+
+    def learn_hero(self, text: str, snap: Snapshot) -> str:
+        """"What hero should I learn?", in a match or between games (coach/learn.py)."""
+        if self._hero_stats is None:
+            self._hero_stats = hero_stats.load()
+        rank = self.benchmarks.rank.bracket() if self.benchmarks.rank is not None else None
+        position = self.position(snap) if self.position and snap.hero_name else 0
+        names = {h.key: h.name for h in self.heroes.heroes.values()}
+        return learn.suggest(text, rank, self._hero_stats, names, position)
 
     def next_item(self, snap: Snapshot) -> str:
         target = self.items.next_item(snap) if self.items else None
@@ -337,6 +366,11 @@ class VoiceLoop:
     itself up), and chime() tells the player it is listening. pending()
     returns a question the coach wants to ask the player (no wake word
     needed), such as the start-of-game questions.
+
+    After answering a question (and after an open question such as "how's
+    the game going?") it beeps and listens again for follow_up seconds, no
+    wake word needed, so the player can keep talking: "and after that?".
+    Silence ends the conversation; so do turns replies in a row.
     """
 
     def __init__(
@@ -352,6 +386,8 @@ class VoiceLoop:
         wake_word: str = "",
         clock: Callable[[], float] = time.monotonic,
         pending: Callable[[], Question | None] = lambda: None,
+        follow_up: float = 6.0,
+        turns: int = 4,
     ) -> None:
         self.wake = wake
         self.transcribe = transcribe
@@ -368,6 +404,15 @@ class VoiceLoop:
         self.answer_endpointer = Endpointer(
             self.endpointer.level, wait=5.0, silence=1.0, max_seconds=max(10.0, self.endpointer.max_seconds)
         )
+        # A follow-up can be a longer sentence: "we lost the fight mid, they have Black King Bar".
+        self.follow_up = follow_up
+        self.turns = turns
+        self.follow_endpointer = Endpointer(
+            self.endpointer.level,
+            wait=follow_up,
+            silence=1.0,
+            max_seconds=max(8.0, self.endpointer.max_seconds),
+        )
         self._ready_at = 0.0
 
     def run(self, frames: Iterable[bytes]) -> None:
@@ -380,21 +425,23 @@ class VoiceLoop:
                 continue
             question = self.pending()
             if question is not None:
-                self.put(question, stream)
+                if self.put(question, stream) and question.talk:
+                    self.converse(stream)
                 continue  # the next question follows straight on
             if woke:
                 self.chime()
-                self.ask(self.endpointer.collect(stream))
+                if self.ask(self.endpointer.collect(stream)):
+                    self.converse(stream)
             else:
                 continue
             self._ready_at = self.clock() + self.cooldown
 
-    def put(self, question: Question, stream: Iterator[bytes]) -> None:
-        """Ask the player a question, then listen for the answer."""
+    def put(self, question: Question, stream: Iterator[bytes]) -> bool:
+        """Ask the player a question, then listen for the answer; True when
+        the coach replied."""
         self.say(question.text)
-        while self.busy():  # wait until the question has been spoken
-            if next(stream, None) is None:
-                return
+        if not self._wait(stream):
+            return False
         self.chime()
         audio = self.answer_endpointer.collect(stream)
         text = self._clean(self.transcribe(audio)) if audio else ""
@@ -407,6 +454,26 @@ class VoiceLoop:
             reply = None
         if reply:
             self.say(reply)
+        return bool(reply)
+
+    def _wait(self, stream: Iterator[bytes]) -> bool:
+        """Wait until the coach has finished talking; False when the microphone stopped."""
+        while self.busy():
+            if next(stream, None) is None:
+                return False
+        return True
+
+    def converse(self, stream: Iterator[bytes]) -> None:
+        """Keep listening after a reply, without the wake word, until the
+        player stays quiet for follow_up seconds or turns replies were said."""
+        if self.follow_up <= 0:
+            return
+        for _ in range(self.turns):
+            if not self._wait(stream):
+                return
+            self.chime()
+            if not self.ask(self.follow_endpointer.collect(stream)):
+                return
 
     def _clean(self, text: str) -> str:
         if self.wake_word:
@@ -415,16 +482,18 @@ class VoiceLoop:
             text = re.sub(pattern, "", text, flags=re.IGNORECASE)
         return text.strip(" .,!?")
 
-    def ask(self, audio: bytes) -> None:
+    def ask(self, audio: bytes) -> bool:
+        """Answer what the player said; True when the coach replied."""
         if not audio:
-            return
+            return False
         text = self._clean(self.transcribe(audio))
         if not text:
-            return
+            return False
         log.info("You asked: %s", text)
         reply = self.answer(text)
         if reply:
             self.say(reply)
+        return bool(reply)
 
 
 class VoskWakeWord:
@@ -492,6 +561,69 @@ def beep() -> None:
         pass
 
 
+def _ears(settings: dict, say: Callable[[str], None]):
+    """The wake word spotter and the transcriber, or None (said out loud
+    when the voice packages are missing)."""
+    wake_word = str(settings.get("wake_word", "hey coach"))
+    try:
+        wake = VoskWakeWord(wake_word)
+        transcribe = WhisperTranscriber(str(settings.get("model", "base.en")), i18n.language())
+    except ImportError:
+        # Most of the coach's questions and answers need these, so say it out
+        # loud too: a line in the console is easy to miss.
+        log.warning(
+            'Voice questions are OFF: the voice packages are not installed. '
+            'Run update.bat, or:  py -m pip install -e ".[voice]"'
+        )
+        say("Voice questions are off. Run update dot bat to turn them on.")
+        return None
+    except Exception as exc:
+        log.warning("Voice questions unavailable (%s)", exc)
+        return None
+    return wake, transcribe, wake_word
+
+
+def listen(
+    settings: dict,
+    answer: Callable[[str], str | None],
+    say: Callable[[str], None],
+    busy: Callable[[], bool],
+) -> threading.Thread | None:
+    """Wake word, question, answer(text): only that, for Replay review."""
+    if not settings.get("enabled", False):
+        return None
+    ears = _ears(settings, say)
+    if ears is None:
+        return None
+    wake, transcribe, wake_word = ears
+    loop = VoiceLoop(
+        wake,
+        transcribe,
+        lambda text: answer(text) or "",
+        say,
+        busy=busy,
+        chime=beep,
+        endpointer=Endpointer(
+            level=float(settings.get("speech_level", 500)),
+            max_seconds=float(settings.get("max_seconds", 5)),
+        ),
+        cooldown=float(settings.get("cooldown", 3)),
+        wake_word=wake_word,
+        follow_up=float(settings.get("follow_up", 6)),
+    )
+    thread = threading.Thread(target=lambda: _run(loop, settings), name="voice", daemon=True)
+    thread.start()
+    log.info('Voice questions on: say "%s", then ask', wake_word)
+    return thread
+
+
+def _run(loop: "VoiceLoop", settings: dict) -> None:
+    try:
+        loop.run(microphone(settings.get("device") or None))
+    except Exception:
+        log.exception("Voice questions stopped")
+
+
 def start(
     settings: dict,
     state: MatchState,
@@ -512,22 +644,10 @@ def start(
     """Start listening on a background thread, if [listen] is on and installed."""
     if not settings.get("enabled", False):
         return None
-    wake_word = str(settings.get("wake_word", "hey coach"))
-    try:
-        wake = VoskWakeWord(wake_word)
-        transcribe = WhisperTranscriber(str(settings.get("model", "base.en")), i18n.language())
-    except ImportError:
-        # Most of the coach's questions and answers need these, so say it out
-        # loud too: a line in the console is easy to miss.
-        log.warning(
-            'Voice questions are OFF: the voice packages are not installed. '
-            'Run update.bat, or:  py -m pip install -e ".[voice]"'
-        )
-        say("Voice questions are off. Run update dot bat to turn them on.")
+    ears = _ears(settings, say)
+    if ears is None:
         return None
-    except Exception as exc:
-        log.warning("Voice questions unavailable (%s)", exc)
-        return None
+    wake, transcribe, wake_word = ears
     answers = Answers(reminders, builds, position, benchmarks, enemies, notes, advice, enemy_items, chat, reviews)
     loop = VoiceLoop(
         wake,
@@ -543,6 +663,7 @@ def start(
         cooldown=float(settings.get("cooldown", 3)),
         wake_word=wake_word,
         pending=pending or (lambda: None),
+        follow_up=float(settings.get("follow_up", 6)),
     )
 
     def run() -> None:

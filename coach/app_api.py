@@ -224,7 +224,11 @@ class Api:
     def progress(self) -> dict:
         from . import progress
 
-        out = progress.summary(self._app_dir, self._record_dir())
+        from .opendota import OpenDota
+
+        account = progress.player_account(self._app_dir, self._record_dir())
+        opendota = OpenDota(self._app_dir / "opendota")
+        out = progress.summary(self._app_dir, self._record_dir(), get=opendota.get, account=account)
         for rec in out.get("recommendations", []):
             rec["title"] = self._t(rec.get("title", ""))
             rec["text"] = self._t(rec.get("text", ""))
@@ -247,6 +251,13 @@ class Api:
             row["label"] = self._t(row["label"])
         out["tips"] = [self._t(t) for t in out.get("tips", [])]
         return out
+
+    def set_account(self, value) -> dict:
+        """The player's Dota account id, for their public OpenDota matches."""
+        from . import progress
+
+        ok, message = progress.save_account(self._app_dir, value)
+        return {"ok": ok, "message": self._t(message)}
 
     def add_mmr(self, value) -> dict:
         from . import progress

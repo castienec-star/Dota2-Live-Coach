@@ -219,6 +219,18 @@ SPEECH_ES: list[tuple[str, str]] = [
     ("Wisdom shrines in {lead} seconds.", "Santuarios de sabiduría en {lead} segundos."),
     ("Water rune in {lead} seconds.", "Runa de agua en {lead} segundos."),
     ("Stack the {camp} camp.", "Stackea el campamento {camp}."),
+    # Beginner mode's first-time reasons (timers.DEFAULTS "explain")
+    ("It spawns in the river; mid should check it, because haste or double damage can win a fight.",
+     "Aparece en el río; el medio debería revisarla, porque la de velocidad o la de doble daño "
+     "pueden ganar una pelea."),
+    ("They give gold to your whole team, so take the closest one when it's safe.",
+     "Dan oro a todo tu equipo, así que toma la más cercana cuando sea seguro."),
+    ("The shrine on your side gives your team experience, so make sure someone takes it.",
+     "El santuario de tu lado da experiencia a tu equipo, así que asegúrate de que alguien lo tome."),
+    ("It refills some health and mana, so grab it between waves to stay in lane longer.",
+     "Recupera algo de vida y maná, así que tómala entre oleadas para aguantar más en la línea."),
+    ("Hit the creeps now and walk away, so a new camp spawns and you can farm both later.",
+     "Golpea a los creeps ahora y aléjate, así aparece un campamento nuevo y luego puedes farmear los dos."),
     ("Neutral items are open. Clear jungle camps to collect Madstone, and when the Madstone "
      "counter flashes, click it and pick one.",
      "Ya hay objetos neutrales. Limpia campamentos de la jungla para juntar Madstone, y cuando "
@@ -253,6 +265,10 @@ SPEECH_ES: list[tuple[str, str]] = [
     ("Buy {item} now, you'll get your {target} later.", "Compra {item} ahora, tu {target} lo sacas después."),
     ("Use your wand, {charges} charges.", "Usa tu varita, tiene {charges} cargas."),
     ("Place your observer ward.", "Pon tu observer ward."),
+    ("You have the Aegis: take high ground with your whole team now, don't go farm.",
+     "Tienes el Aegis: sube a la base enemiga con todo tu equipo ahora, no vayas a farmear."),
+    ("Your Aegis runs out in a minute: push with your team now.",
+     "Tu Aegis se acaba en un minuto: empuja con tu equipo ahora."),
     # Why a cheap item (hero.py, situational.py); {heroes} is "Lina and Lion"
     ("{heroes} do a lot of magic damage", "{heroes} hacen mucho daño mágico"),
     ("{heroes} does a lot of magic damage", "{heroes} hace mucho daño mágico"),
@@ -443,9 +459,9 @@ SPEECH_ES: list[tuple[str, str]] = [
      "Moriste con {charges} cargas en la varita. Úsala cuando tengas poca vida."),
     # Answers to questions (coach/voice.py, chat.py, rank.py, review.py)
     ("I can't help with that yet. Ask me how you're doing, what to focus on, what to buy, how you did "
-     "today, or about your next item, buyback or runes.",
+     "today, what hero to learn, or about your next item, buyback or runes.",
      "Todavía no puedo ayudarte con eso. Pregúntame cómo vas, en qué enfocarte, qué comprar, cómo te fue "
-     "hoy, o por tu siguiente objeto, el buyback o las runas."),
+     "hoy, qué héroe aprender, o por tu siguiente objeto, el buyback o las runas."),
     ("I can't answer that one without the AI model. Ask me how you're doing, what to buy, or about your "
      "next item, buyback or runes.",
      "No puedo responder eso sin el modelo de IA. Pregúntame cómo vas, qué comprar, o por tu siguiente "
@@ -577,6 +593,24 @@ SPEECH_ES: list[tuple[str, str]] = [
     # Questions the coach asks (coach/game_questions.py, lineup.py, enemy_items.py)
     ("Check the enemy items, then tell me what you see.", "Revisa los objetos enemigos y dime qué ves."),
     ("How did your lane go: won, even or lost?", "¿Cómo te fue en la línea: ganada, pareja o perdida?"),
+    ("Open a replay first, then ask me about it.", "Primero abre un replay y luego pregúntame."),
+    ("Yes? Ask me about this moment.", "¿Sí? Pregúntame sobre este momento."),
+    ("Let me look at that.", "Déjame ver."),
+    ("You're welcome.", "De nada."),
+    ("Let me look at this moment in depth.", "Déjame analizar este momento a fondo."),
+    ("Sorry, I took too long. Ask me again.", "Perdón, me tardé mucho. Pregúntame otra vez."),
+    (
+        "I can't tell from these frames. Pause on the moment and ask again.",
+        "No lo veo en estas imágenes. Pausa en ese momento y pregúntame otra vez.",
+    ),
+    (
+        "How's the game going? Tell me what's happening and I'll help.",
+        "¿Cómo va la partida? Cuéntame qué está pasando y te ayudo.",
+    ),
+    (
+        "While you wait: how's the game going? Tell me what happened.",
+        "Mientras esperas: ¿cómo va la partida? Cuéntame qué pasó.",
+    ),
     ("Which enemy hero is giving you the most trouble?", "¿Qué héroe enemigo te está dando más problemas?"),
     ("Is their carry farming freely?", "¿Su carry está farmeando libre?"),
     ("Is your team ahead or behind in fights?", "¿Tu equipo va ganando o perdiendo las peleas?"),
@@ -779,6 +813,11 @@ UI_ES: list[tuple[str, str]] = [
     ("Write your MMR as a number, like 2450.", "Escribe tu MMR como número, por ejemplo 2450."),
     ("Saved: {mmr} MMR ({medal}).", "Guardado: {mmr} MMR ({medal})."),
     ("Saved: {mmr} MMR.", "Guardado: {mmr} MMR."),
+    ("Saved: account {account}.", "Guardado: cuenta {account}."),
+    (
+        "Write your Dota account id (Friend ID), a number like 123456789.",
+        "Escribe tu id de cuenta de Dota (Friend ID), un número como 123456789.",
+    ),
     ("Switched to Experienced mode for your rank: only item gold, stacks, the power rune and buyback. "
      "Change it any time on the Reminders page.",
      "Cambiado al modo Experimentado por tu rango: solo oro para objetos, stacks, la runa de poder y buyback. "
@@ -910,6 +949,11 @@ UI_ES: list[tuple[str, str]] = [
     ("Place your ward", "Pon tu ward"),
     ("When an observer ward stays in your inventory.", "Cuando un observer ward se queda en tu inventario."),
     ("After carrying it", "Después de llevarlo"),
+    ("You have the Aegis: push", "Tienes el Aegis: empuja"),
+    ("When you pick up the Aegis, and a minute before it runs out.",
+     "Cuando recoges el Aegis, y un minuto antes de que se acabe."),
+    ("Runs-out warning after", "Aviso de que se acaba después de"),
+    ("0 turns it off.", "0 lo apaga."),
     ("Coaching", "Coaching"),
     ("Tips and check-ins that help you improve.", "Consejos y revisiones que te ayudan a mejorar."),
     ("A tip after you die", "Un consejo cuando mueres"),
@@ -995,6 +1039,7 @@ UI_ES: list[tuple[str, str]] = [
     ("Not installed yet. In Command Prompt: ollama pull {model}",
      "Todavía no está instalado. En el Símbolo del sistema: ollama pull {model}"),
     ("Installed and ready.", "Instalado y listo."),
+    ("{model} (trained on coaching videos)", "{model} (entrenado con videos de coaching)"),
 ]
 
 UI = Catalog(UI_ES)

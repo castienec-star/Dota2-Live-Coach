@@ -8,6 +8,11 @@ at most one question every few minutes, each question once a match. If you
 don't answer, it drops the question. Answers only last for the match, and
 "what should I buy?", the 15/25 minute check and death tips use them. See
 docs/strategy/game-state-questions.md.
+
+Later on it also opens a conversation now and then ("how's the game
+going?"): the answer goes to the chat model, which gives advice for what the
+player said or asks back, and the voice loop keeps listening so the player
+can carry on talking (coach/voice.py).
 """
 
 from __future__ import annotations
@@ -96,6 +101,9 @@ class _Ask:
 
 
 ITEMS_CHECK = "Check the enemy items, then tell me what you see."
+# Open questions: whatever the player says goes to the chat model.
+CHECK_IN = "How's the game going? Tell me what's happening and I'll help."
+CHECK_IN_DEAD = "While you wait: how's the game going? Tell me what happened."
 
 ASKS = (
     _Ask("lane", "How did your lane go: won, even or lost?", 600, until=1080),
@@ -125,8 +133,18 @@ class GameQuestions:
         check_items: Callable[[str], str | None] | None = None,
         item_checks: tuple[int, ...] = (720, 1200, 1800),
         item_check_every: int = 600,
+        check_in_after: int = 900,
+        check_in_every: int = 480,
     ) -> None:
+        """talk(question, answer) replies to the answer of an open question
+        (set it to turn those on); check_in_after and check_in_every are
+        when the first comes and the shortest gap between two, game seconds."""
         self.index = index
+        self.talk: Callable[[str, str], str | None] | None = None
+        self.check_in_after = check_in_after
+        self.check_in_every = check_in_every
+        self._last_check_in: int | None = None
+        self._dead = False
         # Asked again and again, unlike ASKS: enemy items change all game.
         self.check_items = check_items
         self.item_checks = item_checks
@@ -151,12 +169,13 @@ class GameQuestions:
             if state.new_match:
                 self.notes = Notes()
                 self._asked.clear()
-                self._last_asked = self._last_hurt = None
+                self._last_asked = self._last_hurt = self._last_check_in = None
                 self._item_check = 0
             if not cur.in_game or cur.paused or cur.clock_time is None:
                 self._ready = None
                 return
             self._now = cur.clock_time
+            self._dead = not cur.alive
             if cur.alive and prev.alive and cur.health < prev.health:
                 self._last_hurt = self._now
             self._ready = self._due() if self._calm(state) else None
@@ -179,7 +198,19 @@ class GameQuestions:
             return Question(ask.text, lambda text, key=ask.key: self._answer(key, text))
         if self.check_items is not None and self.item_checks and self._now >= self._check_time(self._item_check):
             return Question(ITEMS_CHECK, self._answer_items)
+        if self.talk is not None and self.check_in_every > 0 and self._now >= self.check_in_after:
+            if self._last_check_in is None or self._now - self._last_check_in >= self.check_in_every:
+                text = CHECK_IN_DEAD if self._dead else CHECK_IN
+                return Question(text, lambda answer, text=text: self._answer_check_in(text, answer), talk=True)
         return None
+
+    def _answer_check_in(self, question: str, text: str) -> str | None:
+        with self._lock:
+            self._last_asked = self._last_check_in = self._now
+            self._ready = None
+        if not text or _SKIP.search(_words(text)) or self.talk is None:
+            return None
+        return self.talk(question, text)
 
     def _check_time(self, n: int) -> int:
         """When the n-th enemy items check is due (game clock)."""
@@ -267,7 +298,8 @@ def build(
 ) -> GameQuestions | None:
     """From [listen]: game_questions turns them on, question_every is the gap,
     enemy_items_check / _at / _every the checks of enemy items (check_items
-    takes the answer)."""
+    takes the answer), check_in / _at / _every the open questions (they also
+    need talk set, which the chat model does)."""
     if not settings.get("game_questions", True):
         return None
     if not settings.get("enemy_items_check", True):
@@ -281,4 +313,6 @@ def build(
         check_items=check_items,
         item_checks=at,
         item_check_every=every,
+        check_in_after=int(float(settings.get("check_in_at", 15)) * 60),
+        check_in_every=int(float(settings.get("check_in_every", 8)) * 60) if settings.get("check_in", True) else 0,
     )

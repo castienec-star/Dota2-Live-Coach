@@ -40,6 +40,21 @@ const ES = {
   "Current MMR": "MMR actual", "Since first entry": "Desde el primer registro", "Games recorded": "Partidas grabadas",
   "Win rate": "Tasa de victorias", "Coach's recommendations": "Recomendaciones del coach",
   "From your last 20 recorded games.": "De tus últimas 20 partidas grabadas.",
+  "Your Dota account": "Tu cuenta de Dota",
+  "Guided pauses": "Pausas guiadas",
+  "Prepare first": "Preparar primero",
+  "Analyze this moment in depth": "Analizar este momento a fondo",
+  "Pause the replay on the moment first. Takes about 30 to 60 seconds.":
+    "Primero pausa el replay en el momento. Tarda unos 30 a 60 segundos.",
+  "Looking at the last 20 seconds in depth. This takes about 30 to 60 seconds.":
+    "Analizando a fondo los últimos 20 segundos. Tarda unos 30 a 60 segundos.",
+  "The coach watches the replay alone first and saves its comments, without talking. Then turn this off and review with it: each comment comes right on time.":
+    "El coach ve el replay solo primero y guarda sus comentarios, sin hablar. Después apaga esta opción y revisa con él: cada comentario llega justo a tiempo.",
+  "For a moment worth seeing again, the coach says to pause and go back to it, then waits for you.":
+    "Cuando algo valga la pena verlo otra vez, el coach te dice que pauses y regreses a ese minuto, y te espera.",
+  "Your ranked games from OpenDota fill this page. Your Friend ID is in Dota under your profile.":
+    "Tus partidas ranked de OpenDota llenan esta página. Tu Friend ID está en Dota, en tu perfil.",
+  "Using account {id}.": "Usando la cuenta {id}.", "No account found yet.": "Todavía no hay cuenta.",
   "MMR over time": "MMR en el tiempo", "Update your MMR": "Actualiza tu MMR",
   "Find it in Dota under your profile. The coach uses it to compare you with players of your rank, so it won't ask during games.":
     "Lo encuentras en tu perfil de Dota. El coach lo usa para compararte con jugadores de tu rango, así no pregunta durante las partidas.",
@@ -111,8 +126,8 @@ const ES = {
   "Reviewing your {hero}.": "Revisando tu {hero}.", "Last: ": "Último: ",
   "Review started. Open your replay in Dota 2.": "Revisión iniciada. Abre tu replay en Dota 2.",
   "Key moments": "Momentos clave",
-  "The coach talks over the seconds before your deaths, fights that went badly, every pause, and every 90 seconds.":
-    "El coach comenta los segundos antes de tus muertes, las peleas que salieron mal, cada pausa y cada 90 segundos.",
+  "The coach talks over the seconds before your deaths, fights that went badly, every pause, every kill, and every 45 seconds.":
+    "El coach comenta los segundos antes de tus muertes, las peleas que salieron mal, cada pausa, cada kill y cada 45 segundos.",
   "Any graphics card with 6 GB or more. Good when you have little time: pause where you want advice.":
     "Cualquier tarjeta gráfica de 6 GB o más. Ideal si tienes poco tiempo: pausa donde quieras un consejo.",
   "Continuous": "Continuo",

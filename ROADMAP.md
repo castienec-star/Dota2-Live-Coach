@@ -200,7 +200,7 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
     have no ward, buy one" when no observer ward has been in the inventory
     for a few minutes. *Why:* supports hear almost nothing from the coach
     today, and the side with any vision wins low-bracket fights.
-28. [ ] **Aegis means push.** When `item_aegis` appears in the player's own
+28. [x] **Aegis means push.** When `item_aegis` appears in the player's own
     items, say once "You have the Aegis: take high ground with your whole
     team now, not farm." *Why:* low-bracket teams take Roshan and then split
     up to farm, wasting the one item that wins the base fight. GSI shows
@@ -270,16 +270,22 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
   the coach their lane was lost, a laning-phase line about playing for
   experience under their tower (the "what should I focus on now?" answer is item
   14).
-- Modes, next steps (item 9 is done: `[coach] mode` in `coach.toml`): a
-  longer, explaining first-time version of each line in beginner mode
-  ("Power rune in 15 seconds. Mid should check it: it can win the lane"),
-  said the first one or two times a match only; and a voice switch ("hey
-  coach, quiet mode") once the settings window (item 19) exists.
+- Modes, next steps (item 9 is done: `[coach] mode` in `coach.toml`): the
+  longer, explaining first-time line in beginner mode is done for runes,
+  shrines and stacks (`explain` in `coach/rules/timers.py`, once a match,
+  `explain_times`). Next: the same for the night and Roshan lines and the
+  low-health "back off"; skip the explanation once the player has heard it
+  in a few matches (a count in the app folder); and a voice switch ("hey
+  coach, quiet mode").
 - Translations of the spoken lines.
-- "What hero should I learn?": answer with two or three forgiving heroes
-  for the player's role that win at their own medal (Wraith King, Dragon
-  Knight, Witch Doctor, Crystal Maiden in 7.41f, `low-bracket-meta.md`),
-  from `coach/data/hero_stats.json` once PR #70's refresh has run.
+- Done: "What hero should I learn?" (voice, or typed `learn`): two or three
+  heroes from a hand-made list of forgiving ones that win at least 50% at
+  the player's own medal in `coach/data/hero_stats.json`, for the role in the
+  question or this game's position (`coach/learn.py`, backed by
+  `low-bracket-meta.md` "Forgiving heroes win at every medal" and
+  `fundamentals.md` "One role, a few heroes"). Next: remember the hero the
+  player chose and, after ten games on it, say how their deaths and last
+  hits on it changed in the post-game review.
 - Done: hero-aware 15:00 and 25:00 check. Nature's Prophet (43 to 46% at
   every medal), and Anti-Mage from 25:00, hear "group up with your team and
   join the next fight" instead of a farm line when even or behind, in the
@@ -288,6 +294,10 @@ From the 2026-11-08 research run (`docs/strategy/objectives.md`,
   the per-medal numbers in `coach/data/brackets.json`; and for a core who
   told the coach "we're losing fights", say to fight together near a tower
   rather than farm.
+- Done: "Aegis means push" (item 28 in the research PR #103): when the
+  Aegis appears in the player's own inventory, "take high ground with your
+  whole team now, don't go farm", and a minute before it runs out a last
+  push line (`AegisPush` in `coach/rules/hero.py`, `[reminders.aegis]`).
 - Upgrade-aware builds: know that Dragon Lance went into Hurricane Pike (from
   dotaconstants' item components) so builds can list both steps.
 - Questions during the match (issue #11 step 3): done in the

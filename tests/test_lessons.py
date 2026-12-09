@@ -135,3 +135,31 @@ def test_the_schema_makes_the_model_write_the_card_before_skipping():
                         "line": "There you waited for the wave instead of taking the camps.",
                         "stage": "laning", "tags": ["farming"], "skip": False})
     assert card(reply, Chunk(0, 20, "x"), "v").point == "Farm the lane, then the camps"
+
+
+def test_moment_times_burst_then_context():
+    times = lessons.moment_times(Chunk(30, 50, "x"))
+    assert times[:5] == [29.5, 29.75, 30.0, 30.25, 30.5]
+    assert times[5:] == pytest.approx([30 + 20 / 3, 30 + 40 / 3, 50])
+    assert lessons.moment_times(Chunk(0, 1, "x"))[0] == 0.0
+
+
+def test_trained_lists_only_coach_models(monkeypatch):
+    import io
+
+    from coach import vision
+
+    body = json.dumps({"models": [{"name": "qwen2.5vl:7b"}, {"name": "dota-coach-vision:latest"},
+                                  {"name": "dota-coach-vision-v2:latest"}]}).encode()
+    monkeypatch.setattr(vision.urllib.request, "urlopen", lambda *a, **k: io.BytesIO(body))
+    assert vision.trained("http://x") == ["dota-coach-vision", "dota-coach-vision-v2"]
+
+
+def test_export_leaves_out_patch_bound_advice(tmp_path):
+    folder = tmp_path / "lessons" / "old-video"
+    folder.mkdir(parents=True)
+    for n, line in enumerate(["Pick the second facet for lane.", "You stayed too far from your creeps."], 1):
+        (folder / f"{n:03d}-0.jpg").write_bytes(b"img")
+        lesson = Lesson("s", "p", "w", "a", line=line, frames=[f"{n:03d}-0.jpg"])
+        (folder / f"{n:03d}.json").write_text(json.dumps(lessons.asdict(lesson)))
+    assert lessons.export(tmp_path, tmp_path / "out", holdout=0) == (1, 0)

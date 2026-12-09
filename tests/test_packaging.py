@@ -106,3 +106,26 @@ def test_installer_ships_the_built_app_folder_and_starts_the_window():
     assert f'{{app}}\\{build_exe.NAME}.exe"; Parameters: "install"' in iss
     # Per-user install: no admin prompt, and updates find the same app.
     assert "PrivilegesRequired=lowest" in iss and "AppId={{" in iss
+
+
+
+def test_log_file_in_the_app_folder(tmp_path):
+    import logging
+
+    from conftest import REAL
+
+    real = REAL["log_to_file"]
+    root = logging.getLogger()
+    before = list(root.handlers)
+    try:
+        path = real(tmp_path, "replay-review")
+        logging.getLogger("coach.replay_review").warning("looked (12 s)")
+        for h in root.handlers:
+            h.flush()
+        assert path == tmp_path / "logs" / "replay-review.log"
+        assert "looked (12 s)" in path.read_text(encoding="utf-8")
+    finally:
+        for h in root.handlers[:]:
+            if h not in before:
+                root.removeHandler(h)
+                h.close()

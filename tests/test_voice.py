@@ -132,7 +132,60 @@ def test_loop_answers_after_the_wake_word():
     heard, said, chimes = run_loop([frame(0), b"WAKE", frame(2000), frame(0), frame(0)])
     assert heard == ["what's my next item"]
     assert said == ["answer"]
-    assert chimes == [1]
+    assert chimes == [1, 1]  # the second: listening for a follow-up
+
+
+def test_loop_keeps_the_conversation_going_without_the_wake_word():
+    # Wake word, a question; then two more sentences with no wake word.
+    talk = [frame(2000)] + [frame(0)] * 15  # 1.2 s of quiet ends a sentence
+    heard, said, chimes = run_loop([b"WAKE"] + talk + [frame(0)] * 3 + talk + talk + [frame(0)] * 200)
+    assert len(heard) == len(said) == 3
+    assert len(chimes) == 4  # wake word, then before each follow-up
+
+
+def test_loop_ends_the_conversation_after_some_turns():
+    talk = [frame(2000)] + [frame(0)] * 15  # 1.2 s of quiet ends a sentence
+    heard, _, _ = run_loop([b"WAKE"] + talk * 10 + [frame(0)] * 200)
+    assert len(heard) == 5  # the question and 4 follow-ups
+
+
+def test_follow_up_can_be_turned_off():
+    from coach.lineup import Question
+
+    talk = [frame(2000)] + [frame(0)] * 15  # 1.2 s of quiet ends a sentence
+    heard = []
+    loop = VoiceLoop(
+        wake=lambda f: f == b"WAKE",
+        transcribe=lambda audio: "what now",
+        answer=lambda text: heard.append(text) or "answer",
+        say=lambda line: None,
+        endpointer=Endpointer(level=500, silence=0.16),
+        cooldown=0,
+        follow_up=0,
+    )
+    loop.run([b"WAKE"] + talk * 3)
+    assert len(heard) == 1
+    assert Question("q", lambda a: None).talk is False
+
+
+def test_an_open_question_starts_a_conversation():
+    from coach.lineup import Question
+
+    talk = [frame(2000)] + [frame(0)] * 15  # 1.2 s of quiet ends a sentence
+    said, heard = [], []
+    questions = [Question("How's the game going?", lambda text: "Then group up.", talk=True)]
+    loop = VoiceLoop(
+        wake=lambda f: False,
+        transcribe=lambda audio: "we lost a fight",
+        answer=lambda text: heard.append(text) or "Buy a Black King Bar.",
+        say=said.append,
+        endpointer=Endpointer(level=500, silence=0.16),
+        cooldown=0,
+        pending=lambda: questions.pop() if questions else None,
+    )
+    loop.run([frame(0)] + talk + talk + [frame(0)] * 200)
+    assert said == ["How's the game going?", "Then group up.", "Buy a Black King Bar."]
+    assert heard == ["we lost a fight"]
 
 
 def test_loop_ignores_the_wake_word_while_the_coach_talks():
@@ -233,6 +286,32 @@ def test_today_answers_without_a_hero(tmp_path, snap):
     snap.hero_name = None  # asked in the menu between games
     answers = Answers({}, BUILDS, reviews=tmp_path, clock=lambda: 1_800_000_000.0)
     assert answers.answer("how did I do today?", snap).startswith("No games today yet.")
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "What hero should I learn?",
+        "which heroes should I play as support",
+        "who should I play?",
+        "any easy heroes for me",
+        "what heroes are easy",
+        "¿Qué héroe debería aprender?",
+    ],
+)
+def test_learn_hero_intent(text):
+    assert intent(text) == "learn_hero"
+
+
+def test_learn_hero_answers_between_games(snap):
+    from coach.benchmarks import Benchmarks
+    from coach.rank import PlayerRank
+
+    snap.hero_name = None  # asked in the menu between games
+    answers = Answers({}, BUILDS, benchmarks=Benchmarks(heroes={}, rank=PlayerRank("archon")))
+    line = answers.answer("what hero should I learn as a support?", snap)
+    assert line.startswith("In Archon games this patch:")
+    assert "Wraith King" not in line  # a core, and the player asked for a support
 
 
 @pytest.mark.parametrize(

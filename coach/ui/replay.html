@@ -12,7 +12,10 @@
     <header class="page-head">
       <div><h1>Replay review</h1>
         <p class="muted">Watch one of your replays in Dota 2 and the coach reviews it with you, out loud.</p></div>
-      <button class="btn primary big" id="go">Start review</button>
+      <div class="row">
+        <button class="btn big" id="deep" hidden title="Pause the replay on the moment first. Takes about 30 to 60 seconds.">Analyze this moment in depth</button>
+        <button class="btn primary big" id="go">Start review</button>
+      </div>
     </header>
 
     <div class="hero-card">
@@ -27,7 +30,7 @@
     <div class="modes" id="modes">
       <button class="mode-card" data-mode="moments">
         <b>Key moments</b>
-        <span class="muted">The coach talks over the seconds before your deaths, fights that went badly, every pause, and every 90 seconds.</span>
+        <span class="muted">The coach talks over the seconds before your deaths, fights that went badly, every pause, every kill, and every 45 seconds.</span>
         <span class="need">Any graphics card with 6 GB or more. Good when you have little time: pause where you want advice.</span>
       </button>
       <button class="mode-card" data-mode="continuous">
@@ -47,6 +50,12 @@
       <label class="field"><span class="field-label">Your hero in this replay</span>
         <select class="input" id="hero"><option value="">Find it from my account</option></select>
         <span class="hint">The coach follows only this hero, like in your real game.</span></label>
+      <label class="field guided"><span class="field-label">Guided pauses</span>
+        <span class="row"><input type="checkbox" id="guided"> <span class="muted small">For a moment worth seeing again, the coach says to pause and go back to it, then waits for you.</span></span>
+      </label>
+      <label class="field guided"><span class="field-label">Prepare first</span>
+        <span class="row"><input type="checkbox" id="prepare"> <span class="muted small">The coach watches the replay alone first and saves its comments, without talking. Then turn this off and review with it: each comment comes right on time.</span></span>
+      </label>
     </div>
 
     <div class="grid2">

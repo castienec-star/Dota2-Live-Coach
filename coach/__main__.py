@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import functools
+import json
 import logging
 import subprocess
 import sys
@@ -17,12 +18,13 @@ from aiohttp import web
 
 from . import config as config_mod
 from . import chat as chat_mod
-from . import enemy_items, first_run, game_questions, item_advisor, situational
+from . import enemy_items, first_run, game_questions, hero_stats, item_advisor, learn, situational
 from . import health as health_mod
 from . import i18n, llm
 from . import pregame as pregame_mod
 from . import review as review_mod
 from . import voice
+from . import benchmarks as benchmarks_mod
 from .benchmarks import Benchmarks, status
 from .gsi_server import Coach, make_app
 from .heroes import HeroIndex, load_heroes
@@ -35,6 +37,11 @@ from .rank import TIERS, PlayerRank, tell
 from .recorder import MatchRecorder
 from .replay import replay
 from . import replay_review as replay_review_mod
+from . import replay_notes as replay_notes_mod
+from . import hero_window as hero_window_mod
+from . import dialogue as dialogue_mod
+from . import progress as progress_mod
+from .rank import PoliteGet
 from . import vision
 from . import lessons as lessons_mod
 from .replay_view import known_accounts
@@ -219,7 +226,7 @@ def make_coach(
             stop_after=reminders.get("review", {}).get("stop_after_games", review_mod.STOP_AFTER),
         )
     rules = (
-        timers.build(reminders)
+        timers.build(reminders, beginner=cfg.mode == "beginner")
         + hero.build(reminders, cfg.builds, position, enemies)
         + power_windows
         + objectives.build(reminders)
@@ -287,6 +294,8 @@ FOCUS_COMMANDS = ("focus", "tip")
 # Typed for "how did I do today?".
 TODAY_COMMANDS = ("today", "record")
 
+# Typed for "what hero should I learn?": "learn", "learn support".
+LEARN_COMMANDS = ("learn", "heroes")
 # Typed for "am I getting better?".
 TREND_COMMANDS = ("trend", "progress")
 
@@ -312,11 +321,21 @@ def focus(coach: Coach, tips: death_tip.BuiltinTips) -> str:
     return tips.focus(snap) if snap.alive else tips(snap)
 
 
+def learn_hero(coach: Coach, text: str) -> str:
+    """The same answer as asking "what hero should I learn?"."""
+    advice = coach.advice
+    rank = advice.benchmarks.rank.bracket() if advice is not None and advice.benchmarks.rank is not None else None
+    snap = coach.state.current
+    position = advice.position(snap) if advice is not None and advice.position and snap.hero_name else 0
+    names = {h.key: h.name for h in load_heroes().values()}
+    return learn.suggest(text, rank, hero_stats.load(), names, position)
+
+
 def read_typed_picks(coach: Coach, questions: TypedQuestions | None = None) -> None:
     """Lets you type the draft in the coach window: "vs am cm lion pudge sf",
     "buy" for what to buy now, "how" for how you are doing, "focus" for the
-    one thing to work on now, "today" for today's games, "trend" for whether
-    you're getting better, "rank archon"
+    one thing to work on now, "today" for today's games, "learn" for heroes
+    to learn, "trend" for whether you're getting better, "rank archon"
     to set your rank, the answer to
     a start-of-game question shown there, or any other question for the model."""
     advice = coach.advice
@@ -336,6 +355,9 @@ def read_typed_picks(coach: Coach, questions: TypedQuestions | None = None) -> N
             continue
         if command in TODAY_COMMANDS:
             print(review_mod.day_summary(coach.reviews, time.time()), flush=True)
+            continue
+        if command in LEARN_COMMANDS:
+            print(learn_hero(coach, line), flush=True)
             continue
         if command in TREND_COMMANDS:
             print(review_mod.trend_summary(coach.reviews, time.time()), flush=True)
@@ -446,8 +468,12 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         notes_of(coach),
         lambda: coach.state.current,
         bracket=bracket_of(benchmarks),
+        style=dialogue_mod.style_block(dialogue_mod.load(cfg.app_dir), ("question", "check-in", "praise"), 4),
     )
     coach.chat = chat
+    if questions is not None and chat is not None:
+        # "How's the game going?": the answer goes to the model, then the talk goes on.
+        questions.talk = lambda asked, said: chat(said, coach.state.current, asked=asked)
     # Keeps "what should I buy?" ready, and says when the pick changes.
     coach.listeners.append(Engine(item_advisor.watch(cfg.items, advice), speaker.say, prioritized=True))
     listening = voice.start(
@@ -488,6 +514,7 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         logging.info(
             'Type "buy" any time to hear what to buy now, "how" for how you are doing, '
             '"focus" for the one thing to work on now, "today" for how your games went today, '
+            '"learn" (or "learn support") for heroes to learn, '
             'or "trend" for whether you are getting better'
         )
         logging.info('Type your rank to compare with players of your medal, e.g.  rank archon  or  mmr 2500')
@@ -517,6 +544,43 @@ def cmd_run(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+def replay_pace(benchmarks: Benchmarks, near: hero_window_mod.HeroWindow | None = None) -> Callable[[Snapshot], str]:
+    """For Replay review: the player's farm against public games of their
+    hero (and medal, when known) at this minute, as a line for the prompt."""
+    heroes = HeroIndex(load_heroes())
+
+    def pace(snap: Snapshot) -> str:
+        if not snap.hero_name or not snap.clock_time or snap.clock_time < 60:
+            return ""
+        hero = heroes.by_key(snap.hero_name)
+        support = benchmarks_mod.is_support(hero)
+        rank = benchmarks.bracket()
+        minute = snap.clock_time / 60
+        lines = []
+        key = snap.hero_name.removeprefix("npc_dota_hero_")
+        window = near.info(key) if near is not None else None
+        mine = benchmarks_mod.hero_pace(benchmarks, snap, window["curves"] if window else None)
+        name = hero.name if hero is not None else "this hero"
+        if mine:  # the hero's own public games first (Castien: Riki near my MMR, not cores in general)
+            who = (f"Public {name} games of players within 1000 MMR of the player ({window['games']} games)"
+                   if window else f"Public {name} games")
+            kills = f", {mine['kills']} kills" if "kills" in mine else ""
+            lines.append(f"{who} have about {mine.get('last_hits', '?')} last hits, {mine.get('gpm', '?')} GPM{kills} "
+                         f"at this minute; the player has {snap.last_hits}, {snap.gpm} GPM, {snap.kills} kills.")
+        elif not support:
+            target = benchmarks_mod.last_hit_target(minute, rank)
+            lines.append(f"A fair core has about {target} last hits at this minute{f' in {rank}' if rank else ''}; "
+                         f"the player has {snap.last_hits}.")
+        verdict = benchmarks.verdict(snap, support)
+        if verdict is not None:
+            weakest = verdict.weakest.replace("_per_min", " per minute").replace("_", " ")
+            lines.append(f"Compared with public games of this hero{f' in {rank}' if rank else ''}: "
+                         f"{verdict.kind} (weakest: {weakest}).")
+        return " ".join(lines)
+
+    return pace
+
+
 def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     """Review a replay with the coach: your own hero only, plus a vision model
     looking at the replay on screen (only while a replay plays)."""
@@ -531,6 +595,7 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         found = HeroIndex(load_heroes()).find(hero)
         hero = "npc_dota_hero_" + (found.key if found is not None else hero.removeprefix("npc_dota_hero_"))
     accounts = known_accounts(cfg.record_dir)
+    notes = replay_notes_mod.Notes(cfg.app_dir / replay_notes_mod.DIRECTORY)
     url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
     ask = None
     if args.vision_model != "off":
@@ -542,12 +607,28 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
             logging.warning("Ollama not reachable at %s: replay review works without looking at the screen", url)
         else:
             threading.Thread(target=llm.load, args=(args.vision_model, url), daemon=True).start()
+    benchmarks = make_benchmarks(cfg)
+    near = None
+    if cfg.pregame.get("opendota", True):
+        # Public games of your hero by players within 1000 MMR of yours (Castien).
+        polite = PoliteGet(OpenDota(cfg.app_dir / "opendota"), pause=1.0)
+        near = hero_window_mod.HeroWindow(
+            cfg.app_dir / hero_window_mod.DIRECTORY, polite, {h.key: h.id for h in load_heroes().values()},
+            lambda: progress_mod.latest_mmr(cfg.app_dir)
+            or hero_window_mod.mmr_of_medal(benchmarks.rank.bracket() if benchmarks.rank else None))
     lessons = lessons_mod.load(cfg.app_dir)
     if lessons:
         logging.info("Replay review: %d lessons from coaching videos", len(lessons))
     review = replay_review_mod.ReplayReview(
         accounts, hero, args.mode, ask, vision.grab_screen, speaker.say, interval=args.interval or None,
-        busy=lambda: speaker.busy, lessons=lessons,
+        busy=lambda: speaker.busy, lessons=lessons, pace=replay_pace(benchmarks, near),
+        guided=args.guided, notes=notes, prepare=args.prepare,
+        sample=cfg.app_dir / LOG_DIR / "replay-gsi-sample.json",
+        deep_file=cfg.app_dir / replay_review_mod.DEEP_FILE,
+        dialogue=dialogue_mod.load(cfg.app_dir),
+        # Preparing has no hurry: more frames for each look.
+        frames_per_look=args.frames or (4 if args.vision_model in vision.BIG_MODELS and not args.prepare
+                                        else replay_review_mod.FRAMES_PER_LOOK),
     )
     coach.replay = review
     coach.listeners.append(review)
@@ -562,13 +643,16 @@ def cmd_replay_review(cfg: config_mod.Config, args: argparse.Namespace) -> int:
 
     def ticking() -> None:
         while True:
-            time.sleep(1)
+            time.sleep(replay_review_mod.FRAME_EVERY)
             try:
                 review.tick()
             except Exception:
                 logging.exception("Replay review check failed")
 
     threading.Thread(target=ticking, name="replay-review", daemon=True).start()
+    # "Hey coach, what should I have done there?": asked about the last seconds.
+    if ask is not None and not args.prepare:
+        voice.listen(cfg.listen, review.question, reply_say(speaker), lambda: speaker.busy)
     logging.info("Listening for Dota 2 on %s", cfg.url)
     try:
         web.run_app(make_app(coach), host=cfg.host, port=cfg.port, print=None, access_log=None)
@@ -601,6 +685,75 @@ def cmd_learn_video(cfg: config_mod.Config, args: argparse.Namespace) -> int:
         print(f"Learning from {video.name}...", flush=True)
         segments = lessons_mod.transcribe(video, args.whisper, args.language or None, args.device)
         lessons_mod.learn(video, cfg.app_dir, ask, segments, say=lambda text: print(text, flush=True))
+    return 0
+
+
+def cmd_learn_screen(cfg: config_mod.Config, args: argparse.Namespace) -> int:
+    """Lesson cards from a coaching video you play on screen (YouTube)."""
+    from . import screen_learn
+
+    url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
+    if vision.installed(args.vision_model, url) is not True:
+        print(f"Needs Ollama running with {args.vision_model}: ollama pull {args.vision_model}")
+        return 1
+    try:
+        import faster_whisper  # noqa: F401
+        import soundcard  # noqa: F401
+    except ImportError:
+        print('Needs the voice packages: py -m pip install -e ".[voice]"')
+        return 1
+    if args.again:
+        name = args.again.strip()
+        rec = screen_learn.Recording(cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(name))
+        if not rec.frame_times() or not rec.audio.exists():
+            print(f"No kept recording named {name!r} in {rec.folder.parent}")
+            return 1
+    else:
+        name = args.name.strip() or time.strftime("screen video %Y-%m-%d %H-%M")
+        folder = cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(name)
+        if args.wait:
+            print(f"Recording starts in {args.wait} seconds: start the video now.", flush=True)
+            time.sleep(args.wait)
+        print("Recording the screen and the PC sound. Play the video full screen; Ctrl+C stops.", flush=True)
+        rec = screen_learn.record(folder, args.minutes, args.idle, say=lambda text: print(text, flush=True))
+        if not rec.frame_times():
+            print("No frames were captured.")
+            return 1
+    print("Writing down what the coach said...", flush=True)
+    segments = lessons_mod.transcribe(rec.audio, args.whisper, args.language or None, args.device)
+    ask = vision.ollama_vision(args.vision_model, url, 120, lessons_mod.SYSTEM, num_predict=300,
+                               fmt=lessons_mod.CARD_SCHEMA)
+    lessons_mod.learn(Path(name + ".screen"), cfg.app_dir, ask, segments, grab=lambda _v, times: rec.frames_at(times),
+                      say=lambda text: print(text, flush=True))
+    if args.discard:
+        screen_learn.cleanup(rec)
+    else:
+        print(f"Recording kept in {rec.folder} (remake its lessons with --again \"{name}\")", flush=True)
+    return 0
+
+
+def cmd_learn_dialogue(cfg: config_mod.Config, args: argparse.Namespace) -> int:
+    """How the coach in a kept learn-screen recording talks to the student."""
+    from . import screen_learn
+
+    rec = screen_learn.Recording(cfg.app_dir / screen_learn.FOLDER / screen_learn.slug(args.name))
+    if not rec.audio.exists():
+        print(f"No kept recording named {args.name!r} in {rec.folder.parent}")
+        return 1
+    url = cfg.reminders.get("death_tip", {}).get("ollama_url", llm.DEFAULT_URL)
+    if vision.installed(args.model, url) is not True:
+        print(f"Needs Ollama running with {args.model}: ollama pull {args.model}")
+        return 1
+    saved = rec.folder / "transcript.json"
+    if saved.exists():
+        segments = [tuple(s) for s in json.loads(saved.read_text(encoding="utf-8"))]
+    else:
+        print("Writing down the session...", flush=True)
+        segments = lessons_mod.transcribe(rec.audio, args.whisper, args.language or None, args.device)
+        saved.write_text(json.dumps(segments), encoding="utf-8")
+    ask = vision.ollama_vision(args.model, url, 240, dialogue_mod.SYSTEM, num_predict=700, fmt=dialogue_mod.SCHEMA)
+    path = dialogue_mod.learn(args.name, cfg.app_dir, ask, segments, say=lambda text: print(text, flush=True))
+    print(f"Saved the coach's moves to {path}")
     return 0
 
 
@@ -818,6 +971,26 @@ def cmd_app(cfg: config_mod.Config, args: argparse.Namespace) -> int:
     return 0
 
 
+LOG_DIR = "logs"
+
+
+def log_to_file(app_dir: Path, command: str) -> Path | None:
+    """Also write the log to <app dir>/logs/<command>.log (dated lines, kept
+    small), so a run can be checked after the console window is gone."""
+    from logging.handlers import RotatingFileHandler
+
+    path = app_dir / LOG_DIR / f"{command}.log"
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        handler = RotatingFileHandler(path, maxBytes=2_000_000, backupCount=2, encoding="utf-8")
+    except OSError as exc:
+        logging.warning("No log file (%s)", exc)
+        return None
+    handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s"))
+    logging.getLogger().addHandler(handler)
+    return path
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="coach", description="Dota 2 Live Coach")
     parser.add_argument("--config", type=Path, help="path to a coach.toml")
@@ -836,14 +1009,37 @@ def main(argv: list[str] | None = None) -> int:
                       help="seconds between looks back (0 = the mode's own); a frame is taken every second")
     p_rr.add_argument("--vision-model", default=vision.DEFAULT_MODEL, help='an Ollama vision model, or "off"')
     p_rr.add_argument("--hero", default="", help="your hero in the replay, when the coach can't tell")
-    p_rr.add_argument("--timeout", type=float, default=60.0, help="seconds to wait for the vision model")
+    p_rr.add_argument("--timeout", type=float, default=120.0, help="seconds to wait for the vision model")
+    p_rr.add_argument("--guided", action="store_true",
+                      help="for a moment worth seeing again, say to pause and go back to it")
+    p_rr.add_argument("--prepare", action="store_true",
+                      help="watch the replay alone first and save the comments for the review (no voice)")
+    p_rr.add_argument("--frames", type=int, default=0, help="frames per look (0 = 8, or 4 for a big model)")
     p_learn = sub.add_parser("learn-video", help="lessons for replay review from a coaching video on this PC")
     p_learn.add_argument("video", type=Path, help="a video file, or a folder of them")
     p_learn.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
-    p_learn.add_argument("--whisper", default="small", help="faster-whisper model: small, medium...")
+    p_learn.add_argument("--whisper", default="medium", help="faster-whisper model: small (faster), medium, large-v3")
     p_learn.add_argument("--language", default="", help='"en" or "es"; empty = detect')
     p_learn.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"],
                          help="where Whisper runs; auto falls back to the CPU without the CUDA libraries")
+    p_screen = sub.add_parser("learn-screen", help="lessons from a coaching video you play on screen (YouTube)")
+    p_screen.add_argument("name", nargs="?", default="", help="the video's name, for the lessons folder")
+    p_screen.add_argument("--minutes", type=float, default=0, help="stop after this long (0 = when the video ends)")
+    p_screen.add_argument("--idle", type=float, default=10, help="seconds of silence that end the recording")
+    p_screen.add_argument("--wait", type=int, default=10, help="seconds to start the video before recording")
+    p_screen.add_argument("--discard", action="store_true", help="delete the recording once the lessons are made")
+    p_screen.add_argument("--keep", action="store_true", help=argparse.SUPPRESS)  # the default now
+    p_screen.add_argument("--again", default="", metavar="NAME", help="remake the lessons from a kept recording")
+    p_screen.add_argument("--vision-model", default=vision.DEFAULT_MODEL)
+    p_screen.add_argument("--whisper", default="medium", help="faster-whisper model: small (faster), medium, large-v3")
+    p_screen.add_argument("--language", default="", help='"en" or "es"; empty = detect')
+    p_screen.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
+    p_dialogue = sub.add_parser("learn-dialogue", help="how the coach in a kept learn-screen recording talks to the student")
+    p_dialogue.add_argument("name", help="the recording's name, as given to learn-screen")
+    p_dialogue.add_argument("--model", default=vision.BIG_MODEL, help="an Ollama model that reads the transcript")
+    p_dialogue.add_argument("--whisper", default="medium")
+    p_dialogue.add_argument("--language", default="")
+    p_dialogue.add_argument("--device", default="auto", choices=["auto", "cpu", "cuda"])
     p_export = sub.add_parser("export-lessons", help="the saved lessons as a training set (training/README.md)")
     p_export.add_argument("--out", type=Path, default=None, help="folder (default: training in the app folder)")
     p_refresh = sub.add_parser("refresh-items", help="save popular items per hero from OpenDota")
@@ -871,6 +1067,7 @@ def main(argv: list[str] | None = None) -> int:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     cfg = config_mod.load(args.config)
+    log_to_file(cfg.app_dir, args.command or "run")
     i18n.set_language(cfg.language)
     commands = {
         "run": cmd_run,
@@ -878,6 +1075,8 @@ def main(argv: list[str] | None = None) -> int:
         "replay": cmd_replay,
         "replay-review": cmd_replay_review,
         "learn-video": cmd_learn_video,
+        "learn-screen": cmd_learn_screen,
+        "learn-dialogue": cmd_learn_dialogue,
         "export-lessons": cmd_export_lessons,
         "refresh-items": cmd_refresh_items,
         "refresh-benchmarks": cmd_refresh_benchmarks,

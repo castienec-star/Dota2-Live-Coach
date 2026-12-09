@@ -486,6 +486,8 @@ async function progress() {
   $("#mmr-banner-text").textContent = latest
     ? t("Last updated {day}. Update it every {n} days to track your progress.", { day: latest.day, n: p.ask_every_days })
     : t("Enter it once and the coach won't ask your rank during games.");
+  if (p.account && !$("#account-input").value) $("#account-input").placeholder = String(p.account);
+  $("#account-msg").textContent = p.account ? t("Using account {id}.", { id: p.account }) : t("No account found yet.");
   recs(p.recommendations);
   trendData = p.trend;
   mmrChart(pts); trendChart(); heroChart(p.heroes); matchTable(p.matches);
@@ -501,6 +503,13 @@ async function saveMmr(input, msg) {
     toast(out.mode_switched);
   }
 }
+async function saveAccount() {
+  const out = await api.set_account($("#account-input").value);
+  toast(out.message, !out.ok);
+  if (out.ok) { $("#account-input").value = ""; await progress(); }
+}
+$("#account-go").addEventListener("click", saveAccount);
+$("#account-input").addEventListener("keydown", (e) => { if (e.key === "Enter") saveAccount(); });
 $("#mmr-go").addEventListener("click", () => saveMmr("#mmr-input", "#mmr-msg"));
 $("#mmr-quick-go").addEventListener("click", () => saveMmr("#mmr-quick"));
 $("#mmr-input").addEventListener("keydown", (e) => { if (e.key === "Enter") saveMmr("#mmr-input", "#mmr-msg"); });

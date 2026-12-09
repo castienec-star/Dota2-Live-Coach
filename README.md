@@ -89,9 +89,31 @@ team and the camera to your hero, so you see what you saw in the game.
   looks back over the last seconds (a few frames and your own numbers) and
   talks your mistakes over with you in the past tense, like a coach next to
   you: "There you stayed at half health with three of them missing..."
-  It doesn't talk over itself or repeat a point it already made.
+  It also says when you did something well, like pulling the creeps' aggro
+  to deny. It doesn't talk over itself or repeat a point it already made.
+- Ask it out loud: "hey coach, what should I have done there?" It answers
+  from the last seconds of the replay (pause on the moment first), then
+  keeps listening a few seconds for a follow-up.
+- **Analyze this moment in depth**: pause on a moment and press the button,
+  or say "hey coach, analyze this moment in depth". The coach takes the last
+  20 seconds (12 frames, and second by second: health, every spell and item
+  used and when) and answers in five parts: reaction time (measured from the
+  first hit to the first spell or item), decision making, abilities, items,
+  and what to improve. It takes about 30 to 60 seconds.
+- **How a real coach talks**: after recording a live coaching session with
+  `learn-screen` (the recording is kept), `py -m coach learn-dialogue NAME`
+  writes down the session and picks out the coach's moves (questions,
+  corrections, praise, instructions, check-ins). Replay review and the live
+  chat get a few of them as examples of tone, never as facts, and never say
+  them word for word.
+- **Prepare first** (or `--prepare`): the coach watches the replay alone,
+  at normal speed or 2x, with more frames and as much time as each moment
+  needs, and saves its comments by game time without talking. Turn it off and
+  open the replay again: each comment comes right when the replay reaches it,
+  the graphics card stays free, and "hey coach" questions are still answered
+  live. Saved in `%APPDATA%\Dota2LiveCoach\replay_notes`.
 - **Key moments**: it talks over the seconds before each of your deaths,
-  fights that went badly, every pause, and every 90 seconds. Any graphics
+  fights that went badly, every pause, every kill, and every 45 seconds. Any graphics
   card with 6 GB or more.
 - **Continuous**: it looks back every few seconds (10 by default) for the
   whole replay. Needs a stronger graphics card, about 8 GB free.
@@ -115,6 +137,26 @@ the situation, the coach's point, why, and what to do. Cards are saved in
 the app folder's `lessons\` (open the JSON files to read or delete them). In
 replay review, the lessons that match the moment (same stage of the game,
 same kind of moment) are given to the model as a real coach's examples.
+
+For a video you can only watch online (YouTube), play it on screen and let
+the coach watch and listen along:
+
+```
+py -m coach learn-screen "Lane review by a coach"
+```
+
+Start the video full screen, on your main display, within 10 seconds
+(black bars around it, as on an ultrawide screen, are cut off). It saves four frames a second and
+the sound the PC plays, stops when the video has been silent for 10 seconds
+(or on Ctrl+C), then makes lesson cards the same way. The recording stays
+in the app folder's `screen-recordings` (about 1 GB per 30 minutes; add
+`--discard` to delete it once the lessons are saved), and
+`learn-screen --again "Lane review by a coach"` remakes its lessons. Never
+run it during a match of your own.
+
+Trained a model on your lessons (`training/README.md`)? Name it
+`dota-coach-...` in Ollama and it shows up in the Replay review window's
+model list.
 
 ## Update
 
@@ -230,7 +272,10 @@ mode = "experienced"
 ```
 
 The default, `mode = "beginner"`, says every reminder in this section and asks short
-questions during the match.
+questions during the match. The first rune, shrine and stack call of each match
+also says why it matters ("Gold runes in 15 seconds. They give gold to your
+whole team, so take the closest one when it's safe."), then the short line takes
+over. `explain_times = 0` in a reminder's table turns that off, `2` says it twice.
 
 ### Your hero
 
@@ -247,6 +292,7 @@ questions during the match.
 | Skill point unused | 10 s after a level-up you haven't spent (up to level 16) |
 | Use your wand | Hurt under 50% with a Magic Wand/Stick of 10+ charges |
 | Place your observer ward | An observer ward has sat in your inventory for 60 s |
+| You have the Aegis: take high ground with your whole team now | The Aegis appears in your inventory; 4 minutes later, if you still hold it, "Your Aegis runs out in a minute". Beginner mode only; `[reminders.aegis]` |
 
 Item builds are per hero in the `[builds]` section of `coach.toml`, for
 example `luna = ["Power Treads", "Manta Style", "Black King Bar"]`. The coach
@@ -598,6 +644,15 @@ with a local model (see below):
   reads the coach's own review files in `reviews\`, so games played with
   the coach closed don't count. No microphone? Type `today` in the coach
   window.
+- "What hero should I learn?" (or "who should I play as support?", "easy
+  carry heroes?"), any time, also between games: two or three simple heroes
+  (Wraith King, Dragon Knight, Witch Doctor and the like) that win at least
+  half their games at your own medal this patch, with their win rate and
+  why each is easy, and a nudge to stick with one for ten games. Name a role
+  in the question, or the coach uses your position this game; otherwise you
+  hear two cores and a support. Until the coach knows your medal it names
+  the safe picks without numbers and asks for your rank. No microphone? Type
+  `learn` (or `learn support`) in the coach window.
 - "Am I getting better?" (or "am I improving?", "how was my week?"), any
   time: your deaths per game over your last five games against the five
   before, and your last hits at 10 minutes in the games you played as a
@@ -620,6 +675,17 @@ of health isn't said at all. Without Ollama running (or slower than
 `chat = false` under `[listen]` to turn this off; it uses the death tips'
 `provider`, so `provider = "builtin"` turns it off too. No microphone? Type
 the question in the coach window instead, e.g. `how do I play against pudge`.
+
+It's a conversation, not one question at a time. After each answer the coach
+beeps and listens again for `follow_up` seconds (6 by default), with no wake
+word, so you can reply, say what you see or ask "and then?"; stay quiet and
+the talk ends. When good advice needs something it can't see (what the
+enemies bought, how the last fight went), the model may ask you back. From
+15:00, every 8 minutes at a calm moment, the coach also starts the talk
+itself: "How's the game going? Tell me what's happening and I'll help."
+Whatever you say goes to the model, which answers for your situation.
+Turn that question off with `check_in = false`, or the listening after
+answers with `follow_up = 0`.
 
 The chat also knows this patch's win rate of your hero and every hero you
 told it about, in public games of your own rank bracket over the last week

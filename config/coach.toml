@@ -65,6 +65,16 @@ start_questions = true
 game_questions = true
 # Shortest gap between two of those questions, in game seconds.
 question_every = 300
+# Talk with the coach. After it answers you, it beeps and listens again for
+# follow_up seconds (no wake word), so you can reply or ask "and then?"; stay
+# quiet to end the talk. 0 turns that off. From check_in_at minutes, every
+# check_in_every minutes at a calm moment, it also asks "how's the game going?"
+# and gives advice for what you tell it (it may ask you something back). Needs
+# chat (the model) below. Set check_in = false to turn those questions off.
+follow_up = 6
+check_in = true
+check_in_at = 15
+check_in_every = 8
 # Questions the coach has no built-in answer for ("how do I play against
 # Pudge?") go to the death tips' model (provider and ollama_model under
 # [reminders.death_tip]), with your own hero's numbers, your build and what you
@@ -101,7 +111,8 @@ enemy_items_every = 10
 # limited to some positions with e.g. positions = [4, 5]; while the coach
 # doesn't know your position, it says them all. After "thin_after" seconds only
 # every other rune is called, so they don't crowd out the rest late in the game
-# (thin_after = 0 to hear them all).
+# (thin_after = 0 to hear them all). In beginner mode the first call of each
+# match also says why it matters; explain_times = 0 turns that off, 2 says it twice.
 [reminders.power_rune]
 first = 360
 every = 120
@@ -184,6 +195,12 @@ below = 50
 [reminders.ward]
 # Remind when an observer ward has sat in your inventory this many seconds.
 hold_seconds = 60
+
+[reminders.aegis]
+# When you pick up the Aegis: take high ground with your whole team, don't farm.
+# warn_after seconds later, if you still hold it, a reminder that it runs out
+# soon (the Aegis lasts 5 minutes). 0 turns that second line off.
+warn_after = 240
 
 [reminders.death_tip]
 # While you wait to respawn, the coach speaks one short tip based on your own

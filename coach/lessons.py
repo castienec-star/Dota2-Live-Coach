@@ -5,7 +5,8 @@ file on your PC into lesson cards the replay review can learn from:
 
 1. faster-whisper (the voice extra) writes down what the coach says, with
    times; the advice is cut into stretches of about 20 seconds.
-2. For each stretch, two frames from that moment (read with PyAV, which
+2. For each stretch, frames from that moment (a burst four a second when
+   the coach starts talking, plus a few over the stretch) (read with PyAV, which
    faster-whisper installs) and the coach's words go to your vision model,
    which writes a card: the situation on screen, the point, why it matters,
    what to do, and tags.
@@ -62,14 +63,18 @@ CARD_SCHEMA = {
 
 SYSTEM = """\
 You turn a moment from a Dota 2 coaching video into a lesson card. You get \
-two frames from that moment and what the coach said over them. Write what \
+frames from that moment (oldest first) and what the coach said over them. Write what \
 the coach teaches, in your own short words: the situation on screen, the \
 point the coach makes, why it matters, and what to do. In "line", write \
 what a coach would say about it to the player afterwards, in the past tense, \
 casually, at most 30 words (for example: "There you stayed at half health \
 with three of them missing. Backing off would have saved that death."). \
 Use only what the \
-coach said and what the frames show; never add your own advice. If the \
+coach said and what the frames show; never add your own advice. Videos can \
+be from older patches: leave out what changes between patches (facets, \
+talents, exact numbers, items or abilities that may have changed) and keep \
+the lasting idea (positioning, timing, map awareness, decisions). If the \
+point only makes sense for an old patch, set "skip" to true. If the \
 coach says nothing about how to play (an intro, a joke, a sponsor), set \
 "skip" to true; otherwise "skip" is false. Answer as JSON only."""
 
@@ -116,7 +121,18 @@ def chunks(segments: Iterable[tuple[float, float, str]], seconds: float = CHUNK_
         yield current
 
 
-def transcribe(video: Path, model: str = "small", language: str | None = None,
+# Words Whisper mishears in Dota videos ("centuries" for sentries), given as
+# a prompt so it spells them right.
+DOTA_WORDS = (
+    "Dota 2 coaching. Sentry ward, observer ward, dewarding, Roshan, Aegis, Tormentor, lotus pool, "
+    "wisdom rune, bounty rune, power rune, creep wave, last hit, deny, creep equilibrium, pull, stack, "
+    "ancients, safelane, offlane, midlane, carry, pos 1, pos 5, gank, smoke, TP scroll, buyback, "
+    "BKB, Black King Bar, Blink Dagger, Magic Wand, Battle Fury, Manta Style, Aghanim's Scepter, "
+    "Mars, Marci, Rubick, Juggernaut, Anti-Mage, Faceless Void, Phantom Assassin, Spectre, Medusa."
+)
+
+
+def transcribe(video: Path, model: str = "medium", language: str | None = None,
                device: str = "auto") -> list[tuple[float, float, str]]:
     """Speech segments with times. With device "auto", a GPU without the
     CUDA 12 libraries (cublas64_12.dll, cuDNN) falls back to the CPU."""
@@ -124,7 +140,7 @@ def transcribe(video: Path, model: str = "small", language: str | None = None,
 
     def run(on: str) -> list[tuple[float, float, str]]:
         whisper = WhisperModel(model, device=on, compute_type="int8")
-        segments, _ = whisper.transcribe(str(video), language=language, vad_filter=True)
+        segments, _ = whisper.transcribe(str(video), language=language, vad_filter=True, initial_prompt=DOTA_WORDS)
         return [(s.start, s.end, s.text) for s in segments]  # the work happens here
 
     try:
@@ -162,6 +178,22 @@ def frames_at(video: Path, times: list[float], max_width: int = MAX_WIDTH) -> li
     return out
 
 
+# Like replay review's looks: a few frames over the stretch for the context,
+# then a burst four a second around when the coach starts talking (coaches
+# talk about what just happened, or pause on it).
+CONTEXT_FRAMES = 3
+BURST = 5
+BURST_STEP = 0.25
+
+
+def moment_times(chunk: Chunk) -> list[float]:
+    """Times (seconds) of the frames for one stretch, oldest first."""
+    first = max(chunk.start - 0.5, 0.0)
+    burst = [first + i * BURST_STEP for i in range(BURST)]
+    later = [chunk.start + (chunk.end - chunk.start) * k / CONTEXT_FRAMES for k in range(1, CONTEXT_FRAMES + 1)]
+    return burst + [t for t in later if t > burst[-1] + 1]
+
+
 def card(reply: str | None, chunk: Chunk, source: str) -> Lesson | None:
     """A Lesson from the model's JSON, or None to skip."""
     try:
@@ -197,8 +229,7 @@ def learn(
     stretches = list(chunks(segments))
     lessons = []
     for n, chunk in enumerate(stretches, 1):
-        # The start, middle and end of the moment, like replay review's looks.
-        frames = grab(video, [chunk.start + 1, (chunk.start + chunk.end) / 2, max(chunk.end - 1, chunk.start + 1)])
+        frames = grab(video, moment_times(chunk))
         if not frames:
             continue
         lesson = card(ask(f'The coach said: "{chunk.text}"', frames), chunk, video.stem)
@@ -240,7 +271,11 @@ def load(app_dir: Path, with_paths: bool = False) -> list:
 
 # Training data ---------------------------------------------------------------
 
-TRAIN_PROMPT = "Talk this moment of my replay over with me: what did I do wrong, and what would have been better?"
+# Patch-bound advice from older videos: kept out of training (Castien: old
+# videos still teach the game, but facets and the like are gone).
+OUTDATED = re.compile(r"\bfacets?\b", re.IGNORECASE)
+
+TRAIN_PROMPT = "Talk this moment of my replay over with me: what did I do well or wrong, and what would have been better?"
 
 
 def answer(lesson: Lesson) -> str:
@@ -265,7 +300,7 @@ def export(app_dir: Path, out_dir: Path, holdout: float = 0.1, system: str = "")
     try:
         seen: dict[Path, int] = {}
         for lesson, folder in load(app_dir, with_paths=True):
-            if not lesson.frames:
+            if not lesson.frames or OUTDATED.search(answer(lesson)):
                 continue
             seen[folder] = seen.get(folder, 0) + 1
             split = "test" if every and seen[folder] % every == 0 else "train"
